@@ -1,3 +1,65 @@
 # UDXFables
 
-Who is it for, and what do they need right now?
+Who is it for, and what do they need right now? A daily puzzle about user and developer experience (UDX), for people and for agents. AI can produce a polished README, error message or API in seconds, but it does not know whether a particular person, or agent, can succeed with it. Part of the Fables family, built on [FablesCore](https://github.com/Collegeville/FablesCore).
+
+## How it plays
+
+Each puzzle shows a small piece of a product's experience (README excerpts, install steps, error messages, command-line help and output, docstrings, release notes) and names who is using it.
+
+| Label | Asks |
+| --- | --- |
+| Tap it | Tap the part that lets the named person down. |
+| Pick one | Which version works better for them? |
+| Who | Which person does this piece serve well? |
+| Who gains | Does a change serve the people, the agent, both, or neither? |
+
+The week climbs: Monday Who, Tuesday Pick one, Wednesday an error message, Thursday first contact (install and first run), Friday consistency, Saturday the agent's needs, and a Sunday capstone with three questions on one artifact. A person trips on one part, the agent on another, and then the player weighs a fix for the agent's problem. Every answer is a tap. Two tries per question, or one when there are only two choices. Every day ends with a one-line moral.
+
+Each puzzle shows a journey stage: Discover, Install, First run, Daily use, Get help, Contribute.
+
+## The cast
+
+`tools/personas.js` holds the persona library: four fictional personas, each with a goal, constraints and a list of needs.
+
+- **Ana**, a first-year grad student: a person, a user, a first-timer.
+- **Leo**, a lab scientist: a person, a user, an occasional visitor.
+- **Sam**, a research software engineer: a person, a developer, a daily power user.
+- **Relay**, an AI coding agent working for a user: an agent, a user, a daily power user.
+
+Stakeholder personas (sponsor, line management, project management, internal and external communities) come in phase 3.
+
+## Nothing is a matter of taste: every answer follows from the cast
+
+Every piece of an artifact in `tools/artifacts.js` lists the needs it fails, with a note saying why; every version, artifact and change does the same. `tools/build-bank.js` keeps a question only when exactly one choice fits the named person's needs, and stops if a hand-written answer disagrees. Whether a change serves the people, the agent or both is worked out from which side of the cast has the needs it meets. The tests re-derive every answer on their own.
+
+So the answers are only as good as the persona model. Puzzles that involve the agent (33 of 96) are marked for review. Open `review.html` from Finder to read them with their answers and explanations. The publish step does not copy that page to the site.
+
+## The bank
+
+`node tools/build-bank.js` (under a second) writes `puzzles/bank.js`: four weeks of daily puzzles (28 days, 36 questions) from 2026-11-23, and 60 Unlimited questions across six concepts: know your persona, clarity and order, errors that help, first contact, consistency, and agent needs. No artifact appears twice in a week. Tool names (gridmerge, specfit, ...) are fictional.
+
+## Phases
+
+- **Phase 1 (this version):** text artifacts, the persona library, the Tap it, Pick one, Who and Who gains questions, and concepts 1 to 6.
+- **Phase 2:** simple drawn screens and web pages, the transition and community stages (upgrades, migrations, deprecations, getting help), and concepts 7 to 9 (accessibility and cognitive load, transitions, community and support).
+- **Phase 3:** what-do-they-need-now and order-the-journey puzzles, the stakeholder personas with status reports, roadmaps and funding updates, and tradeoff capstones across several personas.
+
+## Preview
+
+In GitHub Desktop, choose **Repository > Show in Finder** and double-click `index.html`. Add `?date=2026-11-28` to the address for an agent puzzle, or `?date=2026-11-29` for a Sunday capstone.
+
+## Publishing and FablesCore
+
+As for the other Fables games: `.github/workflows/publish.yml` tests, builds `dist/` with only daily puzzles through today, and deploys to GitHub Pages every day and on every push to `main` (one-time setup: **Settings > Pages**, source **GitHub Actions**). The `fables-core` folder is FablesCore 0.4.0, kept current by the **Update FablesCore** workflow (one-time setup: **Settings > Actions > General**, allow Actions to create pull requests).
+
+## Tests
+
+`npm test` (Node 20 or later): every need belongs to someone in the cast; artifacts use only known needs; each answer is re-derived from the personas and is the only one that fits; every puzzle involving the agent is flagged; the committed bank is what the builder makes; the week climbs to a Sunday capstone; no artifact repeats within a week; and the published site holds only puzzles through today.
+
+## License
+
+Code is under the [MIT License](LICENSE). Documents, written content, images, audio, and video are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see [LICENSE-CONTENT](LICENSE-CONTENT). © 2026 Michael A. Heroux.
+
+## Image policy
+
+No photos or likenesses of any real person, living or dead, appear in this repo or on anything built from it. All images are created together with Claude, so Michael A. Heroux owns them and they are licensed CC BY 4.0. The only exception is Michael himself: his standard professional portrait and an occasional informal photo. Any other exception needs Michael's explicit approval for that specific case. Future contributors, including AI coding sessions, must follow this policy.

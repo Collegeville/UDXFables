@@ -1,0 +1,123 @@
+'use strict';
+// Every answer follows from the persona library. These tests re-derive each answer from the
+// artifacts and personas on their own, rebuild the bank to check the committed file, and check
+// the published site.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { readFileSync, mkdtempSync, rmSync } = require('node:fs');
+const { join } = require('node:path');
+const { tmpdir } = require('node:os');
+const Fables = require('../fables-core/fables.js');
+const { NEEDS, PERSONAS, sideOf } = require('../tools/personas.js');
+const { FAILURES, BETTER, WHO, CHANGES } = require('../tools/artifacts.js');
+const { build } = require('../tools/build-bank.js');
+const { buildSite, loadBank } = require('../tools/build-site.js');
+
+const committed = loadBank();
+const questions = [...committed.daily.flatMap((d) => d.parts ?? [d]), ...committed.unlimited];
+const fails = (needs, persona) => needs.some((n) => PERSONAS[persona].needs.includes(n));
+const byKey = (list) => Object.fromEntries(list.map((x) => [x.key, x]));
+const SOURCES = { failure: byKey(FAILURES), better: byKey(BETTER), who: byKey(WHO), serves: byKey(CHANGES) };
+
+test('every need belongs to someone in the cast, and needs split people from the agent', () => {
+  for (const n of Object.keys(NEEDS)) assert.ok(sideOf(n), n);
+  assert.equal(sideOf('machine'), 'agent');
+  assert.equal(sideOf('plain'), 'human');
+  assert.equal(sideOf('next-step'), 'both');
+});
+
+test('every artifact uses only needs from the library', () => {
+  const used = [
+    ...FAILURES.flatMap((a) => a.parts.flatMap((p) => [...p.fails, ...(p.fix?.meets ?? [])])),
+    ...BETTER.flatMap((b) => b.versions.flatMap((v) => Object.keys(v.fails))),
+    ...WHO.flatMap((w) => Object.keys(w.fails)),
+    ...CHANGES.flatMap((c) => c.meets),
+  ];
+  for (const n of used) assert.ok(NEEDS[n], `unknown need ${n}`);
+  for (const a of FAILURES) for (const p of a.parts) assert.equal(!!p.note, p.fails.length > 0, `${a.key}: a failing part needs a note, and only a failing part`);
+});
+
+test('each answer is the only choice that fits, re-derived from the personas', () => {
+  for (const q of questions) {
+    if (q.kind === 'failure') {
+      const a = SOURCES.failure[q.source];
+      const bad = a.parts.map((p, i) => i).filter((i) => fails(a.parts[i].fails, q.persona.id));
+      assert.deepEqual(bad, [q.answer], q.id);
+    } else if (q.kind === 'better') {
+      const b = SOURCES.better[q.source];
+      const fit = q.choices.map((c, i) => i).filter((i) => !fails(Object.keys(b.versions[q.choices[i].version].fails), q.persona.id));
+      assert.deepEqual(fit, [q.answer], q.id);
+    } else if (q.kind === 'who') {
+      const w = SOURCES.who[q.source];
+      const fit = q.choices.map((c, i) => i).filter((i) => !fails(Object.keys(w.fails), q.choices[i].persona.id));
+      assert.deepEqual(fit, [q.answer], q.id);
+    } else if (q.kind === 'serves') {
+      const [key, fixPart] = q.source.split('#fix');
+      const meets = fixPart === undefined ? SOURCES.serves[key].meets : SOURCES.failure[key].parts[Number(fixPart)].fix?.meets;
+      assert.ok(meets, `${q.id}: fix not found`);
+      const human = meets.some((n) => sideOf(n) !== 'agent');
+      const agent = meets.some((n) => sideOf(n) !== 'human');
+      assert.equal(q.answer, human && agent ? 2 : human ? 0 : agent ? 1 : 3, q.id);
+    } else assert.fail(`unknown kind ${q.kind}`);
+  }
+});
+
+test('every puzzle involving the agent is flagged for review', () => {
+  for (const q of questions) {
+    const agent = q.persona?.kind === 'agent' || (q.choices ?? []).some((c) => c.persona?.kind === 'agent') || (q.kind === 'serves' && [1, 2].includes(q.answer));
+    if (agent) assert.equal(q.review, true, q.id);
+  }
+});
+
+test('the committed bank is what the builder makes', () => {
+  assert.deepEqual(committed, JSON.parse(JSON.stringify(build())));
+});
+
+test('the bank passes the core checks, with a climbing week and a Sunday capstone', () => {
+  assert.deepEqual(Fables.validateBank(committed), { ok: true, errors: [] });
+  assert.equal(committed.daily.length, 28);
+  assert.equal(committed.unlimited.length, 60);
+  for (const day of committed.daily) {
+    const parts = day.parts ?? [day];
+    assert.equal(parts.length, day.capstone ? 3 : 1, day.id);
+    assert.ok(parts.at(-1).moral, `${day.id} has no moral`);
+  }
+});
+
+test('every question is well formed and names a persona or the cast', () => {
+  for (const q of questions) {
+    assert.ok(q.prompt && q.explanation && q.stage && committed.stages[q.stage], q.id);
+    assert.ok(q.persona || q.kind === 'who' || q.kind === 'serves', `${q.id} names no persona`);
+    assert.ok(!/\{tool\}|\{TOOL\}/.test(JSON.stringify(q)), `${q.id} has an unfilled tool name`);
+    assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.choices.length, q.id);
+    assert.equal(new Set(q.choices.map((c) => c.label)).size, q.choices.length, `${q.id} has duplicate choices`);
+  }
+});
+
+test('no artifact appears twice in the same week', () => {
+  for (let w = 0; w < committed.daily.length / 7; w++) {
+    const sources = committed.daily.slice(w * 7, w * 7 + 7).map((d) => (d.parts ?? [d])[0].source);
+    assert.equal(new Set(sources).size, sources.length, `week ${w + 1}`);
+  }
+});
+
+test('the published site holds only daily puzzles through today', () => {
+  const out = mkdtempSync(join(tmpdir(), 'ux-site-'));
+  try {
+    const first = committed.daily[0].date;
+    const r = buildSite(Fables.addDays(first, 2), out);
+    assert.equal(r.daily, 3);
+    const sandbox = {};
+    new Function('window', readFileSync(join(out, 'puzzles', 'bank.js'), 'utf8'))(sandbox);
+    assert.equal(sandbox.UDXFABLES_BANK.daily.length, 3);
+    assert.equal(sandbox.UDXFABLES_BANK.unlimited.length, 60);
+    assert.equal(sandbox.UDXFABLES_BANK.cast.length, 4);
+    for (const f of ['index.html', 'game.js', 'game.css', 'icons/icon.svg', 'fables-core/fables.js']) readFileSync(join(out, f));
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('the vendored core has a version', () => {
+  assert.match(readFileSync(join(__dirname, '..', 'fables-core', 'VERSION'), 'utf8').trim(), /^\d+\.\d+\.\d+$/);
+});

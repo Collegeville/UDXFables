@@ -1,0 +1,123 @@
+// UDXFables: who is it for, and what do they need right now? Built on FablesCore: this file
+// supplies the settings, the drawing of each question (the persona, the artifact, the choices) and
+// the checker.
+
+(function () {
+  const BANK = window.UDXFABLES_BANK;
+  const STAGES = BANK.stages;
+
+  function el(tag, attrs, ...children) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === 'class') node.className = v;
+      else if (k === 'onclick') node.addEventListener('click', v);
+      else if (k === 'disabled') node.disabled = true;
+      else node.setAttribute(k, v);
+    }
+    for (const c of children.flat()) if (c != null && c !== false) node.append(c);
+    return node;
+  }
+
+  const describe = (p) => `${p.kind === 'agent' ? 'Agent' : 'Person'} · ${p.role} · ${p.level}`;
+
+  // The persona the question is about: who they are, what they want, what limits them.
+  function personaCard(p) {
+    return el('section', { class: `ux-persona ux-${p.kind}`, 'aria-label': `Persona: ${p.name}` },
+      el('span', { class: 'ux-avatar', 'aria-hidden': 'true' }),
+      el('div', {},
+        el('p', { class: 'ux-name' }, `${p.name}, ${p.who}`),
+        el('p', { class: 'ux-tags' }, describe(p)),
+        el('p', { class: 'ux-goal' }, el('strong', {}, 'Wants: '), p.goal),
+        el('p', { class: 'ux-limits' }, el('strong', {}, 'Keep in mind: '), p.constraints)));
+  }
+
+  // The whole cast, folded away, for questions about more than one persona.
+  const castList = () => el('details', { class: 'ux-cast' }, el('summary', {}, 'The cast'),
+    el('ul', {}, BANK.cast.map((p) => el('li', {}, el('strong', {}, `${p.name}, ${p.who}. `), `${p.goal} ${p.constraints}`))));
+
+  const meta = (q) => el('p', { class: 'ux-meta' },
+    el('span', { class: 'ux-stage' }, STAGES[q.stage] ?? q.stage), q.artifactKind ? ` · ${q.artifactKind}` : '');
+
+  function button(q, play, i, content, label, cls = '') {
+    const tried = play.answers.includes(i);
+    const reveal = play.done && i === q.answer;
+    return el('button', {
+      type: 'button',
+      class: `ux-option ${cls}${reveal ? ' is-answer' : tried ? ' tried' : ''}`,
+      disabled: play.done || tried,
+      'aria-label': `${label}${reveal ? ', the answer' : tried ? ', already tried' : ''}`,
+      onclick: () => play.submit(i),
+    }, content);
+  }
+
+  const RENDER = {
+    // Tap the part that fails the persona: the artifact itself, one button per part.
+    failure(q, play) {
+      return [personaCard(q.persona), meta(q), el('p', { class: 'ux-prompt' }, q.prompt),
+        el('ol', { class: 'ux-parts', 'aria-label': `${q.artifactKind}, one button per part` },
+          q.choices.map((c, i) => el('li', {}, button(q, play, i, el('pre', {}, c.label), `Part ${i + 1}: ${c.label}`, 'ux-part'))))];
+    },
+    better(q, play) {
+      return [personaCard(q.persona), meta(q), el('p', { class: 'ux-situation' }, q.situation), el('p', { class: 'ux-prompt' }, q.prompt),
+        el('ul', { class: 'ux-options' }, q.choices.map((c, i) => el('li', {},
+          button(q, play, i, [el('span', { class: 'ux-version' }, c.label), el('pre', {}, c.text)], `${c.label}: ${c.text}`))))];
+    },
+    who(q, play) {
+      return [meta(q), el('pre', { class: 'ux-artifact', tabindex: '0', 'aria-label': q.artifactKind }, q.text), el('p', { class: 'ux-prompt' }, q.prompt),
+        el('ul', { class: 'ux-options' }, q.choices.map((c, i) => el('li', {},
+          button(q, play, i, [el('span', { class: 'ux-name' }, `${c.persona.name}, ${c.persona.who}`), el('span', { class: 'ux-small' }, c.persona.constraints)], c.label))))];
+    },
+    serves(q, play) {
+      return [meta(q), el('p', { class: 'ux-change' }, q.change), el('p', { class: 'ux-prompt' }, q.prompt), castList(),
+        el('ul', { class: 'ux-options ux-grid' }, q.choices.map((c, i) => el('li', {}, button(q, play, i, el('span', {}, c.label), c.label))))];
+    },
+  };
+
+  Fables.start({
+    game: {
+      id: 'udxfables',
+      name: 'UDXFables',
+      tagline: 'Who is it for, and what do they need right now?',
+      icon: 'icons/icon.svg',
+      color: '#be185d',
+      colorDark: '#f9a8d4',
+      year: 2026,
+      maxAttempts: 2,
+      url: 'https://collegeville.github.io/UDXFables/',
+      feedbackUrl: 'https://github.com/Collegeville/UDXFables/issues/new?title=Puzzle%20{id}%20({serial})',
+      conceptLabels: {
+        persona: 'Know your persona',
+        clarity: 'Clarity and order',
+        errors: 'Errors that help',
+        'first-contact': 'First contact',
+        consistency: 'Consistency',
+        agent: 'Agent needs',
+      },
+      help: `
+        <h2>How to play</h2>
+        <p>Each puzzle shows a small piece of a software product's experience (a README, install steps, an error message, help text, command output) and names who is using it. The same piece can serve one person well and let another down, so the question is always: good for whom?</p>
+        <ul>
+          <li><strong>Tap it:</strong> tap the part that lets the named person down.</li>
+          <li><strong>Pick one:</strong> choose the version that works better for them.</li>
+          <li><strong>Who:</strong> decide which person a piece serves well.</li>
+          <li><strong>Who gains:</strong> does a change help the people, the agent, both, or neither?</li>
+        </ul>
+        <h3>The cast</h3>
+        <ul>${BANK.cast.map((p) => `<li><strong>${p.name}</strong>, ${p.who}. ${p.goal} ${p.constraints}</li>`).join('')}</ul>
+        <p>Monday is the gentlest; the week climbs to a Sunday capstone: one artifact, a person and the agent who each trip on a different part, and a fix to weigh.</p>
+        <p>Every answer follows from what the named person needs, and is checked when the puzzles are built: each question has exactly one choice that fits. The people and the agent are fictional.</p>
+        <p>UDXFables is part of the Fables family of games, which keep people sharp at the skills AI now does quickly, so they can still judge its work.</p>`,
+    },
+
+    bank: BANK,
+
+    render(q, area, play) {
+      area.append(...RENDER[q.kind](q, play));
+    },
+
+    check(q, answer) {
+      return answer === q.answer ? { correct: true, mark: 'hit' } : { correct: false, mark: 'miss' };
+    },
+  });
+})();
