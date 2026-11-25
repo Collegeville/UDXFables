@@ -19,30 +19,39 @@ Each puzzle shows a journey stage: Discover, Install, First run, Daily use, Get 
 
 ## The cast
 
-`tools/personas.js` holds the persona library: four fictional personas, each with a goal, constraints and a list of needs.
+`tools/personas.js` holds the persona library: fictional personas, each with a goal, constraints and a list of needs.
 
 - **Ana**, a first-year grad student: a person, a user, a first-timer.
 - **Leo**, a lab scientist: a person, a user, an occasional visitor.
 - **Sam**, a research software engineer: a person, a developer, a daily power user.
 - **Relay**, an AI coding agent working for a user: an agent, a user, a daily power user.
 
-Stakeholder personas (sponsor, line management, project management, internal and external communities) come in phase 3.
+Pools add **Noor**, a data analyst who uses a screen reader, and five stakeholders: a sponsor, a line manager, a project manager, a developer on a neighboring team and a teacher from outside.
 
 ## Nothing is a matter of taste: every answer follows from the cast
 
 Every piece of an artifact in `tools/artifacts.js` lists the needs it fails, with a note saying why; every version, artifact and change does the same. `tools/build-bank.js` keeps a question only when exactly one choice fits the named person's needs, and stops if a hand-written answer disagrees. Whether a change serves the people, the agent or both is worked out from which side of the cast has the needs it meets. The tests re-derive every answer on their own.
 
-So the answers are only as good as the persona model. Puzzles that involve the agent (33 of 96) are marked for review. Open `review.html` from Finder to read them with their answers and explanations. The publish step does not copy that page to the site.
+So the answers are only as good as the persona model. Puzzles that involve the agent are marked for review. Open `review.html` from Finder to read them with their answers and explanations. The publish step does not copy that page to the site.
 
 ## The bank
 
-`node tools/build-bank.js` (under a second) writes `puzzles/bank.js`: four weeks of daily puzzles (28 days, 36 questions) from 2026-11-23, and 60 Unlimited questions across six concepts: know your persona, clarity and order, errors that help, first contact, consistency, and agent needs. No artifact appears twice in a week. Tool names (gridmerge, specfit, ...) are fictional.
+`node tools/build-bank.js` (under a second) writes `puzzles/bank.js`. The first edition is four weeks of daily puzzles (28 days, 36 questions) from 2026-11-23, and 60 Unlimited questions across six concepts: know your persona, clarity and order, errors that help, first contact, consistency, and agent needs. No artifact appears twice in a week. Tool names (gridmerge, specfit, ...) are fictional.
+
+Later material comes in **pools**, one file each in `tools/pools/` and listed in `tools/pools/index.js`. A pool is drawn only from its own artifacts and adds four weeks of daily puzzles after the ones before it, plus Unlimited puzzles at the end of that list, so adding a pool never changes an earlier puzzle (`test/fixtures/bank-v1.json` pins the first edition). Within a pool no question is asked twice, and no flaw in an artifact is asked about twice. Pools so far:
+
+1. **Transitions:** upgrades, migrations and deprecations.
+2. **Community:** asking for help, answering, reporting a problem, contributing.
+3. **Accessibility:** pictures and controls without labels, mouse-only actions, meaning carried by color, and too many choices at once. Adds **Noor**, a data analyst who uses a screen reader, to the cast; earlier puzzles keep the cast they were made with. The whole pool is marked for review.
+4. **Screens:** simple drawn screens and web pages, tapped piece by piece. Two weeks, marked for review.
+5. **Journey:** what someone needs at this moment, and the order of the steps. Two weeks.
+6. **Stakeholders:** status reports, roadmaps, funding updates and announcements, read by a sponsor, a line manager, a project manager, and people on neighboring teams and outside. Adds five people to the cast. Two weeks, marked for review.
+7. **Tradeoffs:** versions that serve one person at another’s cost, and the one that serves both. Two weeks, marked for review.
 
 ## Phases
 
-- **Phase 1 (this version):** text artifacts, the persona library, the Tap it, Pick one, Who and Who gains questions, and concepts 1 to 6.
-- **Phase 2:** simple drawn screens and web pages, the transition and community stages (upgrades, migrations, deprecations, getting help), and concepts 7 to 9 (accessibility and cognitive load, transitions, community and support).
-- **Phase 3:** what-do-they-need-now and order-the-journey puzzles, the stakeholder personas with status reports, roadmaps and funding updates, and tradeoff capstones across several personas.
+- **Phase 1:** text artifacts, the persona library, the Tap it, Pick one, Who and Who gains questions, and concepts 1 to 6.
+- **Phases 2 and 3:** added as pools (above): transitions, community, accessibility, drawn screens, journeys, stakeholders and tradeoffs.
 
 ## Preview
 

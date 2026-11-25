@@ -33,8 +33,10 @@
   }
 
   // The whole cast, folded away, for questions about more than one persona.
-  const castList = () => el('details', { class: 'ux-cast' }, el('summary', {}, 'The cast'),
-    el('ul', {}, BANK.cast.map((p) => el('li', {}, el('strong', {}, `${p.name}, ${p.who}. `), `${p.goal} ${p.constraints}`))));
+  // Questions made before Noor joined the cast are about the first four.
+  const FIRST_CAST = ['ana', 'leo', 'sam', 'relay'];
+  const castList = (q) => el('details', { class: 'ux-cast' }, el('summary', {}, 'The cast'),
+    el('ul', {}, BANK.cast.filter((p) => (q.cast ?? FIRST_CAST).includes(p.id)).map((p) => el('li', {}, el('strong', {}, `${p.name}, ${p.who}. `), `${p.goal} ${p.constraints}`))));
 
   const meta = (q) => el('p', { class: 'ux-meta' },
     el('span', { class: 'ux-stage' }, STAGES[q.stage] ?? q.stage), q.artifactKind ? ` · ${q.artifactKind}` : '');
@@ -51,12 +53,19 @@
     }, content);
   }
 
+  // A piece of a drawn screen.
+  const LOOKS = { title: 'title', text: 'text', button: 'button', icon: 'icon', field: 'box to fill in', picture: 'picture', link: 'link', check: 'checkbox', menu: 'menu' };
+  const piece = (c) => el('span', { class: `ux-look ux-look-${c.look}` }, c.label);
+
+  const people = (q, play) => el('ul', { class: 'ux-options' }, q.choices.map((c, i) => el('li', {},
+    button(q, play, i, [el('span', { class: 'ux-name' }, `${c.persona.name}, ${c.persona.who}`), el('span', { class: 'ux-small' }, c.persona.constraints)], c.label))));
+
   const RENDER = {
     // Tap the part that fails the persona: the artifact itself, one button per part.
     failure(q, play) {
       return [personaCard(q.persona), meta(q), el('p', { class: 'ux-prompt' }, q.prompt),
-        el('ol', { class: 'ux-parts', 'aria-label': `${q.artifactKind}, one button per part` },
-          q.choices.map((c, i) => el('li', {}, button(q, play, i, el('pre', {}, c.label), `Part ${i + 1}: ${c.label}`, 'ux-part'))))];
+        el('ol', { class: `ux-parts${q.choices[0].look ? ' ux-screen' : ''}`, 'aria-label': `${q.artifactKind}, one button per part` },
+          q.choices.map((c, i) => el('li', {}, button(q, play, i, c.look ? piece(c) : el('pre', {}, c.label), `Part ${i + 1}${c.look ? `, ${LOOKS[c.look]}` : ''}: ${c.label}`, 'ux-part'))))];
     },
     better(q, play) {
       return [personaCard(q.persona), meta(q), el('p', { class: 'ux-situation' }, q.situation), el('p', { class: 'ux-prompt' }, q.prompt),
@@ -68,8 +77,48 @@
         el('ul', { class: 'ux-options' }, q.choices.map((c, i) => el('li', {},
           button(q, play, i, [el('span', { class: 'ux-name' }, `${c.persona.name}, ${c.persona.who}`), el('span', { class: 'ux-small' }, c.persona.constraints)], c.label))))];
     },
+    now(q, play) {
+      return [personaCard(q.persona), meta(q), el('p', { class: 'ux-situation' }, q.situation), el('p', { class: 'ux-prompt' }, q.prompt),
+        el('ul', { class: 'ux-options' }, q.choices.map((c, i) => el('li', {}, button(q, play, i, el('span', {}, c.label), c.label))))];
+    },
+    both(q, play) {
+      return [...q.personas.map(personaCard), meta(q), el('p', { class: 'ux-situation' }, q.situation), el('p', { class: 'ux-prompt' }, q.prompt),
+        el('ul', { class: 'ux-options' }, q.choices.map((c, i) => el('li', {},
+          button(q, play, i, [el('span', { class: 'ux-version' }, c.label), el('pre', {}, c.text)], `${c.label}: ${c.text}`))))];
+    },
+    loses(q, play) {
+      return [meta(q), el('p', { class: 'ux-situation' }, q.situation), el('pre', { class: 'ux-artifact', tabindex: '0', 'aria-label': q.artifactKind }, q.text), el('p', { class: 'ux-prompt' }, q.prompt), people(q, play)];
+    },
+    gains(q, play) {
+      return [meta(q), el('p', { class: 'ux-change' }, q.change), el('p', { class: 'ux-prompt' }, q.prompt), people(q, play)];
+    },
+    // Tap the steps in order; the order is checked once all are placed.
+    order(q, play) {
+      const picked = [];
+      const wrap = el('div', {});
+      const draw = () => {
+        wrap.replaceChildren(
+          el('ol', { class: 'ux-options ux-order' }, q.choices.map((c, i) => {
+            const place = picked.indexOf(i);
+            const belongs = q.answer.indexOf(i);
+            const shown = play.done ? belongs + 1 : place >= 0 ? place + 1 : '·';
+            return el('li', {}, el('button', {
+              type: 'button', class: `ux-option ux-step${play.done ? ' is-answer' : place >= 0 ? ' placed' : ''}`, disabled: play.done || place >= 0,
+              'aria-label': `${c.label}${play.done ? `, belongs ${belongs + 1}` : place >= 0 ? `, placed ${place + 1}` : ''}`,
+              onclick: () => {
+                picked.push(i);
+                if (picked.length === q.choices.length) play.submit([...picked]);
+                else draw();
+              },
+            }, el('span', { class: 'ux-place', 'aria-hidden': 'true' }, String(shown)), el('span', {}, c.label)));
+          })),
+          ...(!play.done && picked.length ? [el('button', { type: 'button', class: 'fables-button secondary', onclick: () => { picked.length = 0; draw(); } }, 'Start over')] : []));
+      };
+      draw();
+      return [personaCard(q.persona), el('p', { class: 'ux-situation' }, q.situation), el('p', { class: 'ux-prompt' }, q.prompt), wrap];
+    },
     serves(q, play) {
-      return [meta(q), el('p', { class: 'ux-change' }, q.change), el('p', { class: 'ux-prompt' }, q.prompt), castList(),
+      return [meta(q), el('p', { class: 'ux-change' }, q.change), el('p', { class: 'ux-prompt' }, q.prompt), castList(q),
         el('ul', { class: 'ux-options ux-grid' }, q.choices.map((c, i) => el('li', {}, button(q, play, i, el('span', {}, c.label), c.label))))];
     },
   };
@@ -93,6 +142,13 @@
         'first-contact': 'First contact',
         consistency: 'Consistency',
         agent: 'Agent needs',
+        transitions: 'Upgrades and transitions',
+        community: 'Community and support',
+        accessibility: 'Access and attention',
+        screens: 'Screens and pages',
+        journey: 'The journey',
+        stakeholders: 'Stakeholders',
+        tradeoffs: 'Tradeoffs',
       },
       help: `
         <h2>How to play</h2>
@@ -102,6 +158,8 @@
           <li><strong>Pick one:</strong> choose the version that works better for them.</li>
           <li><strong>Who:</strong> decide which person a piece serves well.</li>
           <li><strong>Who gains:</strong> does a change help the people, the agent, both, or neither?</li>
+          <li><strong>For both, Who loses:</strong> which version works for two people at once, and who pays for a choice?</li>
+          <li><strong>What now, Journey:</strong> what does someone need at this moment, and in what order do the steps come?</li>
         </ul>
         <h3>The cast</h3>
         <ul>${BANK.cast.map((p) => `<li><strong>${p.name}</strong>, ${p.who}. ${p.goal} ${p.constraints}</li>`).join('')}</ul>
@@ -117,6 +175,10 @@
     },
 
     check(q, answer) {
+      if (q.kind === 'order') {
+        const right = answer.filter((v, i) => v === q.answer[i]).length;
+        return right === answer.length ? { correct: true, mark: 'hit' } : { correct: false, mark: right ? 'near' : 'miss' };
+      }
       return answer === q.answer ? { correct: true, mark: 'hit' } : { correct: false, mark: 'miss' };
     },
   });

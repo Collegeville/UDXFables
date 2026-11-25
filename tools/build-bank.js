@@ -13,17 +13,20 @@
 const { writeFileSync } = require('node:fs');
 const { join } = require('node:path');
 const Fables = require('../fables-core/fables.js');
-const { NEEDS, PERSONAS, sideOf } = require('./personas.js');
+const { NEEDS, PERSONAS, FIRST_CAST, sideOf } = require('./personas.js');
 const { FAILURES, BETTER, WHO, CHANGES } = require('./artifacts.js');
+const { POOLS } = require('./pools/index.js');
 
 const SEED = 'udxfables-v1';
 const FIRST_MONDAY = '2026-11-23';
 const WEEKS = 4;
 const ROOT = join(__dirname, '..');
 const TOOLS = ['tidyrun', 'gridmerge', 'specfit', 'cellcount', 'tracealign', 'meshprep', 'logsift', 'datapack'];
-const STAGES = { discover: 'Discover', install: 'Install', 'first-run': 'First run', 'daily-use': 'Daily use', 'get-help': 'Get help', contribute: 'Contribute' };
+const STAGES = { discover: 'Discover', install: 'Install', 'first-run': 'First run', 'daily-use': 'Daily use', 'get-help': 'Get help', contribute: 'Contribute', upgrade: 'Upgrade' };
 const CONCEPTS = ['persona', 'clarity', 'errors', 'first-contact', 'consistency', 'agent'];
 const LETTERS = ['A', 'B', 'C'];
+
+let cast = FIRST_CAST; // whose needs are being asked about; a pool may set its own
 
 function rng(seedText) {
   let h = 1779033703 ^ seedText.length;
@@ -69,14 +72,14 @@ const Q = {
     const [answer, needs] = bad[0];
     const p = PERSONAS[persona];
     const others = a.parts.filter((x, i) => i !== answer && x.fails.length)
-      .map((x) => ({ x, who: Object.keys(PERSONAS).filter((q) => hits(x.fails, q).length) }))
+      .map((x) => ({ x, who: cast.filter((q) => hits(x.fails, q).length) }))
       .filter((o) => o.who.length);
     const aside = others.length ? ` The part ${quote(fill(others[0].x.text, tool))} doesn't trouble ${p.name}, though it would let ${others[0].who.map((q) => PERSONAS[q].name).join(' and ')} down.` : '';
     const concept = persona === 'relay' ? 'agent' : needs.includes('stable') ? 'consistency' : a.concept;
     return {
       kind: 'failure', source: a.key, label: 'Tap it', concept, persona: personaCard(persona), stage: a.stage, artifactKind: a.kind,
       prompt: `Tap the part that lets ${p.name} down.`,
-      choices: a.parts.map((x) => ({ label: fill(x.text, tool) })), answer,
+      choices: a.parts.map((x) => ({ label: fill(x.text, tool), ...(x.look && { look: x.look }) })), answer,
       explanation: `${p.name} needs ${needList(needs)}. ${fill(a.parts[answer].note, tool)}${aside}`,
       review: persona === 'relay', failsNeeds: needs,
     };
@@ -101,7 +104,7 @@ const Q = {
   },
 
   who(w, tool, r) {
-    const ids = Object.keys(PERSONAS);
+    const ids = cast;
     const served = ids.filter((q) => !hits(Object.keys(w.fails), q).length);
     const failed = ids.filter((q) => hits(Object.keys(w.fails), q).length);
     if (!served.length || !failed.length) fail(`${w.key}: served ${served}, failed ${failed}`);
@@ -119,11 +122,11 @@ const Q = {
   },
 
   serves(c, tool, extra = {}) {
-    const sides = new Set(c.meets.map(sideOf));
+    const sides = new Set(c.meets.map((n) => sideOf(n, cast)));
     const human = sides.has('human') || sides.has('both');
     const agent = sides.has('agent') || sides.has('both');
     const answer = human && agent ? 2 : human ? 0 : agent ? 1 : 3;
-    const who = (n) => Object.values(PERSONAS).filter((p) => p.needs.includes(n)).map((p) => p.name).join(' and ');
+    const who = (n) => cast.map((id) => PERSONAS[id]).filter((p) => p.needs.includes(n)).map((p) => p.name).join(' and ');
     const explanation = c.meets.length
       ? `It gives ${c.meets.map((n) => `${NEEDS[n].label} (needed by ${who(n)})`).join(', and ')}.`
       : "It meets no one's need in the cast. It may be pleasant, but nobody here was stuck without it.";
@@ -131,16 +134,92 @@ const Q = {
       kind: 'serves', source: c.key, label: 'Who gains', concept: agent ? 'agent' : 'persona', stage: extra.stage ?? 'daily-use',
       change: fill(c.text, tool),
       prompt: 'Who in the cast does this change serve?',
-      choices: [{ label: 'The people: Ana, Leo, Sam' }, { label: 'The agent: Relay' }, { label: 'Both' }, { label: 'Neither' }], answer,
+      choices: [{ label: `The people: ${cast.map((id) => PERSONAS[id]).filter((p) => p.kind === 'human').map((p) => p.name).join(', ')}` }, { label: 'The agent: Relay' }, { label: 'Both' }, { label: 'Neither' }], answer,
       explanation, review: agent, ...extra,
     };
   },
 };
 
+// Questions that only pools ask.
+Object.assign(Q, {
+  now(n, tool, r) {
+    const p = PERSONAS[n.persona];
+    if (!p.needs.includes(n.need)) fail(`${n.key}: ${p.name} does not need ${n.need}`);
+    const good = n.options.map((o) => o.meets.includes(n.need));
+    if (good.filter(Boolean).length !== 1) fail(`${n.key}: ${good.filter(Boolean).length} options meet ${n.need}`);
+    const order = r.shuffle(n.options.map((_, i) => i));
+    return {
+      kind: 'now', source: n.key, label: 'What now', concept: 'journey', persona: personaCard(n.persona), stage: n.stage, artifactKind: 'Situation',
+      situation: fill(n.situation, tool), prompt: `What would help ${p.name} most right now?`,
+      choices: order.map((i) => ({ label: fill(n.options[i].text, tool) })), answer: order.indexOf(good.indexOf(true)),
+      explanation: `${p.name} needs ${NEEDS[n.need].label}. ${fill(n.why, tool)}`, review: n.persona === 'relay',
+    };
+  },
+  order(o, tool, r) {
+    // Every order that respects what must come before; there must be exactly one.
+    const orders = [];
+    const walk = (done) => {
+      if (done.length === o.steps.length) { orders.push(done); return; }
+      o.steps.forEach((s, i) => { if (!done.includes(i) && s.after.every((k) => done.includes(k))) walk([...done, i]); });
+    };
+    walk([]);
+    if (orders.length !== 1) fail(`${o.key}: ${orders.length} orders are possible`);
+    let shown = r.shuffle(o.steps.map((_, i) => i));
+    if (shown.every((v, i) => v === orders[0][i])) shown = [...shown.slice(1), shown[0]]; // never already in order
+    const p = PERSONAS[o.persona];
+    return {
+      kind: 'order', source: o.key, label: 'Journey', concept: 'journey', persona: personaCard(o.persona), stage: 'discover', artifactKind: 'Journey',
+      situation: fill(o.situation, tool), prompt: 'Tap the steps in the order they happen.',
+      choices: shown.map((i) => ({ label: fill(o.steps[i].text, tool) })), answer: orders[0].map((i) => shown.indexOf(i)),
+      explanation: `Each step needs the one before it: ${orders[0].map((i) => fill(o.steps[i].text, tool)).join('; then ')}.`, review: o.persona === 'relay',
+    };
+  },
+  // Three versions: which fails none of the needs of either person?
+  both(b, pair, tool, r) {
+    const ok = b.versions.map((v, i) => [i, pair.flatMap((p) => hits(Object.keys(v.fails), p))]).filter(([, h]) => !h.length);
+    if (ok.length !== 1) fail(`${b.key} for ${pair}: ${ok.length} versions fit both`);
+    const order = r.shuffle(b.versions.map((_, i) => i));
+    const names = pair.map((p) => PERSONAS[p].name);
+    const why = order.map((v, k) => [k, pair.map((p) => [p, hits(Object.keys(b.versions[v].fails), p)[0]]).filter(([, n]) => n)]).filter(([, w]) => w.length)
+      .map(([k, w]) => `Version ${LETTERS[k]} lets ${w.map(([p]) => PERSONAS[p].name).join(' and ')} down: ${[...new Set(w.map(([, n]) => b.versions[order[k]].fails[n]))].join(' ')}`);
+    return {
+      kind: 'both', source: b.key, label: 'For both', concept: 'tradeoffs', personas: pair.map(personaCard), stage: b.stage, artifactKind: b.kind,
+      situation: fill(b.situation, tool), prompt: `Which version works for both ${names.join(' and ')}?`,
+      choices: order.map((v, k) => ({ label: `Version ${LETTERS[k]}`, text: fill(b.versions[v].text, tool), version: v })), answer: order.indexOf(ok[0][0]),
+      explanation: why.join(' '), review: pair.includes('relay'),
+    };
+  },
+  // One version: who of these does it let down?
+  loses(b, v, people, tool, r) {
+    const down = people.filter((p) => hits(Object.keys(b.versions[v].fails), p).length);
+    if (down.length !== 1) fail(`${b.key} version ${v}: lets down ${down}`);
+    const order = r.shuffle(people);
+    const need = hits(Object.keys(b.versions[v].fails), down[0])[0];
+    return {
+      kind: 'loses', source: b.key, label: 'Who loses', concept: 'tradeoffs', stage: b.stage, artifactKind: b.kind, version: v,
+      situation: fill(b.situation, tool), text: fill(b.versions[v].text, tool), prompt: 'Suppose this version is chosen. Who loses out?',
+      choices: order.map((p) => ({ label: PERSONAS[p].name, persona: personaCard(p) })), answer: order.indexOf(down[0]),
+      explanation: `${PERSONAS[down[0]].name} needs ${NEEDS[need].label}. ${fill(b.versions[v].fails[need], tool)} The others get what they need from it.`, review: people.includes('relay'),
+    };
+  },
+  // A change, and several people: whose need does it meet?
+  gains(c, people, tool, r, extra = {}) {
+    const up = people.filter((p) => c.meets.some((n) => PERSONAS[p].needs.includes(n)));
+    if (up.length !== 1) fail(`${c.key}: helps ${up}`);
+    const order = r.shuffle(people);
+    const need = c.meets.find((n) => PERSONAS[up[0]].needs.includes(n));
+    return {
+      kind: 'gains', source: c.key, label: 'Who gains', concept: 'stakeholders', stage: 'daily-use', change: fill(c.text, tool), prompt: 'Who does this change help most?',
+      choices: order.map((p) => ({ label: PERSONAS[p].name, persona: personaCard(p) })), answer: order.indexOf(up[0]),
+      explanation: `${PERSONAS[up[0]].name} needs ${NEEDS[need].label}. No one else here was missing that.`, review: people.includes('relay'), ...extra,
+    };
+  },
+});
+
 // ---------- what can be asked, checked once with a stand-in tool name
 
 const tryQ = (f) => { try { return f(); } catch { return null; } };
-const ids = Object.keys(PERSONAS);
+const ids = FIRST_CAST;
 const CANDIDATES = {
   failure: FAILURES.flatMap((a) => ids.filter((p) => tryQ(() => Q.failure(a, p, 'x'))).map((p) => ({ src: a, persona: p, q: Q.failure(a, p, 'x') }))),
   better: BETTER.flatMap((b) => ids.filter((p) => tryQ(() => Q.better(b, p, 'x', rng('c')))).map((p) => ({ src: b, persona: p }))),
@@ -252,6 +331,155 @@ function unlimitedPuzzles(seen) {
   return out;
 }
 
+// ---------- pools: later material, four weeks each
+// A pool is tools/pools/<name>.js. Its weeks and Unlimited puzzles draw only on its own artifacts,
+// so adding a pool never changes an earlier puzzle. Each question (artifact and persona) is asked at
+// most once across a pool's weeks, and no artifact appears twice in a week.
+
+const POOL_DAYS = { 1: 'who', 2: 'better', 3: 'failure', 4: 'failure', 5: 'failure', 6: 'agent', 7: 'capstone' };
+
+function poolCandidates(pool) {
+  const people = cast.filter((id) => PERSONAS[id].kind === 'human');
+  const failures = pool.FAILURES.flatMap((a) => cast.filter((p) => tryQ(() => Q.failure(a, p, 'x'))).map((p) => ({ src: a, persona: p, type: 'failure' })));
+  const better = pool.BETTER.flatMap((b) => cast.filter((p) => tryQ(() => Q.better(b, p, 'x', rng('c')))).map((p) => ({ src: b, persona: p, type: 'better' })));
+  const capstone = pool.FAILURES.flatMap((a) => {
+    const agentQ = tryQ(() => Q.failure(a, 'relay', 'x'));
+    if (!agentQ || !a.parts[agentQ.answer].fix) return [];
+    return failures.filter((c) => c.src === a && c.persona !== 'relay' && Q.failure(a, c.persona, 'x').answer !== agentQ.answer).map((c) => ({ ...c, type: 'capstone' }));
+  });
+  return {
+    who: pool.WHO.filter((w) => tryQ(() => Q.who(w, 'x', rng('c')))).map((w) => ({ src: w, type: 'who' })),
+    better: better.filter((c) => people.includes(c.persona)),
+    failure: failures.filter((c) => people.includes(c.persona)),
+    agent: [...failures, ...better].filter((c) => c.persona === 'relay'),
+    capstone,
+  };
+}
+
+function poolQuestions(c, tool, r) {
+  if (c.type === 'who') return [Q.who(c.src, tool, r)];
+  if (c.type === 'better') return [Q.better(c.src, c.persona, tool, r)];
+  if (c.type === 'failure') return [Q.failure(c.src, c.persona, tool)];
+  const agent = Q.failure(c.src, 'relay', tool);
+  const { fix } = c.src.parts[agent.answer];
+  return [Q.failure(c.src, c.persona, tool), agent,
+    Q.serves({ key: `${c.src.key}#fix${agent.answer}`, text: `A fix for Relay's problem: ${fix.text}`, meets: fix.meets }, tool, { stage: c.src.stage, artifactKind: c.src.kind, choicesFrom: 'fix' })];
+}
+
+// What makes a question its own: the artifact and, for a flaw to tap, which part. No flaw is asked
+// about twice, for a person or the agent.
+const askId = (c, persona = c.persona) => `${c.src.key}|${['failure', 'capstone'].includes(c.type) ? `part${Q.failure(c.src, persona, 'x').answer}` : `${c.type} ${persona ?? ''}`}`;
+
+const poolMoral = (pool, c) => c.src.moral ?? pool.moral;
+const inPool = (pool, q) => ({ ...q, ...(q.kind === 'serves' && { cast }), pool: pool.key, concept: q.concept === 'agent' ? 'agent' : pool.concept, review: q.review || !!pool.review });
+
+// A pool may lay out its own weeks: pool.WEEKS lists, for each day, what it asks. `pool.question`
+// turns one entry into a question; the journey pool's entries are keys of its NOW and ORDER lists.
+function poolOwnWeeks(pool, firstWeek) {
+  const asked = new Set();
+  const make = (entry, tool, r) => {
+    const id = JSON.stringify(entry);
+    if (asked.has(id)) throw new Error(`${pool.key}: asks ${id} twice`);
+    asked.add(id);
+    return pool.question ? pool.question(entry, tool, r, Q) : (() => {
+      const n = pool.NOW?.find((x) => x.key === entry);
+      return n ? Q.now(n, tool, r) : Q.order(pool.ORDER.find((x) => x.key === entry), tool, r);
+    })();
+  };
+  const moralOf = (entry) => pool.moralOf?.(entry) ?? [...(pool.NOW ?? []), ...(pool.ORDER ?? [])].find((x) => x.key === entry)?.moral ?? pool.moral;
+  const daily = pool.WEEKS.flatMap((week, w) => {
+    const days = week.map((entries, i) => {
+      const r = rng(`${SEED}:pool:${pool.key}:w${w}:${i}`);
+      const tool = r.pick(TOOLS);
+      const parts = entries.map((e) => inPool(pool, make(e, tool, r)));
+      parts[parts.length - 1].moral = moralOf(entries[0]);
+      const difficultyInputs = { level: LEVEL_SCORE[i + 1], personas: 1, problems: parts.length, stages: 1, agent: parts.some((p) => p.review) ? 1 : 0 };
+      return { parts, difficulty: Fables.difficultyScore(difficultyInputs, { level: 1, personas: 0.1, problems: 0.05, stages: 0.05, agent: 0.1 }), difficultyInputs, concept: pool.concept, capstone: i === 6 };
+    });
+    return Fables.planWeek(days, Fables.addDays(FIRST_MONDAY, 7 * (firstWeek + w))).map((day, i) => ({ ...day, level: i === 6 ? 'capstone' : i + 1 }));
+  });
+  const unlimited = (pool.EXTRA ?? []).map((entry, k) => {
+    const r = rng(`${SEED}:pool:${pool.key}:u:${k}`);
+    return { ...inPool(pool, make(entry, TOOLS[k % TOOLS.length], r)), moral: moralOf(entry), level: 3, difficulty: 3 };
+  });
+  return { daily, unlimited };
+}
+
+// Lays out a pool's weeks by search: some choices leave a later day with nothing to ask.
+function poolWeeks(pool, firstWeek) {
+  const cands = poolCandidates(pool);
+  for (let attempt = 0; attempt < 4000; attempt++) {
+    const r = rng(`${SEED}:pool:${pool.key}:${attempt}`);
+    const asked = new Set();
+    const uses = new Map();
+    const weeks = [];
+    // Questions a day would ask: a capstone asks its person's question and the agent's.
+    const ids = (c) => (c.type === 'capstone' ? [askId(c), askId(c, 'relay')] : [askId(c)]);
+    const pickDay = (level, used) => {
+      const pool_ = r.shuffle(cands[POOL_DAYS[level]]).filter((c) => !used.has(c.src.key) && ids(c).every((x) => !asked.has(x)));
+      // Least-used artifact first, so every artifact gets its turn.
+      const c = pool_.sort((a, b) => (uses.get(a.src.key) ?? 0) - (uses.get(b.src.key) ?? 0))[0];
+      if (!c) return null;
+      used.add(c.src.key);
+      uses.set(c.src.key, (uses.get(c.src.key) ?? 0) + 1);
+      ids(c).forEach((x) => asked.add(x));
+      return c;
+    };
+    let ok = true;
+    for (let w = 0; ok && w < pool.weeks; w++) {
+      const used = new Set();
+      const week = {};
+      for (const level of [7, 6, 5, 4, 3, 2, 1]) {
+        week[level] = pickDay(level, used);
+        if (!week[level]) { ok = false; break; }
+      }
+      weeks.push(week);
+    }
+    if (!ok) continue;
+    const daily = weeks.flatMap((week, w) => {
+      const days = [1, 2, 3, 4, 5, 6, 7].map((level) => {
+        const c = week[level];
+        const r2 = rng(`${SEED}:pool:${pool.key}:w${w}:L${level}`);
+        const parts = poolQuestions(c, r2.pick(TOOLS), r2).map((q) => inPool(pool, q));
+        parts[parts.length - 1].moral = poolMoral(pool, c);
+        const difficultyInputs = { level: LEVEL_SCORE[level], personas: new Set(parts.map((p) => p.persona?.id).filter(Boolean)).size, problems: parts.length, stages: 1, agent: parts.some((p) => p.review) ? 1 : 0 };
+        return { parts, difficulty: Fables.difficultyScore(difficultyInputs, { level: 1, personas: 0.1, problems: 0.05, stages: 0.05, agent: 0.1 }), difficultyInputs, concept: parts[0].concept, capstone: level === 7 };
+      });
+      return Fables.planWeek(days, Fables.addDays(FIRST_MONDAY, 7 * (firstWeek + w))).map((day, i) => ({ ...day, level: i === 6 ? 'capstone' : i + 1 }));
+    });
+    return { daily, asked };
+  }
+  throw new Error(`${pool.key}: could not lay out ${pool.weeks} weeks`);
+}
+
+// A pool's Unlimited puzzles: the questions its weeks did not ask, then its changes to weigh.
+function poolUnlimited(pool, asked) {
+  const cands = poolCandidates(pool);
+  const left = [];
+  for (const c of [...cands.better, ...cands.failure, ...cands.agent]) {
+    if (asked.has(askId(c))) continue;
+    asked.add(askId(c));
+    left.push(c);
+  }
+  const level = { who: 1, better: 2, serves: 3, failure: 4 };
+  const out = left.map((c, k) => {
+    const r = rng(`${SEED}:pool:${pool.key}:u:${c.src.key}:${c.persona}`);
+    const [q] = poolQuestions(c, TOOLS[k % TOOLS.length], r);
+    return { ...inPool(pool, q), moral: poolMoral(pool, c) };
+  });
+  pool.CHANGES.forEach((c, k) => out.push({ ...inPool(pool, Q.serves(c, TOOLS[k % TOOLS.length])), moral: pool.moral }));
+  return out.map((q) => ({ ...q, level: level[q.kind], difficulty: level[q.kind] })).sort((a, b) => a.level - b.level);
+}
+
+function withCast(ids, make) {
+  cast = ids;
+  try {
+    return make();
+  } finally {
+    cast = FIRST_CAST;
+  }
+}
+
 const tidy = (q) => {
   const { failsNeeds, choicesFrom, ...rest } = q;
   return Object.fromEntries(Object.entries(rest).filter(([, v]) => v !== undefined));
@@ -267,6 +495,22 @@ function build() {
     const days = [...[1, 2, 3, 4, 5, 6].map((level) => dayFor(level, w, seen, rng(`${SEED}:w${w}:L${level}:${plan.int(0, 1e9)}`), weekUsed)), capstone];
     for (const [i, day] of Fables.planWeek(days, Fables.addDays(FIRST_MONDAY, 7 * w)).entries()) daily.push({ ...day, level: i === 6 ? 'capstone' : i + 1 });
   }
+  const poolUnlimiteds = [];
+  let week = WEEKS;
+  for (const pool of POOLS) {
+    withCast(pool.cast ?? FIRST_CAST, () => {
+      if (pool.WEEKS) {
+        const { daily: days, unlimited: more } = poolOwnWeeks(pool, week);
+        daily.push(...days);
+        poolUnlimiteds.push(...more);
+        return;
+      }
+      const { daily: days, asked } = poolWeeks(pool, week);
+      daily.push(...days);
+      poolUnlimiteds.push(...poolUnlimited(pool, asked));
+    });
+    week += pool.weeks;
+  }
   const numberedDaily = Fables.assignSerials(daily).map((d) => {
     const id = `ux-d-${String(d.serial).padStart(4, '0')}`;
     const attempts = (p) => Math.max(1, Math.min(2, p.choices.length - 2));
@@ -277,14 +521,14 @@ function build() {
     return { id, ...d, parts: d.parts.map((p, k) => ({ id: `${id}${'abc'[k]}`, ...tidy(p), maxAttempts: attempts(p) })) };
   });
   const unlimited = unlimitedPuzzles(seen).sort((a, b) => a.level - b.level);
-  const numberedUnlimited = Fables.assignSerials(unlimited).map((p) => ({ id: `ux-u-${String(p.serial).padStart(4, '0')}`, ...tidy(p), maxAttempts: Math.max(1, Math.min(2, p.choices.length - 2)) }));
-  const cast = Object.keys(PERSONAS).map(personaCard);
-  const bank = { game: 'UDXFables', seed: SEED, generator: 'build-bank.js v1', firstDay: FIRST_MONDAY, cast, stages: STAGES, daily: numberedDaily, unlimited: numberedUnlimited };
+  const numberedUnlimited = Fables.assignSerials([...unlimited, ...poolUnlimiteds]).map((p) => ({ id: `ux-u-${String(p.serial).padStart(4, '0')}`, ...tidy(p), maxAttempts: Math.max(1, Math.min(2, p.choices.length - 2)) }));
+  const everyone = Object.keys(PERSONAS).map(personaCard);
+  const bank = { game: 'UDXFables', seed: SEED, generator: 'build-bank.js v2', firstDay: FIRST_MONDAY, cast: everyone, stages: STAGES, daily: numberedDaily, unlimited: numberedUnlimited };
   Fables.assertBank(bank);
   return bank;
 }
 
-module.exports = { build, Q, CANDIDATES, CAPSTONES };
+module.exports = { build, Q, CANDIDATES, CAPSTONES, withCast, poolCandidates };
 
 if (require.main === module) {
   const bank = build();
