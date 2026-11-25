@@ -54,6 +54,56 @@ window.UDXFABLES_BANK = {
    "level": "weekly user",
    "goal": "Check this week’s results before the team meeting.",
    "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+  },
+  {
+   "id": "imani",
+   "name": "Imani",
+   "who": "the project’s sponsor",
+   "kind": "human",
+   "role": "sponsor",
+   "level": "reads twice a year",
+   "goal": "Decide whether to keep funding the work, and explain why.",
+   "constraints": "Has ten minutes. Must be able to tell others what the money changed."
+  },
+  {
+   "id": "victor",
+   "name": "Victor",
+   "who": "the team’s line manager",
+   "kind": "human",
+   "role": "line manager",
+   "level": "reads every month",
+   "goal": "Keep the team healthy, and find help where it is missing.",
+   "constraints": "Looks after people on several projects. Doesn’t use the tool."
+  },
+  {
+   "id": "mei",
+   "name": "Mei",
+   "who": "the project manager",
+   "kind": "human",
+   "role": "project manager",
+   "level": "reads every week",
+   "goal": "Know whether the next date will be met, and what could stop it.",
+   "constraints": "Plans several projects that depend on each other."
+  },
+  {
+   "id": "tomas",
+   "name": "Tomas",
+   "who": "a developer on a neighboring team",
+   "kind": "human",
+   "role": "internal community",
+   "level": "builds on it daily",
+   "goal": "Keep their own software working as this one changes.",
+   "constraints": "Finds out about changes when something breaks, unless told."
+  },
+  {
+   "id": "grace",
+   "name": "Grace",
+   "who": "a teacher who found the project online",
+   "kind": "human",
+   "role": "external community",
+   "level": "new to it",
+   "goal": "See whether the class could use it, and lend a hand.",
+   "constraints": "Outside the field and the organization. Knows nobody on the team."
   }
  ],
  "stages": {
@@ -8957,7 +9007,7 @@ window.UDXFABLES_BANK = {
        "label": "Checks that an old project still opens"
       },
       {
-       "label": "Backs up his projects before going on"
+       "label": "Backs up the projects before going on"
       },
       {
        "label": "Upgrades"
@@ -8969,7 +9019,7 @@ window.UDXFABLES_BANK = {
       3,
       1
      ],
-     "explanation": "Each step needs the one before it: Reads what the upgrade will change; then Backs up his projects before going on; then Upgrades; then Checks that an old project still opens.",
+     "explanation": "Each step needs the one before it: Reads what the upgrade will change; then Backs up the projects before going on; then Upgrades; then Checks that an old project still opens.",
      "review": false,
      "pool": "journey",
      "maxAttempts": 2
@@ -9541,6 +9591,1034 @@ window.UDXFABLES_BANK = {
    "date": "2027-04-11",
    "level": "capstone",
    "serial": 140
+  },
+  {
+   "id": "ux-d-0141",
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": false,
+   "date": "2027-04-12",
+   "level": 1,
+   "serial": 141,
+   "kind": "who",
+   "source": "st-who-sponsor",
+   "label": "Who",
+   "stage": "discover",
+   "artifactKind": "One-page summary",
+   "text": "What changed: two labs finish in a day what took a week.\nIn everyday words: it finds faults in sensor data early.\nWhat we ask: approve year three by June 1.",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Victor",
+     "persona": {
+      "id": "victor",
+      "name": "Victor",
+      "who": "the team’s line manager",
+      "kind": "human",
+      "role": "line manager",
+      "level": "reads every month",
+      "goal": "Keep the team healthy, and find help where it is missing.",
+      "constraints": "Looks after people on several projects. Doesn’t use the tool."
+     }
+    },
+    {
+     "label": "Imani",
+     "persona": {
+      "id": "imani",
+      "name": "Imani",
+      "who": "the project’s sponsor",
+      "kind": "human",
+      "role": "sponsor",
+      "level": "reads twice a year",
+      "goal": "Decide whether to keep funding the work, and explain why.",
+      "constraints": "Has ten minutes. Must be able to tell others what the money changed."
+     }
+    },
+    {
+     "label": "Mei",
+     "persona": {
+      "id": "mei",
+      "name": "Mei",
+      "who": "the project manager",
+      "kind": "human",
+      "role": "project manager",
+      "level": "reads every week",
+      "goal": "Know whether the next date will be met, and what could stop it.",
+      "constraints": "Plans several projects that depend on each other."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "It fits Imani's needs. Nothing on who has too much to do, which a line manager looks for. No schedule for a project manager.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "A sponsor reads for the difference and the decision.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0142",
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": false,
+   "date": "2027-04-13",
+   "level": 2,
+   "serial": 142,
+   "kind": "better",
+   "source": "st-ask",
+   "label": "Pick one",
+   "persona": {
+    "id": "imani",
+    "name": "Imani",
+    "who": "the project’s sponsor",
+    "kind": "human",
+    "role": "sponsor",
+    "level": "reads twice a year",
+    "goal": "Decide whether to keep funding the work, and explain why.",
+    "constraints": "Has ten minutes. Must be able to tell others what the money changed."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Funding update",
+   "situation": "Two ways to end a funding update.",
+   "prompt": "Which version works better for Imani?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Please decide by June 1: fund a third year at the same level, or\nclose the project in December.",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "We hope this conveys the value of the work, and look forward to a\nfruitful dialogue.",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Imani needs the decision that is wanted, and by when. Version B: It asks for nothing that can be decided.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "A decision needs a question and a date.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0143",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": false,
+   "date": "2027-04-14",
+   "level": 3,
+   "serial": 143,
+   "kind": "failure",
+   "source": "st-status",
+   "label": "Tap it",
+   "persona": {
+    "id": "mei",
+    "name": "Mei",
+    "who": "the project manager",
+    "kind": "human",
+    "role": "project manager",
+    "level": "reads every week",
+    "goal": "Know whether the next date will be met, and what could stop it.",
+    "constraints": "Plans several projects that depend on each other."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Status report",
+   "prompt": "Tap the part that lets Mei down.",
+   "choices": [
+    {
+     "label": "cellcount: status for March"
+    },
+    {
+     "label": "Impact: the usual good things."
+    },
+    {
+     "label": "Team: everyone is as busy as ever."
+    },
+    {
+     "label": "Schedule: we are getting there."
+    },
+    {
+     "label": "Interfaces: some things other teams use have moved."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Mei needs the next dates, and whether they will be met. A project manager needs the next date and whether it will be met. The part “Impact: the usual good things.” doesn't trouble Mei, though it would let Imani down.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "A status report has several readers; give each a line.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0144",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": false,
+   "date": "2027-04-15",
+   "level": 4,
+   "serial": 144,
+   "kind": "failure",
+   "source": "st-roadmap",
+   "label": "Tap it",
+   "persona": {
+    "id": "grace",
+    "name": "Grace",
+    "who": "a teacher who found the project online",
+    "kind": "human",
+    "role": "external community",
+    "level": "new to it",
+    "goal": "See whether the class could use it, and lend a hand.",
+    "constraints": "Outside the field and the organization. Knows nobody on the team."
+   },
+   "stage": "discover",
+   "artifactKind": "Roadmap",
+   "prompt": "Tap the part that lets Grace down.",
+   "choices": [
+    {
+     "label": "cellcount: where we are going"
+    },
+    {
+     "label": "Next: a new engine, when it is ready."
+    },
+    {
+     "label": "Teams that build on us should keep an eye out."
+    },
+    {
+     "label": "Want to shape this? You know where to find us."
+    },
+    {
+     "label": "Why this engine: the benefits are clear."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Grace needs how to take part. Someone outside does not know where to find you. The part “Next: a new engine, when it is ready.” doesn't trouble Grace, though it would let Mei down.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "A roadmap without dates or doors is a wish list.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0145",
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": false,
+   "date": "2027-04-16",
+   "level": 5,
+   "serial": 145,
+   "kind": "failure",
+   "source": "st-launch",
+   "label": "Tap it",
+   "persona": {
+    "id": "tomas",
+    "name": "Tomas",
+    "who": "a developer on a neighboring team",
+    "kind": "human",
+    "role": "internal community",
+    "level": "builds on it daily",
+    "goal": "Keep their own software working as this one changes.",
+    "constraints": "Finds out about changes when something breaks, unless told."
+   },
+   "stage": "discover",
+   "artifactKind": "Announcement",
+   "prompt": "Tap the part that lets Tomas down.",
+   "choices": [
+    {
+     "label": "gridmerge 3 is here"
+    },
+    {
+     "label": "It leverages a paradigm-shifting substrate."
+    },
+    {
+     "label": "Colleagues: adjust your pipelines as appropriate."
+    },
+    {
+     "label": "A follow-up release comes after the summer, or so."
+    },
+    {
+     "label": "Next steps from leadership would be appreciated."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Tomas needs what changes for other teams. A neighboring team needs to know exactly what to adjust. The part “It leverages a paradigm-shifting substrate.” doesn't trouble Tomas, though it would let Grace down.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "Announce it for the people who were not in the room.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0146",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": false,
+   "date": "2027-04-17",
+   "level": 6,
+   "serial": 146,
+   "kind": "gains",
+   "source": "st-c-effect",
+   "label": "Who gains",
+   "stage": "daily-use",
+   "change": "Open every report with one sentence on what the work changed, and for whom.",
+   "prompt": "Who does this change help most?",
+   "choices": [
+    {
+     "label": "Tomas",
+     "persona": {
+      "id": "tomas",
+      "name": "Tomas",
+      "who": "a developer on a neighboring team",
+      "kind": "human",
+      "role": "internal community",
+      "level": "builds on it daily",
+      "goal": "Keep their own software working as this one changes.",
+      "constraints": "Finds out about changes when something breaks, unless told."
+     }
+    },
+    {
+     "label": "Imani",
+     "persona": {
+      "id": "imani",
+      "name": "Imani",
+      "who": "the project’s sponsor",
+      "kind": "human",
+      "role": "sponsor",
+      "level": "reads twice a year",
+      "goal": "Decide whether to keep funding the work, and explain why.",
+      "constraints": "Has ten minutes. Must be able to tell others what the money changed."
+     }
+    },
+    {
+     "label": "Victor",
+     "persona": {
+      "id": "victor",
+      "name": "Victor",
+      "who": "the team’s line manager",
+      "kind": "human",
+      "role": "line manager",
+      "level": "reads every month",
+      "goal": "Keep the team healthy, and find help where it is missing.",
+      "constraints": "Looks after people on several projects. Doesn’t use the tool."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "Imani needs what the work changed, and for whom. No one else here was missing that.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "Every reader of a report wants a different line of it.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0147",
+   "parts": [
+    {
+     "id": "ux-d-0147a",
+     "kind": "failure",
+     "source": "st-funding",
+     "label": "Tap it",
+     "concept": "stakeholders",
+     "persona": {
+      "id": "imani",
+      "name": "Imani",
+      "who": "the project’s sponsor",
+      "kind": "human",
+      "role": "sponsor",
+      "level": "reads twice a year",
+      "goal": "Decide whether to keep funding the work, and explain why.",
+      "constraints": "Has ten minutes. Must be able to tell others what the money changed."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Funding update",
+     "prompt": "Tap the part that lets Imani down.",
+     "choices": [
+      {
+       "label": "meshprep: year two in review"
+      },
+      {
+       "label": "We would welcome your continued support in some form."
+      },
+      {
+       "label": "Risks: the normal ones for software."
+      },
+      {
+       "label": "Staff: the plan needs about one more person’s effort, somehow."
+      },
+      {
+       "label": "Outsiders can take part in the usual ways."
+      }
+     ],
+     "answer": 1,
+     "explanation": "Imani needs the decision that is wanted, and by when. A sponsor can’t act on a request that does not say what is being asked. The part “Risks: the normal ones for software.” doesn't trouble Imani, though it would let Mei down.",
+     "review": true,
+     "pool": "stakeholders",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0147b",
+     "kind": "failure",
+     "source": "st-funding",
+     "label": "Tap it",
+     "concept": "stakeholders",
+     "persona": {
+      "id": "mei",
+      "name": "Mei",
+      "who": "the project manager",
+      "kind": "human",
+      "role": "project manager",
+      "level": "reads every week",
+      "goal": "Know whether the next date will be met, and what could stop it.",
+      "constraints": "Plans several projects that depend on each other."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Funding update",
+     "prompt": "Tap the part that lets Mei down.",
+     "choices": [
+      {
+       "label": "meshprep: year two in review"
+      },
+      {
+       "label": "We would welcome your continued support in some form."
+      },
+      {
+       "label": "Risks: the normal ones for software."
+      },
+      {
+       "label": "Staff: the plan needs about one more person’s effort, somehow."
+      },
+      {
+       "label": "Outsiders can take part in the usual ways."
+      }
+     ],
+     "answer": 2,
+     "explanation": "Mei needs what could go wrong, by name. A project manager needs the actual risks, to plan around them. The part “We would welcome your continued support in some form.” doesn't trouble Mei, though it would let Imani down.",
+     "review": true,
+     "pool": "stakeholders",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0147c",
+     "kind": "gains",
+     "source": "st-funding#fix4",
+     "label": "Who gains",
+     "concept": "stakeholders",
+     "stage": "daily-use",
+     "change": "A fix: List them: the forum, the monthly call, and first issues marked “welcome”.",
+     "prompt": "Who does this change help most?",
+     "choices": [
+      {
+       "label": "Mei",
+       "persona": {
+        "id": "mei",
+        "name": "Mei",
+        "who": "the project manager",
+        "kind": "human",
+        "role": "project manager",
+        "level": "reads every week",
+        "goal": "Know whether the next date will be met, and what could stop it.",
+        "constraints": "Plans several projects that depend on each other."
+       }
+      },
+      {
+       "label": "Victor",
+       "persona": {
+        "id": "victor",
+        "name": "Victor",
+        "who": "the team’s line manager",
+        "kind": "human",
+        "role": "line manager",
+        "level": "reads every month",
+        "goal": "Keep the team healthy, and find help where it is missing.",
+        "constraints": "Looks after people on several projects. Doesn’t use the tool."
+       }
+      },
+      {
+       "label": "Grace",
+       "persona": {
+        "id": "grace",
+        "name": "Grace",
+        "who": "a teacher who found the project online",
+        "kind": "human",
+        "role": "external community",
+        "level": "new to it",
+        "goal": "See whether the class could use it, and lend a hand.",
+        "constraints": "Outside the field and the organization. Knows nobody on the team."
+       }
+      }
+     ],
+     "answer": 2,
+     "explanation": "Grace needs how to take part. No one else here was missing that.",
+     "review": true,
+     "pool": "stakeholders",
+     "moral": "End a request with the request.",
+     "maxAttempts": 1
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 1,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": true,
+   "date": "2027-04-18",
+   "level": "capstone",
+   "serial": 147
+  },
+  {
+   "id": "ux-d-0148",
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": false,
+   "date": "2027-04-19",
+   "level": 1,
+   "serial": 148,
+   "kind": "who",
+   "source": "st-who-plan",
+   "label": "Who",
+   "stage": "daily-use",
+   "artifactKind": "Plan",
+   "text": "May 12  freeze      at risk: the solver expert is away May 4-11\nMay 26  release\nJun 9   follow-up   fallback: ship without the plot tool",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Mei",
+     "persona": {
+      "id": "mei",
+      "name": "Mei",
+      "who": "the project manager",
+      "kind": "human",
+      "role": "project manager",
+      "level": "reads every week",
+      "goal": "Know whether the next date will be met, and what could stop it.",
+      "constraints": "Plans several projects that depend on each other."
+     }
+    },
+    {
+     "label": "Imani",
+     "persona": {
+      "id": "imani",
+      "name": "Imani",
+      "who": "the project’s sponsor",
+      "kind": "human",
+      "role": "sponsor",
+      "level": "reads twice a year",
+      "goal": "Decide whether to keep funding the work, and explain why.",
+      "constraints": "Has ten minutes. Must be able to tell others what the money changed."
+     }
+    },
+    {
+     "label": "Victor",
+     "persona": {
+      "id": "victor",
+      "name": "Victor",
+      "who": "the team’s line manager",
+      "kind": "human",
+      "role": "line manager",
+      "level": "reads every month",
+      "goal": "Keep the team healthy, and find help where it is missing.",
+      "constraints": "Looks after people on several projects. Doesn’t use the tool."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "It fits Mei's needs. A sponsor can’t tell what difference the release makes. It doesn’t show who is overloaded.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "A plan is for the person who has to keep it.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0149",
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": false,
+   "date": "2027-04-20",
+   "level": 2,
+   "serial": 149,
+   "kind": "better",
+   "source": "st-neighbors",
+   "label": "Pick one",
+   "persona": {
+    "id": "tomas",
+    "name": "Tomas",
+    "who": "a developer on a neighboring team",
+    "kind": "human",
+    "role": "internal community",
+    "level": "builds on it daily",
+    "goal": "Keep their own software working as this one changes.",
+    "constraints": "Finds out about changes when something breaks, unless told."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Message to other teams",
+   "situation": "Two messages to the teams that build on tracealign.",
+   "prompt": "Which version works better for Tomas?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Exciting changes are coming to our internals!",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "On July 1 load() needs a second argument. Until then both forms work.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Tomas needs what changes for other teams. Version A: It doesn’t say what the other teams will have to do.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "Tell your neighbors before you move the fence.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0150",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": false,
+   "date": "2027-04-21",
+   "level": 3,
+   "serial": 150,
+   "kind": "failure",
+   "source": "st-launch",
+   "label": "Tap it",
+   "persona": {
+    "id": "grace",
+    "name": "Grace",
+    "who": "a teacher who found the project online",
+    "kind": "human",
+    "role": "external community",
+    "level": "new to it",
+    "goal": "See whether the class could use it, and lend a hand.",
+    "constraints": "Outside the field and the organization. Knows nobody on the team."
+   },
+   "stage": "discover",
+   "artifactKind": "Announcement",
+   "prompt": "Tap the part that lets Grace down.",
+   "choices": [
+    {
+     "label": "tidyrun 3 is here"
+    },
+    {
+     "label": "It leverages a paradigm-shifting substrate."
+    },
+    {
+     "label": "Colleagues: adjust your pipelines as appropriate."
+    },
+    {
+     "label": "A follow-up release comes after the summer, or so."
+    },
+    {
+     "label": "Next steps from leadership would be appreciated."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Grace needs what it is, in everyday words. Someone from outside the field can’t tell what it does. The part “Colleagues: adjust your pipelines as appropriate.” doesn't trouble Grace, though it would let Tomas down.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "Announce it for the people who were not in the room.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0151",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": false,
+   "date": "2027-04-22",
+   "level": 4,
+   "serial": 151,
+   "kind": "failure",
+   "source": "st-funding",
+   "label": "Tap it",
+   "persona": {
+    "id": "victor",
+    "name": "Victor",
+    "who": "the team’s line manager",
+    "kind": "human",
+    "role": "line manager",
+    "level": "reads every month",
+    "goal": "Keep the team healthy, and find help where it is missing.",
+    "constraints": "Looks after people on several projects. Doesn’t use the tool."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Funding update",
+   "prompt": "Tap the part that lets Victor down.",
+   "choices": [
+    {
+     "label": "tracealign: year two in review"
+    },
+    {
+     "label": "We would welcome your continued support in some form."
+    },
+    {
+     "label": "Risks: the normal ones for software."
+    },
+    {
+     "label": "Staff: the plan needs about one more person’s effort, somehow."
+    },
+    {
+     "label": "Outsiders can take part in the usual ways."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Victor needs who has too much to do, and where help is missing. A line manager has to find that effort in someone’s week. The part “We would welcome your continued support in some form.” doesn't trouble Victor, though it would let Imani down.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "End a request with the request.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0152",
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": false,
+   "date": "2027-04-23",
+   "level": 5,
+   "serial": 152,
+   "kind": "failure",
+   "source": "st-roadmap",
+   "label": "Tap it",
+   "persona": {
+    "id": "tomas",
+    "name": "Tomas",
+    "who": "a developer on a neighboring team",
+    "kind": "human",
+    "role": "internal community",
+    "level": "builds on it daily",
+    "goal": "Keep their own software working as this one changes.",
+    "constraints": "Finds out about changes when something breaks, unless told."
+   },
+   "stage": "discover",
+   "artifactKind": "Roadmap",
+   "prompt": "Tap the part that lets Tomas down.",
+   "choices": [
+    {
+     "label": "meshprep: where we are going"
+    },
+    {
+     "label": "Next: a new engine, when it is ready."
+    },
+    {
+     "label": "Teams that build on us should keep an eye out."
+    },
+    {
+     "label": "Want to shape this? You know where to find us."
+    },
+    {
+     "label": "Why this engine: the benefits are clear."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Tomas needs what changes for other teams. What to watch for is the part a neighboring team needs. The part “Next: a new engine, when it is ready.” doesn't trouble Tomas, though it would let Mei down.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "A roadmap without dates or doors is a wish list.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0153",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": false,
+   "date": "2027-04-24",
+   "level": 6,
+   "serial": 153,
+   "kind": "gains",
+   "source": "st-c-dates",
+   "label": "Who gains",
+   "stage": "daily-use",
+   "change": "Add the next date, and how sure we are of it, to every report.",
+   "prompt": "Who does this change help most?",
+   "choices": [
+    {
+     "label": "Imani",
+     "persona": {
+      "id": "imani",
+      "name": "Imani",
+      "who": "the project’s sponsor",
+      "kind": "human",
+      "role": "sponsor",
+      "level": "reads twice a year",
+      "goal": "Decide whether to keep funding the work, and explain why.",
+      "constraints": "Has ten minutes. Must be able to tell others what the money changed."
+     }
+    },
+    {
+     "label": "Grace",
+     "persona": {
+      "id": "grace",
+      "name": "Grace",
+      "who": "a teacher who found the project online",
+      "kind": "human",
+      "role": "external community",
+      "level": "new to it",
+      "goal": "See whether the class could use it, and lend a hand.",
+      "constraints": "Outside the field and the organization. Knows nobody on the team."
+     }
+    },
+    {
+     "label": "Mei",
+     "persona": {
+      "id": "mei",
+      "name": "Mei",
+      "who": "the project manager",
+      "kind": "human",
+      "role": "project manager",
+      "level": "reads every week",
+      "goal": "Know whether the next date will be met, and what could stop it.",
+      "constraints": "Plans several projects that depend on each other."
+     }
+    }
+   ],
+   "answer": 2,
+   "explanation": "Mei needs the next dates, and whether they will be met. No one else here was missing that.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "Every reader of a report wants a different line of it.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0154",
+   "parts": [
+    {
+     "id": "ux-d-0154a",
+     "kind": "failure",
+     "source": "st-status",
+     "label": "Tap it",
+     "concept": "stakeholders",
+     "persona": {
+      "id": "imani",
+      "name": "Imani",
+      "who": "the project’s sponsor",
+      "kind": "human",
+      "role": "sponsor",
+      "level": "reads twice a year",
+      "goal": "Decide whether to keep funding the work, and explain why.",
+      "constraints": "Has ten minutes. Must be able to tell others what the money changed."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Status report",
+     "prompt": "Tap the part that lets Imani down.",
+     "choices": [
+      {
+       "label": "meshprep: status for March"
+      },
+      {
+       "label": "Impact: the usual good things."
+      },
+      {
+       "label": "Team: everyone is as busy as ever."
+      },
+      {
+       "label": "Schedule: we are getting there."
+      },
+      {
+       "label": "Interfaces: some things other teams use have moved."
+      }
+     ],
+     "answer": 1,
+     "explanation": "Imani needs what the work changed, and for whom. A sponsor has to be able to say what the money changed, and for whom. The part “Team: everyone is as busy as ever.” doesn't trouble Imani, though it would let Victor down.",
+     "review": true,
+     "pool": "stakeholders",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0154b",
+     "kind": "failure",
+     "source": "st-status",
+     "label": "Tap it",
+     "concept": "stakeholders",
+     "persona": {
+      "id": "victor",
+      "name": "Victor",
+      "who": "the team’s line manager",
+      "kind": "human",
+      "role": "line manager",
+      "level": "reads every month",
+      "goal": "Keep the team healthy, and find help where it is missing.",
+      "constraints": "Looks after people on several projects. Doesn’t use the tool."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Status report",
+     "prompt": "Tap the part that lets Victor down.",
+     "choices": [
+      {
+       "label": "meshprep: status for March"
+      },
+      {
+       "label": "Impact: the usual good things."
+      },
+      {
+       "label": "Team: everyone is as busy as ever."
+      },
+      {
+       "label": "Schedule: we are getting there."
+      },
+      {
+       "label": "Interfaces: some things other teams use have moved."
+      }
+     ],
+     "answer": 2,
+     "explanation": "Victor needs who has too much to do, and where help is missing. A line manager needs to see who has too much to do, and where help is missing. The part “Impact: the usual good things.” doesn't trouble Victor, though it would let Imani down.",
+     "review": true,
+     "pool": "stakeholders",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0154c",
+     "kind": "gains",
+     "source": "st-status#fix4",
+     "label": "Who gains",
+     "concept": "stakeholders",
+     "stage": "daily-use",
+     "change": "A fix: List it: “load() moved to the reader package; the old name works until June.”",
+     "prompt": "Who does this change help most?",
+     "choices": [
+      {
+       "label": "Mei",
+       "persona": {
+        "id": "mei",
+        "name": "Mei",
+        "who": "the project manager",
+        "kind": "human",
+        "role": "project manager",
+        "level": "reads every week",
+        "goal": "Know whether the next date will be met, and what could stop it.",
+        "constraints": "Plans several projects that depend on each other."
+       }
+      },
+      {
+       "label": "Tomas",
+       "persona": {
+        "id": "tomas",
+        "name": "Tomas",
+        "who": "a developer on a neighboring team",
+        "kind": "human",
+        "role": "internal community",
+        "level": "builds on it daily",
+        "goal": "Keep their own software working as this one changes.",
+        "constraints": "Finds out about changes when something breaks, unless told."
+       }
+      },
+      {
+       "label": "Grace",
+       "persona": {
+        "id": "grace",
+        "name": "Grace",
+        "who": "a teacher who found the project online",
+        "kind": "human",
+        "role": "external community",
+        "level": "new to it",
+        "goal": "See whether the class could use it, and lend a hand.",
+        "constraints": "Outside the field and the organization. Knows nobody on the team."
+       }
+      }
+     ],
+     "answer": 1,
+     "explanation": "Tomas needs what changes for other teams. No one else here was missing that.",
+     "review": true,
+     "pool": "stakeholders",
+     "moral": "A status report has several readers; give each a line.",
+     "maxAttempts": 1
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 1,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": true,
+   "date": "2027-04-25",
+   "level": "capstone",
+   "serial": 154
   }
  ],
  "unlimited": [
@@ -15158,6 +16236,504 @@ window.UDXFABLES_BANK = {
    "difficulty": 4,
    "serial": 130,
    "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0131",
+   "kind": "better",
+   "source": "st-risk",
+   "label": "Pick one",
+   "concept": "stakeholders",
+   "persona": {
+    "id": "mei",
+    "name": "Mei",
+    "who": "the project manager",
+    "kind": "human",
+    "role": "project manager",
+    "level": "reads every week",
+    "goal": "Know whether the next date will be met, and what could stop it.",
+    "constraints": "Plans several projects that depend on each other."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Status report",
+   "situation": "Two ways to report a risk.",
+   "prompt": "Which version works better for Mei?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "The solver expert leaves August 1. Plan: two people learn it by July 15.",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "There may be some challenges ahead, as always.",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Mei needs the next dates, and whether they will be met and what could go wrong, by name. Version B: No one can plan around a challenge that isn’t named. Nothing says when.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "A risk worth reporting has a date and a plan.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 131,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0132",
+   "kind": "failure",
+   "source": "st-status",
+   "label": "Tap it",
+   "concept": "stakeholders",
+   "persona": {
+    "id": "tomas",
+    "name": "Tomas",
+    "who": "a developer on a neighboring team",
+    "kind": "human",
+    "role": "internal community",
+    "level": "builds on it daily",
+    "goal": "Keep their own software working as this one changes.",
+    "constraints": "Finds out about changes when something breaks, unless told."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Status report",
+   "prompt": "Tap the part that lets Tomas down.",
+   "choices": [
+    {
+     "label": "gridmerge: status for March"
+    },
+    {
+     "label": "Impact: the usual good things."
+    },
+    {
+     "label": "Team: everyone is as busy as ever."
+    },
+    {
+     "label": "Schedule: we are getting there."
+    },
+    {
+     "label": "Interfaces: some things other teams use have moved."
+    }
+   ],
+   "answer": 4,
+   "explanation": "Tomas needs what changes for other teams. A neighboring team needs to know what they use that has changed. The part “Impact: the usual good things.” doesn't trouble Tomas, though it would let Imani down.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "A status report has several readers; give each a line.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 132,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0133",
+   "kind": "failure",
+   "source": "st-roadmap",
+   "label": "Tap it",
+   "concept": "stakeholders",
+   "persona": {
+    "id": "mei",
+    "name": "Mei",
+    "who": "the project manager",
+    "kind": "human",
+    "role": "project manager",
+    "level": "reads every week",
+    "goal": "Know whether the next date will be met, and what could stop it.",
+    "constraints": "Plans several projects that depend on each other."
+   },
+   "stage": "discover",
+   "artifactKind": "Roadmap",
+   "prompt": "Tap the part that lets Mei down.",
+   "choices": [
+    {
+     "label": "specfit: where we are going"
+    },
+    {
+     "label": "Next: a new engine, when it is ready."
+    },
+    {
+     "label": "Teams that build on us should keep an eye out."
+    },
+    {
+     "label": "Want to shape this? You know where to find us."
+    },
+    {
+     "label": "Why this engine: the benefits are clear."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Mei needs the next dates, and whether they will be met. Nothing can be planned against “when it is ready”. The part “Teams that build on us should keep an eye out.” doesn't trouble Mei, though it would let Tomas down.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "A roadmap without dates or doors is a wish list.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 133,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0134",
+   "kind": "failure",
+   "source": "st-roadmap",
+   "label": "Tap it",
+   "concept": "stakeholders",
+   "persona": {
+    "id": "imani",
+    "name": "Imani",
+    "who": "the project’s sponsor",
+    "kind": "human",
+    "role": "sponsor",
+    "level": "reads twice a year",
+    "goal": "Decide whether to keep funding the work, and explain why.",
+    "constraints": "Has ten minutes. Must be able to tell others what the money changed."
+   },
+   "stage": "discover",
+   "artifactKind": "Roadmap",
+   "prompt": "Tap the part that lets Imani down.",
+   "choices": [
+    {
+     "label": "cellcount: where we are going"
+    },
+    {
+     "label": "Next: a new engine, when it is ready."
+    },
+    {
+     "label": "Teams that build on us should keep an eye out."
+    },
+    {
+     "label": "Want to shape this? You know where to find us."
+    },
+    {
+     "label": "Why this engine: the benefits are clear."
+    }
+   ],
+   "answer": 4,
+   "explanation": "Imani needs what the work changed, and for whom. A sponsor has to be able to repeat the benefit to others. The part “Next: a new engine, when it is ready.” doesn't trouble Imani, though it would let Mei down.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "A roadmap without dates or doors is a wish list.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 134,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0135",
+   "kind": "failure",
+   "source": "st-launch",
+   "label": "Tap it",
+   "concept": "stakeholders",
+   "persona": {
+    "id": "mei",
+    "name": "Mei",
+    "who": "the project manager",
+    "kind": "human",
+    "role": "project manager",
+    "level": "reads every week",
+    "goal": "Know whether the next date will be met, and what could stop it.",
+    "constraints": "Plans several projects that depend on each other."
+   },
+   "stage": "discover",
+   "artifactKind": "Announcement",
+   "prompt": "Tap the part that lets Mei down.",
+   "choices": [
+    {
+     "label": "tracealign 3 is here"
+    },
+    {
+     "label": "It leverages a paradigm-shifting substrate."
+    },
+    {
+     "label": "Colleagues: adjust your pipelines as appropriate."
+    },
+    {
+     "label": "A follow-up release comes after the summer, or so."
+    },
+    {
+     "label": "Next steps from leadership would be appreciated."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Mei needs the next dates, and whether they will be met. A project manager needs a date to plan the follow-up. The part “It leverages a paradigm-shifting substrate.” doesn't trouble Mei, though it would let Grace down.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "Announce it for the people who were not in the room.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 135,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0136",
+   "kind": "failure",
+   "source": "st-launch",
+   "label": "Tap it",
+   "concept": "stakeholders",
+   "persona": {
+    "id": "imani",
+    "name": "Imani",
+    "who": "the project’s sponsor",
+    "kind": "human",
+    "role": "sponsor",
+    "level": "reads twice a year",
+    "goal": "Decide whether to keep funding the work, and explain why.",
+    "constraints": "Has ten minutes. Must be able to tell others what the money changed."
+   },
+   "stage": "discover",
+   "artifactKind": "Announcement",
+   "prompt": "Tap the part that lets Imani down.",
+   "choices": [
+    {
+     "label": "meshprep 3 is here"
+    },
+    {
+     "label": "It leverages a paradigm-shifting substrate."
+    },
+    {
+     "label": "Colleagues: adjust your pipelines as appropriate."
+    },
+    {
+     "label": "A follow-up release comes after the summer, or so."
+    },
+    {
+     "label": "Next steps from leadership would be appreciated."
+    }
+   ],
+   "answer": 4,
+   "explanation": "Imani needs the decision that is wanted, and by when. A sponsor needs to know which decision is wanted, and by when. The part “It leverages a paradigm-shifting substrate.” doesn't trouble Imani, though it would let Grace down.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "Announce it for the people who were not in the room.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 136,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0137",
+   "kind": "failure",
+   "source": "st-funding",
+   "label": "Tap it",
+   "concept": "stakeholders",
+   "persona": {
+    "id": "grace",
+    "name": "Grace",
+    "who": "a teacher who found the project online",
+    "kind": "human",
+    "role": "external community",
+    "level": "new to it",
+    "goal": "See whether the class could use it, and lend a hand.",
+    "constraints": "Outside the field and the organization. Knows nobody on the team."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Funding update",
+   "prompt": "Tap the part that lets Grace down.",
+   "choices": [
+    {
+     "label": "logsift: year two in review"
+    },
+    {
+     "label": "We would welcome your continued support in some form."
+    },
+    {
+     "label": "Risks: the normal ones for software."
+    },
+    {
+     "label": "Staff: the plan needs about one more person’s effort, somehow."
+    },
+    {
+     "label": "Outsiders can take part in the usual ways."
+    }
+   ],
+   "answer": 4,
+   "explanation": "Grace needs how to take part. People outside do not know the usual ways. The part “We would welcome your continued support in some form.” doesn't trouble Grace, though it would let Imani down.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "End a request with the request.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 137,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0138",
+   "kind": "gains",
+   "source": "st-c-welcome",
+   "label": "Who gains",
+   "concept": "stakeholders",
+   "stage": "daily-use",
+   "change": "Put a “How to take part” box on the front page.",
+   "prompt": "Who does this change help most?",
+   "choices": [
+    {
+     "label": "Grace",
+     "persona": {
+      "id": "grace",
+      "name": "Grace",
+      "who": "a teacher who found the project online",
+      "kind": "human",
+      "role": "external community",
+      "level": "new to it",
+      "goal": "See whether the class could use it, and lend a hand.",
+      "constraints": "Outside the field and the organization. Knows nobody on the team."
+     }
+    },
+    {
+     "label": "Mei",
+     "persona": {
+      "id": "mei",
+      "name": "Mei",
+      "who": "the project manager",
+      "kind": "human",
+      "role": "project manager",
+      "level": "reads every week",
+      "goal": "Know whether the next date will be met, and what could stop it.",
+      "constraints": "Plans several projects that depend on each other."
+     }
+    },
+    {
+     "label": "Imani",
+     "persona": {
+      "id": "imani",
+      "name": "Imani",
+      "who": "the project’s sponsor",
+      "kind": "human",
+      "role": "sponsor",
+      "level": "reads twice a year",
+      "goal": "Decide whether to keep funding the work, and explain why.",
+      "constraints": "Has ten minutes. Must be able to tell others what the money changed."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "Grace needs how to take part. No one else here was missing that.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "Every reader of a report wants a different line of it.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 138,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0139",
+   "kind": "gains",
+   "source": "st-c-notice",
+   "label": "Who gains",
+   "concept": "stakeholders",
+   "stage": "daily-use",
+   "change": "Tell other teams two months before anything they use changes.",
+   "prompt": "Who does this change help most?",
+   "choices": [
+    {
+     "label": "Imani",
+     "persona": {
+      "id": "imani",
+      "name": "Imani",
+      "who": "the project’s sponsor",
+      "kind": "human",
+      "role": "sponsor",
+      "level": "reads twice a year",
+      "goal": "Decide whether to keep funding the work, and explain why.",
+      "constraints": "Has ten minutes. Must be able to tell others what the money changed."
+     }
+    },
+    {
+     "label": "Victor",
+     "persona": {
+      "id": "victor",
+      "name": "Victor",
+      "who": "the team’s line manager",
+      "kind": "human",
+      "role": "line manager",
+      "level": "reads every month",
+      "goal": "Keep the team healthy, and find help where it is missing.",
+      "constraints": "Looks after people on several projects. Doesn’t use the tool."
+     }
+    },
+    {
+     "label": "Tomas",
+     "persona": {
+      "id": "tomas",
+      "name": "Tomas",
+      "who": "a developer on a neighboring team",
+      "kind": "human",
+      "role": "internal community",
+      "level": "builds on it daily",
+      "goal": "Keep their own software working as this one changes.",
+      "constraints": "Finds out about changes when something breaks, unless told."
+     }
+    }
+   ],
+   "answer": 2,
+   "explanation": "Tomas needs what changes for other teams. No one else here was missing that.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "Every reader of a report wants a different line of it.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 139,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0140",
+   "kind": "gains",
+   "source": "st-c-hours",
+   "label": "Who gains",
+   "concept": "stakeholders",
+   "stage": "daily-use",
+   "change": "Show each month who has more work than time.",
+   "prompt": "Who does this change help most?",
+   "choices": [
+    {
+     "label": "Grace",
+     "persona": {
+      "id": "grace",
+      "name": "Grace",
+      "who": "a teacher who found the project online",
+      "kind": "human",
+      "role": "external community",
+      "level": "new to it",
+      "goal": "See whether the class could use it, and lend a hand.",
+      "constraints": "Outside the field and the organization. Knows nobody on the team."
+     }
+    },
+    {
+     "label": "Tomas",
+     "persona": {
+      "id": "tomas",
+      "name": "Tomas",
+      "who": "a developer on a neighboring team",
+      "kind": "human",
+      "role": "internal community",
+      "level": "builds on it daily",
+      "goal": "Keep their own software working as this one changes.",
+      "constraints": "Finds out about changes when something breaks, unless told."
+     }
+    },
+    {
+     "label": "Victor",
+     "persona": {
+      "id": "victor",
+      "name": "Victor",
+      "who": "the team’s line manager",
+      "kind": "human",
+      "role": "line manager",
+      "level": "reads every month",
+      "goal": "Keep the team healthy, and find help where it is missing.",
+      "constraints": "Looks after people on several projects. Doesn’t use the tool."
+     }
+    }
+   ],
+   "answer": 2,
+   "explanation": "Victor needs who has too much to do, and where help is missing. No one else here was missing that.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "Every reader of a report wants a different line of it.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 140,
+   "maxAttempts": 1
   }
  ]
 };

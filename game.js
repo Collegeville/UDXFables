@@ -147,6 +147,8 @@
         accessibility: 'Access and attention',
         screens: 'Screens and pages',
         journey: 'The journey',
+        stakeholders: 'Stakeholders',
+        tradeoffs: 'Tradeoffs',
       },
       help: `
         <h2>How to play</h2>
@@ -156,6 +158,7 @@
           <li><strong>Pick one:</strong> choose the version that works better for them.</li>
           <li><strong>Who:</strong> decide which person a piece serves well.</li>
           <li><strong>Who gains:</strong> does a change help the people, the agent, both, or neither?</li>
+          <li><strong>For both, Who loses:</strong> which version works for two people at once, and who pays for a choice?</li>
           <li><strong>What now, Journey:</strong> what does someone need at this moment, and in what order do the steps come?</li>
         </ul>
         <h3>The cast</h3>

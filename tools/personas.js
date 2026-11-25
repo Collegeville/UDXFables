@@ -28,6 +28,14 @@ const NEEDS = {
   labels: { label: 'a text label on every control and picture' },
   keyboard: { label: 'a way that does not need a mouse' },
   'one-thing': { label: 'a few choices at a time' },
+  impact: { label: 'what the work changed, and for whom' },
+  decision: { label: 'the decision that is wanted, and by when' },
+  workload: { label: 'who has too much to do, and where help is missing' },
+  dates: { label: 'the next dates, and whether they will be met' },
+  risk: { label: 'what could go wrong, by name' },
+  affects: { label: 'what changes for other teams' },
+  everyday: { label: 'what it is, in everyday words' },
+  join: { label: 'how to take part' },
 };
 
 const PERSONAS = {
@@ -70,6 +78,37 @@ const PERSONAS = {
     goal: 'Check this week’s results before the team meeting.',
     constraints: 'Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too.',
     needs: ['not-visual', 'labels', 'keyboard', 'upfront'],
+  },
+  // Stakeholders: the people a project answers to and works with.
+  imani: {
+    name: 'Imani', who: 'the project’s sponsor', kind: 'human', role: 'sponsor', level: 'reads twice a year',
+    goal: 'Decide whether to keep funding the work, and explain why.',
+    constraints: 'Has ten minutes. Must be able to tell others what the money changed.',
+    needs: ['impact', 'decision'],
+  },
+  victor: {
+    name: 'Victor', who: 'the team’s line manager', kind: 'human', role: 'line manager', level: 'reads every month',
+    goal: 'Keep the team healthy, and find help where it is missing.',
+    constraints: 'Looks after people on several projects. Doesn’t use the tool.',
+    needs: ['workload'],
+  },
+  mei: {
+    name: 'Mei', who: 'the project manager', kind: 'human', role: 'project manager', level: 'reads every week',
+    goal: 'Know whether the next date will be met, and what could stop it.',
+    constraints: 'Plans several projects that depend on each other.',
+    needs: ['dates', 'risk'],
+  },
+  tomas: {
+    name: 'Tomas', who: 'a developer on a neighboring team', kind: 'human', role: 'internal community', level: 'builds on it daily',
+    goal: 'Keep their own software working as this one changes.',
+    constraints: 'Finds out about changes when something breaks, unless told.',
+    needs: ['affects'],
+  },
+  grace: {
+    name: 'Grace', who: 'a teacher who found the project online', kind: 'human', role: 'external community', level: 'new to it',
+    goal: 'See whether the class could use it, and lend a hand.',
+    constraints: 'Outside the field and the organization. Knows nobody on the team.',
+    needs: ['everyday', 'join'],
   },
 };
 

@@ -45,6 +45,8 @@ Later material comes in **pools**, one file each in `tools/pools/` and listed in
 3. **Accessibility:** pictures and controls without labels, mouse-only actions, meaning carried by color, and too many choices at once. Adds **Noor**, a data analyst who uses a screen reader, to the cast; earlier puzzles keep the cast they were made with. The whole pool is marked for review.
 4. **Screens:** simple drawn screens and web pages, tapped piece by piece. Two weeks, marked for review.
 5. **Journey:** what someone needs at this moment, and the order of the steps. Two weeks.
+6. **Stakeholders:** status reports, roadmaps, funding updates and announcements, read by a sponsor, a line manager, a project manager, and people on neighboring teams and outside. Adds five people to the cast. Two weeks, marked for review.
+7. **Tradeoffs:** versions that serve one person at another’s cost, and the one that serves both. Two weeks, marked for review.
 
 ## Phases
 

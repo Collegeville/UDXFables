@@ -40,7 +40,7 @@ const ORDER = [
   order('order-problem', 'sam', 'Sam meets a problem in {tool} and ends up fixing it.', 'Every fix began as someone’s confusion.',
     ['Sees a wrong result'], ['Finds the smallest file that shows it', 0], ['Reports it with that file', 1], ['Opens a pull request that refers to the report', 2]),
   order('order-upgrade', 'leo', 'Leo upgrades {tool}.', 'Look before, and check after.',
-    ['Reads what the upgrade will change'], ['Backs up his projects before going on', 0], ['Upgrades', 1], ['Checks that an old project still opens', 2]),
+    ['Reads what the upgrade will change'], ['Backs up the projects before going on', 0], ['Upgrades', 1], ['Checks that an old project still opens', 2]),
   order('order-agent', 'relay', 'Relay runs {tool} for its user.', 'Trust is the last step, not the first.',
     ['Reads how to run it without questions'], ['Runs it with those options', 0], ['Reads the exit status and the cause of any failure', 1], ['Reports to its user what happened', 2]),
   order('order-contribute', 'ana', 'From newcomer to contributor.', 'Contributors are grown from users.',

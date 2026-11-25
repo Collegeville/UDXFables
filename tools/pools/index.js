@@ -7,5 +7,6 @@ const POOLS = [
   require('./accessibility.js'),
   require('./screens.js'),
   require('./journey.js'),
+  require('./stakeholders.js'),
 ];
 module.exports = { POOLS };
