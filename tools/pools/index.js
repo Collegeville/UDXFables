@@ -8,5 +8,6 @@ const POOLS = [
   require('./screens.js'),
   require('./journey.js'),
   require('./stakeholders.js'),
+  require('./tradeoffs.js'),
 ];
 module.exports = { POOLS };

@@ -10619,6 +10619,1222 @@ window.UDXFABLES_BANK = {
    "date": "2027-04-25",
    "level": "capstone",
    "serial": 154
+  },
+  {
+   "id": "ux-d-0155",
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2027-04-26",
+   "level": 1,
+   "serial": 155,
+   "kind": "loses",
+   "source": "tr-docs",
+   "label": "Who loses",
+   "stage": "daily-use",
+   "artifactKind": "Documentation",
+   "version": 1,
+   "situation": "Three ways to document replay.",
+   "text": "Try it:\n    cellcount replay run-2026-03-14",
+   "prompt": "Suppose this version is chosen. Who loses out?",
+   "choices": [
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. No types, defaults or return value. The others get what they need from it.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "One example and one signature: room for both.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0156",
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2027-04-27",
+   "level": 2,
+   "serial": 156,
+   "kind": "both",
+   "source": "tr-rename",
+   "label": "For both",
+   "personas": [
+    {
+     "id": "leo",
+     "name": "Leo",
+     "who": "a lab scientist",
+     "kind": "human",
+     "role": "user",
+     "level": "occasional visitor",
+     "goal": "Rerun last spring's analysis on new data.",
+     "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+    },
+    {
+     "id": "sam",
+     "name": "Sam",
+     "who": "a research software engineer",
+     "kind": "human",
+     "role": "developer",
+     "level": "daily power user",
+     "goal": "Add support for a new file format to the tool.",
+     "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+    }
+   ],
+   "stage": "upgrade",
+   "artifactKind": "Release note",
+   "situation": "Three ways to rename an option.",
+   "prompt": "Which version works for both Leo and Sam?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Since 3.0, --out FILE replaces --output. The old name works until 4.0.",
+     "version": 2
+    },
+    {
+     "label": "Version B",
+     "text": "--output is now --out. The old name stops working today.",
+     "version": 0
+    },
+    {
+     "label": "Version C",
+     "text": "--output stays. We will not say what --out is for.",
+     "version": 1
+    }
+   ],
+   "answer": 0,
+   "explanation": "Version B lets Leo and Sam down: Everything that uses the old name breaks today. Version C lets Sam down: A developer can’t tell what the new option does.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "Move forward and leave a bridge.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0157",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2027-04-28",
+   "level": 3,
+   "serial": 157,
+   "kind": "loses",
+   "source": "tr-install",
+   "label": "Who loses",
+   "stage": "install",
+   "artifactKind": "Install steps",
+   "version": 1,
+   "situation": "Three install sections.",
+   "text": "Just run the magic installer! It picks everything for you.",
+   "prompt": "Suppose this version is chosen. Who loses out?",
+   "choices": [
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "Sam needs which version does what. It doesn’t say which versions it installs. The others get what they need from it.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "Lead with the common case; link the rest.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0158",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2027-04-29",
+   "level": 4,
+   "serial": 158,
+   "kind": "both",
+   "source": "tr-error",
+   "label": "For both",
+   "personas": [
+    {
+     "id": "ana",
+     "name": "Ana",
+     "who": "a first-year grad student",
+     "kind": "human",
+     "role": "user",
+     "level": "first-timer",
+     "goal": "Get the tool running today for her advisor's project.",
+     "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+    },
+    {
+     "id": "sam",
+     "name": "Sam",
+     "who": "a research software engineer",
+     "kind": "human",
+     "role": "developer",
+     "level": "daily power user",
+     "goal": "Add support for a new file format to the tool.",
+     "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+    }
+   ],
+   "stage": "daily-use",
+   "artifactKind": "Error message",
+   "situation": "Three ways specfit could report a bad file.",
+   "prompt": "Which version works for both Ana and Sam?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Line 14 of samples.csv has 5 values; the first line names 6.\nAdd the missing value, then run this again. (Error 17)",
+     "version": 2
+    },
+    {
+     "label": "Version B",
+     "text": "Error 17: header arity 6 != row arity 5 (parser.c:212)",
+     "version": 0
+    },
+    {
+     "label": "Version C",
+     "text": "Oops! Something is off with your file. Please fix it and try again.",
+     "version": 1
+    }
+   ],
+   "answer": 0,
+   "explanation": "Version B lets Ana down: A newcomer can’t tell what is wrong with the file. Version C lets Sam down: It names no cause.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "Plain and exact can share a line.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0159",
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2027-04-30",
+   "level": 5,
+   "serial": 159,
+   "kind": "loses",
+   "source": "tr-alert",
+   "label": "Who loses",
+   "stage": "daily-use",
+   "artifactKind": "Alert",
+   "version": 1,
+   "situation": "Three ways to send an alert.",
+   "text": "{\"sensor\":14,\"code\":7}",
+   "prompt": "Suppose this version is chosen. Who loses out?",
+   "choices": [
+    {
+     "label": "Noor",
+     "persona": {
+      "id": "noor",
+      "name": "Noor",
+      "who": "a data analyst who uses a screen reader",
+      "kind": "human",
+      "role": "user",
+      "level": "weekly user",
+      "goal": "Check this week’s results before the team meeting.",
+      "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    },
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained. A newcomer can’t tell what happened. The others get what they need from it.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "An alert has to reach everyone it is for.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0160",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2027-05-01",
+   "level": 6,
+   "serial": 160,
+   "kind": "both",
+   "source": "tr-confirm",
+   "label": "For both",
+   "personas": [
+    {
+     "id": "ana",
+     "name": "Ana",
+     "who": "a first-year grad student",
+     "kind": "human",
+     "role": "user",
+     "level": "first-timer",
+     "goal": "Get the tool running today for her advisor's project.",
+     "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+    },
+    {
+     "id": "relay",
+     "name": "Relay",
+     "who": "an AI coding agent working for a user",
+     "kind": "agent",
+     "role": "user",
+     "level": "daily power user",
+     "goal": "Run the tool for its user and report what happened.",
+     "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+    }
+   ],
+   "stage": "daily-use",
+   "artifactKind": "Command output",
+   "situation": "Three ways meshprep could delete old results.",
+   "prompt": "Which version works for both Ana and Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "$ meshprep clean\nReally delete 52 files? Type the project name: ",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "$ meshprep clean\n(done)",
+     "version": 1
+    },
+    {
+     "label": "Version C",
+     "text": "$ meshprep clean\nMoved 52 old results to trash/. To bring them back: meshprep restore",
+     "version": 2
+    }
+   ],
+   "answer": 2,
+   "explanation": "Version A lets Relay down: An agent can’t answer, so it can’t clean up. Version B lets Ana and Relay down: It doesn’t say first what was deleted. Nothing says how to get the files back.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "Guard the person without locking out the program.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0161",
+   "parts": [
+    {
+     "id": "ux-d-0161a",
+     "kind": "both",
+     "source": "tr-output",
+     "label": "For both",
+     "concept": "tradeoffs",
+     "personas": [
+      {
+       "id": "ana",
+       "name": "Ana",
+       "who": "a first-year grad student",
+       "kind": "human",
+       "role": "user",
+       "level": "first-timer",
+       "goal": "Get the tool running today for her advisor's project.",
+       "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+      },
+      {
+       "id": "relay",
+       "name": "Relay",
+       "who": "an AI coding agent working for a user",
+       "kind": "agent",
+       "role": "user",
+       "level": "daily power user",
+       "goal": "Run the tool for its user and report what happened.",
+       "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+      }
+     ],
+     "stage": "daily-use",
+     "artifactKind": "Command output",
+     "situation": "Three ways logsift could end a run.",
+     "prompt": "Which version works for both Ana and Relay?",
+     "choices": [
+      {
+       "label": "Version A",
+       "text": "{\"rows\":1204,\"skipped\":3,\"status\":3}",
+       "version": 0
+      },
+      {
+       "label": "Version B",
+       "text": "3 of 1,204 rows were skipped: they have no date. See skipped.csv.\n(For programs: --json. Exit status 3.)",
+       "version": 2
+      },
+      {
+       "label": "Version C",
+       "text": "All done! A few rows were skipped, no worries 🙂",
+       "version": 1
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version A lets Ana down: Raw JSON is hard going for a newcomer. Version C lets Relay down: A program can’t get the count from this.",
+     "review": true,
+     "pool": "tradeoffs",
+     "maxAttempts": 1
+    },
+    {
+     "id": "ux-d-0161b",
+     "kind": "loses",
+     "source": "tr-output",
+     "label": "Who loses",
+     "concept": "tradeoffs",
+     "stage": "daily-use",
+     "artifactKind": "Command output",
+     "version": 0,
+     "situation": "Three ways logsift could end a run.",
+     "text": "{\"rows\":1204,\"skipped\":3,\"status\":3}",
+     "prompt": "Suppose this version is chosen. Who loses out?",
+     "choices": [
+      {
+       "label": "Ana",
+       "persona": {
+        "id": "ana",
+        "name": "Ana",
+        "who": "a first-year grad student",
+        "kind": "human",
+        "role": "user",
+        "level": "first-timer",
+        "goal": "Get the tool running today for her advisor's project.",
+        "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+       }
+      },
+      {
+       "label": "Sam",
+       "persona": {
+        "id": "sam",
+        "name": "Sam",
+        "who": "a research software engineer",
+        "kind": "human",
+        "role": "developer",
+        "level": "daily power user",
+        "goal": "Add support for a new file format to the tool.",
+        "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+       }
+      },
+      {
+       "label": "Relay",
+       "persona": {
+        "id": "relay",
+        "name": "Relay",
+        "who": "an AI coding agent working for a user",
+        "kind": "agent",
+        "role": "user",
+        "level": "daily power user",
+        "goal": "Run the tool for its user and report what happened.",
+        "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+       }
+      }
+     ],
+     "answer": 0,
+     "explanation": "Ana needs plain words, with any jargon explained. Raw JSON is hard going for a newcomer. The others get what they need from it.",
+     "review": true,
+     "pool": "tradeoffs",
+     "maxAttempts": 1
+    },
+    {
+     "id": "ux-d-0161c",
+     "kind": "both",
+     "source": "tr-output",
+     "label": "For both",
+     "concept": "tradeoffs",
+     "personas": [
+      {
+       "id": "leo",
+       "name": "Leo",
+       "who": "a lab scientist",
+       "kind": "human",
+       "role": "user",
+       "level": "occasional visitor",
+       "goal": "Rerun last spring's analysis on new data.",
+       "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+      },
+      {
+       "id": "sam",
+       "name": "Sam",
+       "who": "a research software engineer",
+       "kind": "human",
+       "role": "developer",
+       "level": "daily power user",
+       "goal": "Add support for a new file format to the tool.",
+       "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+      }
+     ],
+     "stage": "daily-use",
+     "artifactKind": "Command output",
+     "situation": "Three ways logsift could end a run.",
+     "prompt": "Which version works for both Leo and Sam?",
+     "choices": [
+      {
+       "label": "Version A",
+       "text": "{\"rows\":1204,\"skipped\":3,\"status\":3}",
+       "version": 0
+      },
+      {
+       "label": "Version B",
+       "text": "All done! A few rows were skipped, no worries 🙂",
+       "version": 1
+      },
+      {
+       "label": "Version C",
+       "text": "3 of 1,204 rows were skipped: they have no date. See skipped.csv.\n(For programs: --json. Exit status 3.)",
+       "version": 2
+      }
+     ],
+     "answer": 2,
+     "explanation": "Version A lets Leo down: Nothing is said first, in words. Version B lets Sam down: It doesn’t say why rows were skipped.",
+     "review": true,
+     "pool": "tradeoffs",
+     "moral": "Say it for people, and offer it for programs.",
+     "maxAttempts": 1
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 1,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": true,
+   "date": "2027-05-02",
+   "level": "capstone",
+   "serial": 161
+  },
+  {
+   "id": "ux-d-0162",
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2027-05-03",
+   "level": 1,
+   "serial": 162,
+   "kind": "loses",
+   "source": "tr-confirm",
+   "label": "Who loses",
+   "stage": "daily-use",
+   "artifactKind": "Command output",
+   "version": 0,
+   "situation": "Three ways tracealign could delete old results.",
+   "text": "$ tracealign clean\nReally delete 52 files? Type the project name: ",
+   "prompt": "Suppose this version is chosen. Who loses out?",
+   "choices": [
+    {
+     "label": "Relay",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "Relay needs a way to run without answering questions. An agent can’t answer, so it can’t clean up. The others get what they need from it.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "Guard the person without locking out the program.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0163",
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2027-05-04",
+   "level": 2,
+   "serial": 163,
+   "kind": "both",
+   "source": "tr-install",
+   "label": "For both",
+   "personas": [
+    {
+     "id": "ana",
+     "name": "Ana",
+     "who": "a first-year grad student",
+     "kind": "human",
+     "role": "user",
+     "level": "first-timer",
+     "goal": "Get the tool running today for her advisor's project.",
+     "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+    },
+    {
+     "id": "sam",
+     "name": "Sam",
+     "who": "a research software engineer",
+     "kind": "human",
+     "role": "developer",
+     "level": "daily power user",
+     "goal": "Add support for a new file format to the tool.",
+     "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+    }
+   ],
+   "stage": "install",
+   "artifactKind": "Install steps",
+   "situation": "Three install sections.",
+   "prompt": "Which version works for both Ana and Sam?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Just run the magic installer! It picks everything for you.",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "Needs Python 3.10 or later. Then:\n    pip install meshprep\nExact versions of every dependency: versions.txt",
+     "version": 2
+    },
+    {
+     "label": "Version C",
+     "text": "See the 40-page guide for your platform, compiler and library versions.",
+     "version": 0
+    }
+   ],
+   "answer": 1,
+   "explanation": "Version A lets Sam down: It doesn’t say which versions it installs. Version C lets Ana down: A newcomer is far from a first result.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "Lead with the common case; link the rest.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0164",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2027-05-05",
+   "level": 3,
+   "serial": 164,
+   "kind": "loses",
+   "source": "tr-rename",
+   "label": "Who loses",
+   "stage": "upgrade",
+   "artifactKind": "Release note",
+   "version": 1,
+   "situation": "Three ways to rename an option.",
+   "text": "--output stays. We will not say what --out is for.",
+   "prompt": "Suppose this version is chosen. Who loses out?",
+   "choices": [
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "Sam needs exact details: types, defaults, return values. A developer can’t tell what the new option does. The others get what they need from it.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "Move forward and leave a bridge.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0165",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2027-05-06",
+   "level": 4,
+   "serial": 165,
+   "kind": "both",
+   "source": "tr-docs",
+   "label": "For both",
+   "personas": [
+    {
+     "id": "leo",
+     "name": "Leo",
+     "who": "a lab scientist",
+     "kind": "human",
+     "role": "user",
+     "level": "occasional visitor",
+     "goal": "Rerun last spring's analysis on new data.",
+     "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+    },
+    {
+     "id": "sam",
+     "name": "Sam",
+     "who": "a research software engineer",
+     "kind": "human",
+     "role": "developer",
+     "level": "daily power user",
+     "goal": "Add support for a new file format to the tool.",
+     "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+    }
+   ],
+   "stage": "daily-use",
+   "artifactKind": "Documentation",
+   "situation": "Three ways to document replay.",
+   "prompt": "Which version works for both Leo and Sam?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Try it:\n    datapack replay run-2026-03-14\nreplay(run_id: str, data_dir: Path = \"./data\") -> Path",
+     "version": 2
+    },
+    {
+     "label": "Version B",
+     "text": "replay(run_id: str, data_dir: Path = \"./data\") -> Path",
+     "version": 0
+    },
+    {
+     "label": "Version C",
+     "text": "Try it:\n    datapack replay run-2026-03-14",
+     "version": 1
+    }
+   ],
+   "answer": 0,
+   "explanation": "Version B lets Leo down: No worked example to copy. Version C lets Sam down: No types, defaults or return value.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "One example and one signature: room for both.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0166",
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2027-05-07",
+   "level": 5,
+   "serial": 166,
+   "kind": "both",
+   "source": "tr-menu",
+   "label": "For both",
+   "personas": [
+    {
+     "id": "leo",
+     "name": "Leo",
+     "who": "a lab scientist",
+     "kind": "human",
+     "role": "user",
+     "level": "occasional visitor",
+     "goal": "Rerun last spring's analysis on new data.",
+     "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+    },
+    {
+     "id": "sam",
+     "name": "Sam",
+     "who": "a research software engineer",
+     "kind": "human",
+     "role": "developer",
+     "level": "daily power user",
+     "goal": "Add support for a new file format to the tool.",
+     "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+    }
+   ],
+   "stage": "daily-use",
+   "artifactKind": "Command-line help",
+   "situation": "Three versions of the main help text.",
+   "prompt": "Which version works for both Leo and Sam?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "All 64 commands, with every option, in one list:\n  audit, bin, cast, clean, convert, copy, ... (12 more screens)",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "open, fit, plot. (That’s all you need!)",
+     "version": 1
+    },
+    {
+     "label": "Version C",
+     "text": "Most used: open, fit, plot.\nAll 64, with types and defaults: tidyrun help --all",
+     "version": 2
+    }
+   ],
+   "answer": 2,
+   "explanation": "Version A lets Leo down: Sixty-four commands at once, for someone who needs one. Version B lets Sam down: The other 61 commands are nowhere to be found.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "Show a little, and keep the rest one step away.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0167",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2027-05-08",
+   "level": 6,
+   "serial": 167,
+   "kind": "both",
+   "source": "tr-alert",
+   "label": "For both",
+   "personas": [
+    {
+     "id": "ana",
+     "name": "Ana",
+     "who": "a first-year grad student",
+     "kind": "human",
+     "role": "user",
+     "level": "first-timer",
+     "goal": "Get the tool running today for her advisor's project.",
+     "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+    },
+    {
+     "id": "noor",
+     "name": "Noor",
+     "who": "a data analyst who uses a screen reader",
+     "kind": "human",
+     "role": "user",
+     "level": "weekly user",
+     "goal": "Check this week’s results before the team meeting.",
+     "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+    }
+   ],
+   "stage": "daily-use",
+   "artifactKind": "Alert",
+   "situation": "Three ways to send an alert.",
+   "prompt": "Which version works for both Ana and Noor?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "{\"sensor\":14,\"code\":7}",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "Sensor 14 has no power (code 7). Check its plug, then press Resume.",
+     "version": 2
+    },
+    {
+     "label": "Version C",
+     "text": "[a red lamp blinks on the dashboard]",
+     "version": 0
+    }
+   ],
+   "answer": 1,
+   "explanation": "Version A lets Ana down: A newcomer can’t tell what happened. Version C lets Noor down: Only someone looking at the lamp, and able to see it, will know.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "An alert has to reach everyone it is for.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0168",
+   "parts": [
+    {
+     "id": "ux-d-0168a",
+     "kind": "both",
+     "source": "tr-error",
+     "label": "For both",
+     "concept": "tradeoffs",
+     "personas": [
+      {
+       "id": "leo",
+       "name": "Leo",
+       "who": "a lab scientist",
+       "kind": "human",
+       "role": "user",
+       "level": "occasional visitor",
+       "goal": "Rerun last spring's analysis on new data.",
+       "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+      },
+      {
+       "id": "relay",
+       "name": "Relay",
+       "who": "an AI coding agent working for a user",
+       "kind": "agent",
+       "role": "user",
+       "level": "daily power user",
+       "goal": "Run the tool for its user and report what happened.",
+       "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+      }
+     ],
+     "stage": "daily-use",
+     "artifactKind": "Error message",
+     "situation": "Three ways gridmerge could report a bad file.",
+     "prompt": "Which version works for both Leo and Relay?",
+     "choices": [
+      {
+       "label": "Version A",
+       "text": "Oops! Something is off with your file. Please fix it and try again.",
+       "version": 1
+      },
+      {
+       "label": "Version B",
+       "text": "Error 17: header arity 6 != row arity 5 (parser.c:212)",
+       "version": 0
+      },
+      {
+       "label": "Version C",
+       "text": "Line 14 of samples.csv has 5 values; the first line names 6.\nAdd the missing value, then run this again. (Error 17)",
+       "version": 2
+      }
+     ],
+     "answer": 2,
+     "explanation": "Version A lets Relay down: It names no cause. Version B lets Leo and Relay down: Nothing says what to do.",
+     "review": true,
+     "pool": "tradeoffs",
+     "maxAttempts": 1
+    },
+    {
+     "id": "ux-d-0168b",
+     "kind": "loses",
+     "source": "tr-error",
+     "label": "Who loses",
+     "concept": "tradeoffs",
+     "stage": "daily-use",
+     "artifactKind": "Error message",
+     "version": 1,
+     "situation": "Three ways gridmerge could report a bad file.",
+     "text": "Oops! Something is off with your file. Please fix it and try again.",
+     "prompt": "Suppose this version is chosen. Who loses out?",
+     "choices": [
+      {
+       "label": "Sam",
+       "persona": {
+        "id": "sam",
+        "name": "Sam",
+        "who": "a research software engineer",
+        "kind": "human",
+        "role": "developer",
+        "level": "daily power user",
+        "goal": "Add support for a new file format to the tool.",
+        "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+       }
+      },
+      {
+       "label": "Leo",
+       "persona": {
+        "id": "leo",
+        "name": "Leo",
+        "who": "a lab scientist",
+        "kind": "human",
+        "role": "user",
+        "level": "occasional visitor",
+        "goal": "Rerun last spring's analysis on new data.",
+        "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+       }
+      },
+      {
+       "label": "Ana",
+       "persona": {
+        "id": "ana",
+        "name": "Ana",
+        "who": "a first-year grad student",
+        "kind": "human",
+        "role": "user",
+        "level": "first-timer",
+        "goal": "Get the tool running today for her advisor's project.",
+        "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+       }
+      }
+     ],
+     "answer": 0,
+     "explanation": "Sam needs the cause of an error. It names no cause. The others get what they need from it.",
+     "review": true,
+     "pool": "tradeoffs",
+     "maxAttempts": 1
+    },
+    {
+     "id": "ux-d-0168c",
+     "kind": "loses",
+     "source": "tr-error",
+     "label": "Who loses",
+     "concept": "tradeoffs",
+     "stage": "daily-use",
+     "artifactKind": "Error message",
+     "version": 0,
+     "situation": "Three ways gridmerge could report a bad file.",
+     "text": "Error 17: header arity 6 != row arity 5 (parser.c:212)",
+     "prompt": "Suppose this version is chosen. Who loses out?",
+     "choices": [
+      {
+       "label": "Ana",
+       "persona": {
+        "id": "ana",
+        "name": "Ana",
+        "who": "a first-year grad student",
+        "kind": "human",
+        "role": "user",
+        "level": "first-timer",
+        "goal": "Get the tool running today for her advisor's project.",
+        "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+       }
+      },
+      {
+       "label": "Noor",
+       "persona": {
+        "id": "noor",
+        "name": "Noor",
+        "who": "a data analyst who uses a screen reader",
+        "kind": "human",
+        "role": "user",
+        "level": "weekly user",
+        "goal": "Check this week’s results before the team meeting.",
+        "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+       }
+      },
+      {
+       "label": "Sam",
+       "persona": {
+        "id": "sam",
+        "name": "Sam",
+        "who": "a research software engineer",
+        "kind": "human",
+        "role": "developer",
+        "level": "daily power user",
+        "goal": "Add support for a new file format to the tool.",
+        "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+       }
+      }
+     ],
+     "answer": 0,
+     "explanation": "Ana needs plain words, with any jargon explained. A newcomer can’t tell what is wrong with the file. The others get what they need from it.",
+     "review": true,
+     "pool": "tradeoffs",
+     "moral": "Plain and exact can share a line.",
+     "maxAttempts": 1
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 1,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": true,
+   "date": "2027-05-09",
+   "level": "capstone",
+   "serial": 168
   }
  ],
  "unlimited": [
@@ -16733,6 +17949,313 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 140,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0141",
+   "kind": "loses",
+   "source": "tr-menu",
+   "label": "Who loses",
+   "concept": "tradeoffs",
+   "stage": "daily-use",
+   "artifactKind": "Command-line help",
+   "version": 1,
+   "situation": "Three versions of the main help text.",
+   "text": "open, fit, plot. (That’s all you need!)",
+   "prompt": "Suppose this version is chosen. Who loses out?",
+   "choices": [
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Noor",
+     "persona": {
+      "id": "noor",
+      "name": "Noor",
+      "who": "a data analyst who uses a screen reader",
+      "kind": "human",
+      "role": "user",
+      "level": "weekly user",
+      "goal": "Check this week’s results before the team meeting.",
+      "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "Sam needs exact details: types, defaults, return values. The other 61 commands are nowhere to be found. The others get what they need from it.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "Show a little, and keep the rest one step away.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 141,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0142",
+   "kind": "loses",
+   "source": "tr-menu",
+   "label": "Who loses",
+   "concept": "tradeoffs",
+   "stage": "daily-use",
+   "artifactKind": "Command-line help",
+   "version": 0,
+   "situation": "Three versions of the main help text.",
+   "text": "All 64 commands, with every option, in one list:\n  audit, bin, cast, clean, convert, copy, ... (12 more screens)",
+   "prompt": "Suppose this version is chosen. Who loses out?",
+   "choices": [
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    },
+    {
+     "label": "Relay",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs a few choices at a time. Sixty-four commands at once, for someone who needs one. The others get what they need from it.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "Show a little, and keep the rest one step away.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 142,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0143",
+   "kind": "loses",
+   "source": "tr-install",
+   "label": "Who loses",
+   "concept": "tradeoffs",
+   "stage": "install",
+   "artifactKind": "Install steps",
+   "version": 0,
+   "situation": "Three install sections.",
+   "text": "See the 40-page guide for your platform, compiler and library versions.",
+   "prompt": "Suppose this version is chosen. Who loses out?",
+   "choices": [
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    },
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Relay",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "Ana needs a quick first success. A newcomer is far from a first result. The others get what they need from it.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "Lead with the common case; link the rest.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 143,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0144",
+   "kind": "both",
+   "source": "tr-alert",
+   "label": "For both",
+   "concept": "tradeoffs",
+   "personas": [
+    {
+     "id": "ana",
+     "name": "Ana",
+     "who": "a first-year grad student",
+     "kind": "human",
+     "role": "user",
+     "level": "first-timer",
+     "goal": "Get the tool running today for her advisor's project.",
+     "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+    },
+    {
+     "id": "relay",
+     "name": "Relay",
+     "who": "an AI coding agent working for a user",
+     "kind": "agent",
+     "role": "user",
+     "level": "daily power user",
+     "goal": "Run the tool for its user and report what happened.",
+     "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+    }
+   ],
+   "stage": "daily-use",
+   "artifactKind": "Alert",
+   "situation": "Three ways to send an alert.",
+   "prompt": "Which version works for both Ana and Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "{\"sensor\":14,\"code\":7}",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "[a red lamp blinks on the dashboard]",
+     "version": 0
+    },
+    {
+     "label": "Version C",
+     "text": "Sensor 14 has no power (code 7). Check its plug, then press Resume.",
+     "version": 2
+    }
+   ],
+   "answer": 2,
+   "explanation": "Version A lets Ana and Relay down: A newcomer can’t tell what happened. Nothing says what to do. Version B lets Relay down: Only someone looking at the lamp, and able to see it, will know.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "An alert has to reach everyone it is for.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 144,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0145",
+   "kind": "both",
+   "source": "tr-docs",
+   "label": "For both",
+   "concept": "tradeoffs",
+   "personas": [
+    {
+     "id": "ana",
+     "name": "Ana",
+     "who": "a first-year grad student",
+     "kind": "human",
+     "role": "user",
+     "level": "first-timer",
+     "goal": "Get the tool running today for her advisor's project.",
+     "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+    },
+    {
+     "id": "sam",
+     "name": "Sam",
+     "who": "a research software engineer",
+     "kind": "human",
+     "role": "developer",
+     "level": "daily power user",
+     "goal": "Add support for a new file format to the tool.",
+     "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+    }
+   ],
+   "stage": "daily-use",
+   "artifactKind": "Documentation",
+   "situation": "Three ways to document replay.",
+   "prompt": "Which version works for both Ana and Sam?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Try it:\n    tracealign replay run-2026-03-14",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "Try it:\n    tracealign replay run-2026-03-14\nreplay(run_id: str, data_dir: Path = \"./data\") -> Path",
+     "version": 2
+    },
+    {
+     "label": "Version C",
+     "text": "replay(run_id: str, data_dir: Path = \"./data\") -> Path",
+     "version": 0
+    }
+   ],
+   "answer": 1,
+   "explanation": "Version A lets Sam down: No types, defaults or return value. Version C lets Ana down: A signature is jargon to a newcomer.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "One example and one signature: room for both.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 145,
    "maxAttempts": 1
   }
  ]

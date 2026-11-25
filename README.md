@@ -26,7 +26,7 @@ Each puzzle shows a journey stage: Discover, Install, First run, Daily use, Get 
 - **Sam**, a research software engineer: a person, a developer, a daily power user.
 - **Relay**, an AI coding agent working for a user: an agent, a user, a daily power user.
 
-Stakeholder personas (sponsor, line management, project management, internal and external communities) come in phase 3.
+Pools add **Noor**, a data analyst who uses a screen reader, and five stakeholders: a sponsor, a line manager, a project manager, a developer on a neighboring team and a teacher from outside.
 
 ## Nothing is a matter of taste: every answer follows from the cast
 
@@ -50,9 +50,8 @@ Later material comes in **pools**, one file each in `tools/pools/` and listed in
 
 ## Phases
 
-- **Phase 1 (this version):** text artifacts, the persona library, the Tap it, Pick one, Who and Who gains questions, and concepts 1 to 6.
-- **Phase 2:** simple drawn screens and web pages, the transition and community stages (upgrades, migrations, deprecations, getting help), and concepts 7 to 9 (accessibility and cognitive load, transitions, community and support).
-- **Phase 3:** what-do-they-need-now and order-the-journey puzzles, the stakeholder personas with status reports, roadmaps and funding updates, and tradeoff capstones across several personas.
+- **Phase 1:** text artifacts, the persona library, the Tap it, Pick one, Who and Who gains questions, and concepts 1 to 6.
+- **Phases 2 and 3:** added as pools (above): transitions, community, accessibility, drawn screens, journeys, stakeholders and tradeoffs.
 
 ## Preview
 
