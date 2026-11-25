@@ -85,3 +85,8 @@
 .ux-look-link { text-decoration: underline; }
 .ux-look-check::before { content: '☐ '; }
 .ux-look-menu::after { content: ' ▾'; }
+
+/* Order the journey. */
+.ux-step { grid-template-columns: 1.6em 1fr; align-items: center; }
+.ux-place { font-weight: 700; color: var(--accent); }
+.ux-step.placed { border-color: var(--accent); }

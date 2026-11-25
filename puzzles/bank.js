@@ -8597,6 +8597,950 @@ window.UDXFABLES_BANK = {
    "date": "2027-03-28",
    "level": "capstone",
    "serial": 126
+  },
+  {
+   "id": "ux-d-0127",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "journey",
+   "capstone": false,
+   "date": "2027-03-29",
+   "level": 1,
+   "serial": 127,
+   "kind": "now",
+   "source": "now-jargon",
+   "label": "What now",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "discover",
+   "artifactKind": "Situation",
+   "situation": "Ana is deciding whether gridmerge is for her. The page opens with “a declarative orchestration layer for heterogeneous tensors”.",
+   "prompt": "What would help Ana most right now?",
+   "choices": [
+    {
+     "label": "One sentence saying what it does, in everyday words"
+    },
+    {
+     "label": "Results as JSON"
+    },
+    {
+     "label": "Each function’s signature"
+    },
+    {
+     "label": "A list of changes by version"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Ana needs plain words, with any jargon explained. She can’t tell what it does, so she can’t tell whether she needs it.",
+   "review": false,
+   "pool": "journey",
+   "moral": "If they can’t tell what it is, they can’t tell it is for them.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0128",
+   "difficulty": 2.2,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "journey",
+   "capstone": false,
+   "date": "2027-03-30",
+   "level": 2,
+   "serial": 128,
+   "kind": "now",
+   "source": "now-back-again",
+   "label": "What now",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Situation",
+   "situation": "Leo last used datapack in spring, and knows what to do with the new data, but not how the command goes.",
+   "prompt": "What would help Leo most right now?",
+   "choices": [
+    {
+     "label": "A list of what to install first"
+    },
+    {
+     "label": "A tour for first-time users"
+    },
+    {
+     "label": "A worked example of the same analysis"
+    },
+    {
+     "label": "The type of each argument"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Leo needs a worked example. One line to copy and change would bring it all back.",
+   "review": false,
+   "pool": "journey",
+   "moral": "A returning user needs a reminder, not a course.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0129",
+   "difficulty": 3.2,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "journey",
+   "capstone": false,
+   "date": "2027-03-31",
+   "level": 3,
+   "serial": 129,
+   "kind": "order",
+   "source": "order-first-day",
+   "label": "Journey",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "discover",
+   "artifactKind": "Journey",
+   "situation": "Ana’s first day with tidyrun.",
+   "prompt": "Tap the steps in the order they happen.",
+   "choices": [
+    {
+     "label": "Runs it on the sample data"
+    },
+    {
+     "label": "Installs it"
+    },
+    {
+     "label": "Checks that she has what it needs"
+    },
+    {
+     "label": "Reads one sentence saying what it does"
+    }
+   ],
+   "answer": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "explanation": "Each step needs the one before it: Reads one sentence saying what it does; then Checks that she has what it needs; then Installs it; then Runs it on the sample data.",
+   "review": false,
+   "pool": "journey",
+   "moral": "People arrive one step at a time.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0130",
+   "difficulty": 4.2,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "journey",
+   "capstone": false,
+   "date": "2027-04-01",
+   "level": 4,
+   "serial": 130,
+   "kind": "now",
+   "source": "now-why-failed",
+   "label": "What now",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Situation",
+   "situation": "Sam’s nightly run failed. The log says “failed, try again later”.",
+   "prompt": "What would help Sam most right now?",
+   "choices": [
+    {
+     "label": "An animated progress bar"
+    },
+    {
+     "label": "A worked example of a run"
+    },
+    {
+     "label": "A shorter log with fewer choices"
+    },
+    {
+     "label": "The cause of the failure, in the log"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Sam needs the cause of an error. Trying again will not help until it is clear what went wrong.",
+   "review": false,
+   "pool": "journey",
+   "moral": "“Try again” is not a reason.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0131",
+   "difficulty": 5.2,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "journey",
+   "capstone": false,
+   "date": "2027-04-02",
+   "level": 5,
+   "serial": 131,
+   "kind": "order",
+   "source": "order-return",
+   "label": "Journey",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "discover",
+   "artifactKind": "Journey",
+   "situation": "Leo comes back after half a year.",
+   "prompt": "Tap the steps in the order they happen.",
+   "choices": [
+    {
+     "label": "Compares the two results"
+    },
+    {
+     "label": "Remembers doing this analysis before"
+    },
+    {
+     "label": "Finds last spring’s run in the list"
+    },
+    {
+     "label": "Repeats that run on the new data"
+    }
+   ],
+   "answer": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "explanation": "Each step needs the one before it: Remembers doing this analysis before; then Finds last spring’s run in the list; then Repeats that run on the new data; then Compares the two results.",
+   "review": false,
+   "pool": "journey",
+   "moral": "Returning is a journey of its own.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0132",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "journey",
+   "capstone": false,
+   "date": "2027-04-03",
+   "level": 6,
+   "serial": 132,
+   "kind": "now",
+   "source": "now-agent-asked",
+   "label": "What now",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Situation",
+   "situation": "Relay started a cleanup for its user. The tool is showing “Delete 52 files? [y/N]”.",
+   "prompt": "What would help Relay most right now?",
+   "choices": [
+    {
+     "label": "An option to go ahead without asking"
+    },
+    {
+     "label": "A clearer picture of the files"
+    },
+    {
+     "label": "A glossary"
+    },
+    {
+     "label": "A worked example"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Relay needs a way to run without answering questions. It cannot answer, so nothing more will happen.",
+   "review": true,
+   "pool": "journey",
+   "moral": "A question needs someone to ask.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0133",
+   "parts": [
+    {
+     "id": "ux-d-0133a",
+     "kind": "order",
+     "source": "order-upgrade",
+     "label": "Journey",
+     "concept": "journey",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     },
+     "stage": "discover",
+     "artifactKind": "Journey",
+     "situation": "Leo upgrades cellcount.",
+     "prompt": "Tap the steps in the order they happen.",
+     "choices": [
+      {
+       "label": "Reads what the upgrade will change"
+      },
+      {
+       "label": "Checks that an old project still opens"
+      },
+      {
+       "label": "Backs up his projects before going on"
+      },
+      {
+       "label": "Upgrades"
+      }
+     ],
+     "answer": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "explanation": "Each step needs the one before it: Reads what the upgrade will change; then Backs up his projects before going on; then Upgrades; then Checks that an old project still opens.",
+     "review": false,
+     "pool": "journey",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0133b",
+     "kind": "now",
+     "source": "now-renamed",
+     "label": "What now",
+     "concept": "journey",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     },
+     "stage": "upgrade",
+     "artifactKind": "Situation",
+     "situation": "Leo’s command from last year no longer works. The option in it has a new name.",
+     "prompt": "What would help Leo most right now?",
+     "choices": [
+      {
+       "label": "A list of every type"
+      },
+      {
+       "label": "The old name kept working as an alias"
+      },
+      {
+       "label": "A longer tutorial"
+      },
+      {
+       "label": "An explanation of each technical word"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Leo needs names and behavior that stay the same. What Leo learned should have kept working.",
+     "review": false,
+     "pool": "journey",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0133c",
+     "kind": "now",
+     "source": "now-buried",
+     "label": "What now",
+     "concept": "journey",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Situation",
+     "situation": "Leo opens the weekly report between two meetings. Page 1 is thanks, page 2 is history, and the warning about Leo’s data is on page 9.",
+     "prompt": "What would help Leo most right now?",
+     "choices": [
+      {
+       "label": "The warning at the top of page 1"
+      },
+      {
+       "label": "A version number on each page"
+      },
+      {
+       "label": "The exact types in each table"
+      },
+      {
+       "label": "The report as JSON"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Leo needs the most important thing first. There is a minute to read, and the part that matters is on page 9.",
+     "review": false,
+     "pool": "journey",
+     "moral": "Look before, and check after.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.3,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 1,
+    "problems": 3,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "journey",
+   "capstone": true,
+   "date": "2027-04-04",
+   "level": "capstone",
+   "serial": 133
+  },
+  {
+   "id": "ux-d-0134",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "journey",
+   "capstone": false,
+   "date": "2027-04-05",
+   "level": 1,
+   "serial": 134,
+   "kind": "now",
+   "source": "now-stuck-install",
+   "label": "What now",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "install",
+   "artifactKind": "Situation",
+   "situation": "Ana typed the install command and got “command not found”. The page says nothing about what must be there first.",
+   "prompt": "What would help Ana most right now?",
+   "choices": [
+    {
+     "label": "An option that prints results as JSON"
+    },
+    {
+     "label": "The full list of options, with types and defaults"
+    },
+    {
+     "label": "The history of releases and what each changed"
+    },
+    {
+     "label": "A list of what to install first, with a command to check each"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Ana needs what to have before starting. The command failed because something it depends on is missing.",
+   "review": false,
+   "pool": "journey",
+   "moral": "Before the first step comes step zero.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0135",
+   "difficulty": 2.2,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "journey",
+   "capstone": false,
+   "date": "2027-04-06",
+   "level": 2,
+   "serial": 135,
+   "kind": "now",
+   "source": "now-error-end",
+   "label": "What now",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "get-help",
+   "artifactKind": "Situation",
+   "situation": "Leo’s run stopped. The message says exactly what was wrong with the file, and then ends.",
+   "prompt": "What would help Leo most right now?",
+   "choices": [
+    {
+     "label": "The version that found the problem"
+    },
+    {
+     "label": "A reference for the file format"
+    },
+    {
+     "label": "A more exact description of the cause"
+    },
+    {
+     "label": "A line saying what to try"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Leo needs a next step after an error. The cause is known; what to do about it is not.",
+   "review": false,
+   "pool": "journey",
+   "moral": "A diagnosis is not a treatment.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0136",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "journey",
+   "capstone": false,
+   "date": "2027-04-07",
+   "level": 3,
+   "serial": 136,
+   "kind": "order",
+   "source": "order-agent",
+   "label": "Journey",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "discover",
+   "artifactKind": "Journey",
+   "situation": "Relay runs meshprep for its user.",
+   "prompt": "Tap the steps in the order they happen.",
+   "choices": [
+    {
+     "label": "Reads how to run it without questions"
+    },
+    {
+     "label": "Reports to its user what happened"
+    },
+    {
+     "label": "Runs it with those options"
+    },
+    {
+     "label": "Reads the exit status and the cause of any failure"
+    }
+   ],
+   "answer": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "explanation": "Each step needs the one before it: Reads how to run it without questions; then Runs it with those options; then Reads the exit status and the cause of any failure; then Reports to its user what happened.",
+   "review": true,
+   "pool": "journey",
+   "moral": "Trust is the last step, not the first.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0137",
+   "difficulty": 4.2,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "journey",
+   "capstone": false,
+   "date": "2027-04-08",
+   "level": 4,
+   "serial": 137,
+   "kind": "now",
+   "source": "now-build-on",
+   "label": "What now",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "contribute",
+   "artifactKind": "Situation",
+   "situation": "Sam is writing a plugin and has the tutorial open. It shows three nice examples of calls.",
+   "prompt": "What would help Sam most right now?",
+   "choices": [
+    {
+     "label": "A shorter page"
+    },
+    {
+     "label": "Plainer wording in the tutorial"
+    },
+    {
+     "label": "A fourth worked example"
+    },
+    {
+     "label": "Each function’s types, defaults and return values"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Sam needs exact details: types, defaults, return values. Examples show some calls; a plugin has to handle all of them.",
+   "review": false,
+   "pool": "journey",
+   "moral": "Examples start a plugin; a reference finishes it.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0138",
+   "difficulty": 5.2,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "journey",
+   "capstone": false,
+   "date": "2027-04-09",
+   "level": 5,
+   "serial": 138,
+   "kind": "order",
+   "source": "order-contribute",
+   "label": "Journey",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "discover",
+   "artifactKind": "Journey",
+   "situation": "From newcomer to contributor.",
+   "prompt": "Tap the steps in the order they happen.",
+   "choices": [
+    {
+     "label": "Is thanked in the release notes for that correction"
+    },
+    {
+     "label": "Answers a newcomer’s question"
+    },
+    {
+     "label": "Corrects the page that confused them both"
+    },
+    {
+     "label": "Uses it every week and knows her way around"
+    }
+   ],
+   "answer": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "explanation": "Each step needs the one before it: Uses it every week and knows her way around; then Answers a newcomer’s question; then Corrects the page that confused them both; then Is thanked in the release notes for that correction.",
+   "review": false,
+   "pool": "journey",
+   "moral": "Contributors are grown from users.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0139",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "journey",
+   "capstone": false,
+   "date": "2027-04-10",
+   "level": 6,
+   "serial": 139,
+   "kind": "now",
+   "source": "now-agent-symbols",
+   "label": "What now",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Situation",
+   "situation": "Relay has to tell its user which step failed. The tool printed “● ● ○ ●”.",
+   "prompt": "What would help Relay most right now?",
+   "choices": [
+    {
+     "label": "A quick tour"
+    },
+    {
+     "label": "The state of each step in words"
+    },
+    {
+     "label": "Larger symbols"
+    },
+    {
+     "label": "A list of options with types"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Relay needs meaning in words, not color, symbols or layout. The answer is there, but only for eyes.",
+   "review": true,
+   "pool": "journey",
+   "moral": "Say it in words, and everyone can pass it on.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0140",
+   "parts": [
+    {
+     "id": "ux-d-0140a",
+     "kind": "order",
+     "source": "order-problem",
+     "label": "Journey",
+     "concept": "journey",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     },
+     "stage": "discover",
+     "artifactKind": "Journey",
+     "situation": "Sam meets a problem in tidyrun and ends up fixing it.",
+     "prompt": "Tap the steps in the order they happen.",
+     "choices": [
+      {
+       "label": "Opens a pull request that refers to the report"
+      },
+      {
+       "label": "Sees a wrong result"
+      },
+      {
+       "label": "Reports it with that file"
+      },
+      {
+       "label": "Finds the smallest file that shows it"
+      }
+     ],
+     "answer": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "explanation": "Each step needs the one before it: Sees a wrong result; then Finds the smallest file that shows it; then Reports it with that file; then Opens a pull request that refers to the report.",
+     "review": false,
+     "pool": "journey",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0140b",
+     "kind": "now",
+     "source": "now-which-release",
+     "label": "What now",
+     "concept": "journey",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     },
+     "stage": "get-help",
+     "artifactKind": "Situation",
+     "situation": "A user reports that merge drops columns. Sam cannot repeat it and suspects it depends on what they have installed.",
+     "prompt": "What would help Sam most right now?",
+     "choices": [
+      {
+       "label": "A list of which releases have the problem"
+      },
+      {
+       "label": "A friendlier report form"
+      },
+      {
+       "label": "A sample report"
+      },
+      {
+       "label": "A quicker way to install"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Sam needs which version does what. Without knowing which release does what, Sam is guessing.",
+     "review": false,
+     "pool": "journey",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0140c",
+     "kind": "now",
+     "source": "now-first-hour",
+     "label": "What now",
+     "concept": "journey",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     },
+     "stage": "first-run",
+     "artifactKind": "Situation",
+     "situation": "Ana has installed tidyrun and has an hour before class. She wants to know whether it will work for her at all.",
+     "prompt": "What would help Ana most right now?",
+     "choices": [
+      {
+       "label": "A chapter on how the file format works"
+      },
+      {
+       "label": "A command that runs on sample data and shows a result"
+      },
+      {
+       "label": "A way to run without any questions"
+      },
+      {
+       "label": "A note on which version added which command"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Ana needs a quick first success. One working result now would tell her; everything else can wait.",
+     "review": false,
+     "pool": "journey",
+     "moral": "Every fix began as someone’s confusion.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.3,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 1,
+    "problems": 3,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "journey",
+   "capstone": true,
+   "date": "2027-04-11",
+   "level": "capstone",
+   "serial": 140
   }
  ],
  "unlimited": [

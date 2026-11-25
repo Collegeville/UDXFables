@@ -140,6 +140,82 @@ const Q = {
   },
 };
 
+// Questions that only pools ask.
+Object.assign(Q, {
+  now(n, tool, r) {
+    const p = PERSONAS[n.persona];
+    if (!p.needs.includes(n.need)) fail(`${n.key}: ${p.name} does not need ${n.need}`);
+    const good = n.options.map((o) => o.meets.includes(n.need));
+    if (good.filter(Boolean).length !== 1) fail(`${n.key}: ${good.filter(Boolean).length} options meet ${n.need}`);
+    const order = r.shuffle(n.options.map((_, i) => i));
+    return {
+      kind: 'now', source: n.key, label: 'What now', concept: 'journey', persona: personaCard(n.persona), stage: n.stage, artifactKind: 'Situation',
+      situation: fill(n.situation, tool), prompt: `What would help ${p.name} most right now?`,
+      choices: order.map((i) => ({ label: fill(n.options[i].text, tool) })), answer: order.indexOf(good.indexOf(true)),
+      explanation: `${p.name} needs ${NEEDS[n.need].label}. ${fill(n.why, tool)}`, review: n.persona === 'relay',
+    };
+  },
+  order(o, tool, r) {
+    // Every order that respects what must come before; there must be exactly one.
+    const orders = [];
+    const walk = (done) => {
+      if (done.length === o.steps.length) { orders.push(done); return; }
+      o.steps.forEach((s, i) => { if (!done.includes(i) && s.after.every((k) => done.includes(k))) walk([...done, i]); });
+    };
+    walk([]);
+    if (orders.length !== 1) fail(`${o.key}: ${orders.length} orders are possible`);
+    let shown = r.shuffle(o.steps.map((_, i) => i));
+    if (shown.every((v, i) => v === orders[0][i])) shown = [...shown.slice(1), shown[0]]; // never already in order
+    const p = PERSONAS[o.persona];
+    return {
+      kind: 'order', source: o.key, label: 'Journey', concept: 'journey', persona: personaCard(o.persona), stage: 'discover', artifactKind: 'Journey',
+      situation: fill(o.situation, tool), prompt: 'Tap the steps in the order they happen.',
+      choices: shown.map((i) => ({ label: fill(o.steps[i].text, tool) })), answer: orders[0].map((i) => shown.indexOf(i)),
+      explanation: `Each step needs the one before it: ${orders[0].map((i) => fill(o.steps[i].text, tool)).join('; then ')}.`, review: o.persona === 'relay',
+    };
+  },
+  // Three versions: which fails none of the needs of either person?
+  both(b, pair, tool, r) {
+    const ok = b.versions.map((v, i) => [i, pair.flatMap((p) => hits(Object.keys(v.fails), p))]).filter(([, h]) => !h.length);
+    if (ok.length !== 1) fail(`${b.key} for ${pair}: ${ok.length} versions fit both`);
+    const order = r.shuffle(b.versions.map((_, i) => i));
+    const names = pair.map((p) => PERSONAS[p].name);
+    const why = order.map((v, k) => [k, pair.map((p) => [p, hits(Object.keys(b.versions[v].fails), p)[0]]).filter(([, n]) => n)]).filter(([, w]) => w.length)
+      .map(([k, w]) => `Version ${LETTERS[k]} lets ${w.map(([p]) => PERSONAS[p].name).join(' and ')} down: ${[...new Set(w.map(([, n]) => b.versions[order[k]].fails[n]))].join(' ')}`);
+    return {
+      kind: 'both', source: b.key, label: 'For both', concept: 'tradeoffs', personas: pair.map(personaCard), stage: b.stage, artifactKind: b.kind,
+      situation: fill(b.situation, tool), prompt: `Which version works for both ${names.join(' and ')}?`,
+      choices: order.map((v, k) => ({ label: `Version ${LETTERS[k]}`, text: fill(b.versions[v].text, tool), version: v })), answer: order.indexOf(ok[0][0]),
+      explanation: why.join(' '), review: pair.includes('relay'),
+    };
+  },
+  // One version: who of these does it let down?
+  loses(b, v, people, tool, r) {
+    const down = people.filter((p) => hits(Object.keys(b.versions[v].fails), p).length);
+    if (down.length !== 1) fail(`${b.key} version ${v}: lets down ${down}`);
+    const order = r.shuffle(people);
+    const need = hits(Object.keys(b.versions[v].fails), down[0])[0];
+    return {
+      kind: 'loses', source: b.key, label: 'Who loses', concept: 'tradeoffs', stage: b.stage, artifactKind: b.kind, version: v,
+      situation: fill(b.situation, tool), text: fill(b.versions[v].text, tool), prompt: 'Suppose this version is chosen. Who loses out?',
+      choices: order.map((p) => ({ label: PERSONAS[p].name, persona: personaCard(p) })), answer: order.indexOf(down[0]),
+      explanation: `${PERSONAS[down[0]].name} needs ${NEEDS[need].label}. ${fill(b.versions[v].fails[need], tool)} The others get what they need from it.`, review: people.includes('relay'),
+    };
+  },
+  // A change, and several people: whose need does it meet?
+  gains(c, people, tool, r, extra = {}) {
+    const up = people.filter((p) => c.meets.some((n) => PERSONAS[p].needs.includes(n)));
+    if (up.length !== 1) fail(`${c.key}: helps ${up}`);
+    const order = r.shuffle(people);
+    const need = c.meets.find((n) => PERSONAS[up[0]].needs.includes(n));
+    return {
+      kind: 'gains', source: c.key, label: 'Who gains', concept: 'stakeholders', stage: 'daily-use', change: fill(c.text, tool), prompt: 'Who does this change help most?',
+      choices: order.map((p) => ({ label: PERSONAS[p].name, persona: personaCard(p) })), answer: order.indexOf(up[0]),
+      explanation: `${PERSONAS[up[0]].name} needs ${NEEDS[need].label}. No one else here was missing that.`, review: people.includes('relay'), ...extra,
+    };
+  },
+});
+
 // ---------- what can be asked, checked once with a stand-in tool name
 
 const tryQ = (f) => { try { return f(); } catch { return null; } };
@@ -297,6 +373,38 @@ const askId = (c, persona = c.persona) => `${c.src.key}|${['failure', 'capstone'
 const poolMoral = (pool, c) => c.src.moral ?? pool.moral;
 const inPool = (pool, q) => ({ ...q, ...(q.kind === 'serves' && { cast }), pool: pool.key, concept: q.concept === 'agent' ? 'agent' : pool.concept, review: q.review || !!pool.review });
 
+// A pool may lay out its own weeks: pool.WEEKS lists, for each day, what it asks. `pool.question`
+// turns one entry into a question; the journey pool's entries are keys of its NOW and ORDER lists.
+function poolOwnWeeks(pool, firstWeek) {
+  const asked = new Set();
+  const make = (entry, tool, r) => {
+    const id = JSON.stringify(entry);
+    if (asked.has(id)) throw new Error(`${pool.key}: asks ${id} twice`);
+    asked.add(id);
+    return pool.question ? pool.question(entry, tool, r, Q) : (() => {
+      const n = pool.NOW?.find((x) => x.key === entry);
+      return n ? Q.now(n, tool, r) : Q.order(pool.ORDER.find((x) => x.key === entry), tool, r);
+    })();
+  };
+  const moralOf = (entry) => pool.moralOf?.(entry) ?? [...(pool.NOW ?? []), ...(pool.ORDER ?? [])].find((x) => x.key === entry)?.moral ?? pool.moral;
+  const daily = pool.WEEKS.flatMap((week, w) => {
+    const days = week.map((entries, i) => {
+      const r = rng(`${SEED}:pool:${pool.key}:w${w}:${i}`);
+      const tool = r.pick(TOOLS);
+      const parts = entries.map((e) => inPool(pool, make(e, tool, r)));
+      parts[parts.length - 1].moral = moralOf(entries[0]);
+      const difficultyInputs = { level: LEVEL_SCORE[i + 1], personas: 1, problems: parts.length, stages: 1, agent: parts.some((p) => p.review) ? 1 : 0 };
+      return { parts, difficulty: Fables.difficultyScore(difficultyInputs, { level: 1, personas: 0.1, problems: 0.05, stages: 0.05, agent: 0.1 }), difficultyInputs, concept: pool.concept, capstone: i === 6 };
+    });
+    return Fables.planWeek(days, Fables.addDays(FIRST_MONDAY, 7 * (firstWeek + w))).map((day, i) => ({ ...day, level: i === 6 ? 'capstone' : i + 1 }));
+  });
+  const unlimited = (pool.EXTRA ?? []).map((entry, k) => {
+    const r = rng(`${SEED}:pool:${pool.key}:u:${k}`);
+    return { ...inPool(pool, make(entry, TOOLS[k % TOOLS.length], r)), moral: moralOf(entry), level: 3, difficulty: 3 };
+  });
+  return { daily, unlimited };
+}
+
 // Lays out a pool's weeks by search: some choices leave a later day with nothing to ask.
 function poolWeeks(pool, firstWeek) {
   const cands = poolCandidates(pool);
@@ -391,6 +499,12 @@ function build() {
   let week = WEEKS;
   for (const pool of POOLS) {
     withCast(pool.cast ?? FIRST_CAST, () => {
+      if (pool.WEEKS) {
+        const { daily: days, unlimited: more } = poolOwnWeeks(pool, week);
+        daily.push(...days);
+        poolUnlimiteds.push(...more);
+        return;
+      }
       const { daily: days, asked } = poolWeeks(pool, week);
       daily.push(...days);
       poolUnlimiteds.push(...poolUnlimited(pool, asked));

@@ -6,5 +6,6 @@ const POOLS = [
   require('./community.js'),
   require('./accessibility.js'),
   require('./screens.js'),
+  require('./journey.js'),
 ];
 module.exports = { POOLS };

@@ -36,8 +36,8 @@ test('every artifact has its own key', () => {
 
 test('a pool asks each question once across its weeks, and no flaw twice', () => {
   for (const pool of POOLS) {
-    const asked = [...committed.daily, ...committed.unlimited].flatMap((d) => d.parts ?? [d]).filter((q) => q.pool === pool.key && q.kind !== 'serves')
-      .map((q) => `${q.source}|${q.kind === 'failure' ? q.answer : q.persona?.id ?? ''}`);
+    const asked = [...committed.daily, ...committed.unlimited].flatMap((d) => d.parts ?? [d]).filter((q) => q.pool === pool.key && !['serves', 'gains'].includes(q.kind))
+      .map((q) => `${q.source}|${q.kind === 'failure' ? q.answer : q.kind === 'loses' ? `v${q.version}` : q.kind === 'both' ? `both ${q.personas.map((p) => p.id)}` : q.persona?.id ?? ''}`);
     assert.equal(new Set(asked).size, asked.length, pool.key);
   }
 });
@@ -88,6 +88,28 @@ test('each answer is the only choice that fits, re-derived from the personas', (
       const human = meets.some((n) => ['human', 'both'].includes(sideOf(n, castOf(q))));
       const agent = meets.some((n) => ['agent', 'both'].includes(sideOf(n, castOf(q))));
       assert.equal(q.answer, human && agent ? 2 : human ? 0 : agent ? 1 : 3, q.id);
+    } else if (q.kind === 'now') {
+      const n = POOLS.flatMap((p) => p.NOW ?? []).find((x) => x.key === q.source);
+      assert.ok(PERSONAS[q.persona.id].needs.includes(n.need), q.id);
+      const meets = (label) => n.options.find((o) => o.text === label || o.text.replaceAll('{tool}', '') === label).meets;
+      assert.deepEqual(q.choices.map((c, i) => i).filter((i) => meets(q.choices[i].label).includes(n.need)), [q.answer], q.id);
+    } else if (q.kind === 'order') {
+      const o = POOLS.flatMap((p) => p.ORDER ?? []).find((x) => x.key === q.source);
+      assert.deepEqual([...q.answer].sort(), o.steps.map((_, i) => i), q.id);
+      const at = (k) => q.answer.findIndex((c) => q.choices[c].label === o.steps[k].text);
+      o.steps.forEach((s, k) => s.after.forEach((b) => assert.ok(at(b) < at(k), q.id)));
+      assert.notDeepEqual(q.answer, o.steps.map((_, i) => i), `${q.id} is shown already in order`);
+    } else if (q.kind === 'both') {
+      const b = SOURCES.better[q.source];
+      const fit = q.choices.map((c, i) => i).filter((i) => q.personas.every((p) => !fails(Object.keys(b.versions[q.choices[i].version].fails), p.id)));
+      assert.deepEqual(fit, [q.answer], q.id);
+    } else if (q.kind === 'loses') {
+      const b = SOURCES.better[q.source];
+      assert.deepEqual(q.choices.map((c, i) => i).filter((i) => fails(Object.keys(b.versions[q.version].fails), q.choices[i].persona.id)), [q.answer], q.id);
+    } else if (q.kind === 'gains') {
+      const [key, fixPart] = q.source.split('#fix');
+      const meets = fixPart === undefined ? SOURCES.serves[key].meets : SOURCES.failure[key].parts[Number(fixPart)].fix.meets;
+      assert.deepEqual(q.choices.map((c, i) => i).filter((i) => fails(meets, q.choices[i].persona.id)), [q.answer], q.id);
     } else assert.fail(`unknown kind ${q.kind}`);
   }
 });
@@ -117,9 +139,9 @@ test('the bank passes the core checks, with a climbing week and a Sunday capston
 test('every question is well formed and names a persona or the cast', () => {
   for (const q of questions) {
     assert.ok(q.prompt && q.explanation && q.stage && committed.stages[q.stage], q.id);
-    assert.ok(q.persona || q.kind === 'who' || q.kind === 'serves', `${q.id} names no persona`);
+    assert.ok(q.persona || ['who', 'serves', 'both', 'loses', 'gains'].includes(q.kind), `${q.id} names no persona`);
     assert.ok(!/\{tool\}|\{TOOL\}/.test(JSON.stringify(q)), `${q.id} has an unfilled tool name`);
-    assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.choices.length, q.id);
+    if (q.kind !== 'order') assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.choices.length, q.id);
     assert.equal(new Set(q.choices.map((c) => c.label)).size, q.choices.length, `${q.id} has duplicate choices`);
   }
 });
