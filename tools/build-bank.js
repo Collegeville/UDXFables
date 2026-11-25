@@ -79,7 +79,7 @@ const Q = {
     return {
       kind: 'failure', source: a.key, label: 'Tap it', concept, persona: personaCard(persona), stage: a.stage, artifactKind: a.kind,
       prompt: `Tap the part that lets ${p.name} down.`,
-      choices: a.parts.map((x) => ({ label: fill(x.text, tool) })), answer,
+      choices: a.parts.map((x) => ({ label: fill(x.text, tool), ...(x.look && { look: x.look }) })), answer,
       explanation: `${p.name} needs ${needList(needs)}. ${fill(a.parts[answer].note, tool)}${aside}`,
       review: persona === 'relay', failsNeeds: needs,
     };

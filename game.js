@@ -53,12 +53,16 @@
     }, content);
   }
 
+  // A piece of a drawn screen.
+  const LOOKS = { title: 'title', text: 'text', button: 'button', icon: 'icon', field: 'box to fill in', picture: 'picture', link: 'link', check: 'checkbox', menu: 'menu' };
+  const piece = (c) => el('span', { class: `ux-look ux-look-${c.look}` }, c.label);
+
   const RENDER = {
     // Tap the part that fails the persona: the artifact itself, one button per part.
     failure(q, play) {
       return [personaCard(q.persona), meta(q), el('p', { class: 'ux-prompt' }, q.prompt),
-        el('ol', { class: 'ux-parts', 'aria-label': `${q.artifactKind}, one button per part` },
-          q.choices.map((c, i) => el('li', {}, button(q, play, i, el('pre', {}, c.label), `Part ${i + 1}: ${c.label}`, 'ux-part'))))];
+        el('ol', { class: `ux-parts${q.choices[0].look ? ' ux-screen' : ''}`, 'aria-label': `${q.artifactKind}, one button per part` },
+          q.choices.map((c, i) => el('li', {}, button(q, play, i, c.look ? piece(c) : el('pre', {}, c.label), `Part ${i + 1}${c.look ? `, ${LOOKS[c.look]}` : ''}: ${c.label}`, 'ux-part'))))];
     },
     better(q, play) {
       return [personaCard(q.persona), meta(q), el('p', { class: 'ux-situation' }, q.situation), el('p', { class: 'ux-prompt' }, q.prompt),
@@ -98,6 +102,7 @@
         transitions: 'Upgrades and transitions',
         community: 'Community and support',
         accessibility: 'Access and attention',
+        screens: 'Screens and pages',
       },
       help: `
         <h2>How to play</h2>

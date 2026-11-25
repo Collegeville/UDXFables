@@ -7584,6 +7584,1019 @@ window.UDXFABLES_BANK = {
    "date": "2027-03-14",
    "level": "capstone",
    "serial": 112
+  },
+  {
+   "id": "ux-d-0113",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "screens",
+   "capstone": false,
+   "date": "2027-03-15",
+   "level": 1,
+   "serial": 113,
+   "kind": "who",
+   "source": "screen-wizard",
+   "label": "Who",
+   "stage": "first-run",
+   "artifactKind": "Screen",
+   "text": "[ Step 1 of 3 ]\nWhere is your data?\n   Drag its picture here with the mouse.\n   Example: drag run1.raw\n[ Next ]",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Noor",
+     "persona": {
+      "id": "noor",
+      "name": "Noor",
+      "who": "a data analyst who uses a screen reader",
+      "kind": "human",
+      "role": "user",
+      "level": "weekly user",
+      "goal": "Check this week’s results before the team meeting.",
+      "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "It fits Leo's needs. Only a mouse can drag, so Noor and Relay cannot start. No types, limits or defaults for Sam.",
+   "review": true,
+   "pool": "screens",
+   "moral": "One question to a screen is a guide rail for a beginner.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0114",
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "screens",
+   "capstone": false,
+   "date": "2027-03-16",
+   "level": 2,
+   "serial": 114,
+   "kind": "better",
+   "source": "screen-icons",
+   "label": "Pick one",
+   "persona": {
+    "id": "noor",
+    "name": "Noor",
+    "who": "a data analyst who uses a screen reader",
+    "kind": "human",
+    "role": "user",
+    "level": "weekly user",
+    "goal": "Check this week’s results before the team meeting.",
+    "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Screen",
+   "situation": "Two toolbars for the same screen.",
+   "prompt": "Which version works better for Noor?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "[ ⟳ ] [ ⤓ ] [ ⌗ ] [ ◐ ]",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "[ ⟳ Refresh ] [ ⤓ Download ] [ ⌗ Grid ] [ ◐ Dark ]",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Noor needs a text label on every control and picture. Version A: None of the four buttons has a name.",
+   "review": true,
+   "pool": "screens",
+   "moral": "A picture of a thing is not its name.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0115",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "screens",
+   "capstone": false,
+   "date": "2027-03-17",
+   "level": 3,
+   "serial": 115,
+   "kind": "failure",
+   "source": "screen-upload",
+   "label": "Tap it",
+   "persona": {
+    "id": "noor",
+    "name": "Noor",
+    "who": "a data analyst who uses a screen reader",
+    "kind": "human",
+    "role": "user",
+    "level": "weekly user",
+    "goal": "Check this week’s results before the team meeting.",
+    "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+   },
+   "stage": "first-run",
+   "artifactKind": "Screen",
+   "prompt": "Tap the part that lets Noor down.",
+   "choices": [
+    {
+     "label": "Upload your data",
+     "look": "title"
+    },
+    {
+     "label": "Drop files onto this picture of a cloud (there is no other way)",
+     "look": "picture"
+    },
+    {
+     "label": "Only HDF5 stacks with a valid manifest",
+     "look": "text"
+    },
+    {
+     "label": "Upload limits: ask around",
+     "look": "link"
+    },
+    {
+     "label": "Cancel",
+     "look": "button"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Noor needs a way that does not need a mouse. Without a mouse nothing can be dropped, so nothing can be uploaded. The part “Only HDF5 stacks with a valid manifest” doesn't trouble Noor, though it would let Ana down.",
+   "review": true,
+   "pool": "screens",
+   "moral": "If the only way in is a drag, some people stay outside.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0116",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "screens",
+   "capstone": false,
+   "date": "2027-03-18",
+   "level": 4,
+   "serial": 116,
+   "kind": "failure",
+   "source": "screen-signin",
+   "label": "Tap it",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "first-run",
+   "artifactKind": "Web page",
+   "prompt": "Tap the part that lets Leo down.",
+   "choices": [
+    {
+     "label": "Sign in to datapack",
+     "look": "title"
+    },
+    {
+     "label": "Email",
+     "look": "field"
+    },
+    {
+     "label": "Sign in with: 9 services, 4 institutions, a card, a code, a key or a phone",
+     "look": "menu"
+    },
+    {
+     "label": "Session length: the standard one",
+     "look": "text"
+    },
+    {
+     "label": "To continue, answer the puzzle in the picture",
+     "look": "picture"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Leo needs a few choices at a time. Sixteen ways to sign in, all at once, when most people use one. The part “Session length: the standard one” doesn't trouble Leo, though it would let Sam down.",
+   "review": true,
+   "pool": "screens",
+   "moral": "Ask for one thing, then the next.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0117",
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "screens",
+   "capstone": false,
+   "date": "2027-03-19",
+   "level": 5,
+   "serial": 117,
+   "kind": "failure",
+   "source": "screen-results",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Screen",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "Run 2026-03-14: results",
+     "look": "title"
+    },
+    {
+     "label": "chart.png (no description)",
+     "look": "picture"
+    },
+    {
+     "label": "View: raw, smooth, masked, binned, stacked, ratio, residual, log, polar, sum, mean, median",
+     "look": "menu"
+    },
+    {
+     "label": "Averages are worked out as usual",
+     "look": "text"
+    },
+    {
+     "label": "Download as CSV",
+     "look": "button"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Ana needs a few choices at a time. A dozen choices at once, for someone who came to see one result. The part “chart.png (no description)” doesn't trouble Ana, though it would let Noor and Relay down.",
+   "review": true,
+   "pool": "screens",
+   "moral": "Say the result; then draw it.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0118",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-03-20",
+   "level": 6,
+   "serial": 118,
+   "kind": "failure",
+   "source": "screen-update",
+   "label": "Tap it",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Screen",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "Update available",
+     "look": "title"
+    },
+    {
+     "label": "Migrates your schema to the new ORM layer",
+     "look": "text"
+    },
+    {
+     "label": "What changed: the interface",
+     "look": "link"
+    },
+    {
+     "label": "The program waits here until someone answers",
+     "look": "text"
+    },
+    {
+     "label": "Update",
+     "look": "button"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Relay needs a way to run without answering questions. With nobody there it waits forever. The part “Migrates your schema to the new ORM layer” doesn't trouble Relay, though it would let Ana down.",
+   "review": true,
+   "pool": "screens",
+   "moral": "An update screen has one question to answer: what now?",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0119",
+   "parts": [
+    {
+     "id": "ux-d-0119a",
+     "kind": "failure",
+     "source": "screen-delete",
+     "label": "Tap it",
+     "concept": "screens",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Screen",
+     "prompt": "Tap the part that lets Ana down.",
+     "choices": [
+      {
+       "label": "Clean up project",
+       "look": "title"
+      },
+      {
+       "label": "🗑 (a button with no name)",
+       "look": "icon"
+      },
+      {
+       "label": "This will purge stale derived artifacts",
+       "look": "text"
+      },
+      {
+       "label": "Keep the ones I usually keep",
+       "look": "check"
+      },
+      {
+       "label": "Not now",
+       "look": "button"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Ana needs plain words, with any jargon explained. A newcomer can't tell whether their own data is about to go. The part “🗑 (a button with no name)” doesn't trouble Ana, though it would let Noor and Relay down.",
+     "review": true,
+     "pool": "screens",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0119b",
+     "kind": "failure",
+     "source": "screen-delete",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Screen",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "Clean up project",
+       "look": "title"
+      },
+      {
+       "label": "🗑 (a button with no name)",
+       "look": "icon"
+      },
+      {
+       "label": "This will purge stale derived artifacts",
+       "look": "text"
+      },
+      {
+       "label": "Keep the ones I usually keep",
+       "look": "check"
+      },
+      {
+       "label": "Not now",
+       "look": "button"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Relay needs a text label on every control and picture. With no name, a screen reader or an agent cannot tell what the button will do. The part “This will purge stale derived artifacts” doesn't trouble Relay, though it would let Ana down.",
+     "review": true,
+     "pool": "screens",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0119c",
+     "kind": "serves",
+     "source": "screen-delete#fix1",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "daily-use",
+     "change": "A fix for Relay's problem: Name the button: “Delete old results (14 files)”.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Noor, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 2,
+     "explanation": "It gives a text label on every control and picture (needed by Noor and Relay), and the most important thing first (needed by Ana and Leo and Noor).",
+     "review": true,
+     "artifactKind": "Screen",
+     "cast": [
+      "ana",
+      "leo",
+      "noor",
+      "sam",
+      "relay"
+     ],
+     "pool": "screens",
+     "moral": "A dangerous button should say what it does.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "screens",
+   "capstone": true,
+   "date": "2027-03-21",
+   "level": "capstone",
+   "serial": 119
+  },
+  {
+   "id": "ux-d-0120",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "screens",
+   "capstone": false,
+   "date": "2027-03-22",
+   "level": 1,
+   "serial": 120,
+   "kind": "who",
+   "source": "screen-console",
+   "label": "Who",
+   "stage": "daily-use",
+   "artifactKind": "Screen",
+   "text": "[ Console ]  since 2.4\nGET /jobs?state=failed -> list[Job]   status 0 or 3, cause in \"error\"\nFields: id: int, state: str, error: str | None\n[S] skip  [R] retry  [J] copy as JSON  (38 more keys)",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "It fits Sam's needs. Requests, types and status codes are jargon to Ana. No worked example for Leo.",
+   "review": true,
+   "pool": "screens",
+   "moral": "A screen made for an expert should be found by experts only.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0121",
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "screens",
+   "capstone": false,
+   "date": "2027-03-23",
+   "level": 2,
+   "serial": 121,
+   "kind": "better",
+   "source": "screen-warning",
+   "label": "Pick one",
+   "persona": {
+    "id": "noor",
+    "name": "Noor",
+    "who": "a data analyst who uses a screen reader",
+    "kind": "human",
+    "role": "user",
+    "level": "weekly user",
+    "goal": "Check this week’s results before the team meeting.",
+    "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Screen",
+   "situation": "Two versions of a status screen.",
+   "prompt": "Which version works better for Noor?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "[ Status ]\nLast backup: failed. [ Try again ]\nVersion 4.2, uptime 41 days",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "[ Status ]\nVersion 4.2, theme: light, 12 plugins, 3 users, uptime 41 days\nLast backup: failed",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Noor needs the most important thing first. Version B: The one line that matters is last, after facts nobody came for.",
+   "review": true,
+   "pool": "screens",
+   "moral": "Put the news where reading starts.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0122",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "screens",
+   "capstone": false,
+   "date": "2027-03-24",
+   "level": 3,
+   "serial": 122,
+   "kind": "failure",
+   "source": "screen-update",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Screen",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Update available",
+     "look": "title"
+    },
+    {
+     "label": "Migrates your schema to the new ORM layer",
+     "look": "text"
+    },
+    {
+     "label": "What changed: the interface",
+     "look": "link"
+    },
+    {
+     "label": "The program waits here until someone answers",
+     "look": "text"
+    },
+    {
+     "label": "Update",
+     "look": "button"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. A developer needs the names and types that changed. The part “Migrates your schema to the new ORM layer” doesn't trouble Sam, though it would let Ana down.",
+   "review": true,
+   "pool": "screens",
+   "moral": "An update screen has one question to answer: what now?",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0123",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "screens",
+   "capstone": false,
+   "date": "2027-03-25",
+   "level": 4,
+   "serial": 123,
+   "kind": "failure",
+   "source": "screen-signin",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "first-run",
+   "artifactKind": "Web page",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Sign in to tracealign",
+     "look": "title"
+    },
+    {
+     "label": "Email",
+     "look": "field"
+    },
+    {
+     "label": "Sign in with: 9 services, 4 institutions, a card, a code, a key or a phone",
+     "look": "menu"
+    },
+    {
+     "label": "Session length: the standard one",
+     "look": "text"
+    },
+    {
+     "label": "To continue, answer the puzzle in the picture",
+     "look": "picture"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Sam needs exact details: types, defaults, return values. A developer needs the real length, in minutes. The part “Sign in with: 9 services, 4 institutions, a card, a code, a key or a phone” doesn't trouble Sam, though it would let Ana and Leo down.",
+   "review": true,
+   "pool": "screens",
+   "moral": "Ask for one thing, then the next.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0124",
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "screens",
+   "capstone": false,
+   "date": "2027-03-26",
+   "level": 5,
+   "serial": 124,
+   "kind": "failure",
+   "source": "screen-upload",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "first-run",
+   "artifactKind": "Screen",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "Upload your data",
+     "look": "title"
+    },
+    {
+     "label": "Drop files onto this picture of a cloud (there is no other way)",
+     "look": "picture"
+    },
+    {
+     "label": "Only HDF5 stacks with a valid manifest",
+     "look": "text"
+    },
+    {
+     "label": "Upload limits: ask around",
+     "look": "link"
+    },
+    {
+     "label": "Cancel",
+     "look": "button"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Ana needs plain words, with any jargon explained. Two unexplained terms stand between a newcomer and a first upload. The part “Drop files onto this picture of a cloud (there is no other way)” doesn't trouble Ana, though it would let Noor and Relay down.",
+   "review": true,
+   "pool": "screens",
+   "moral": "If the only way in is a drag, some people stay outside.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0125",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-03-27",
+   "level": 6,
+   "serial": 125,
+   "kind": "better",
+   "source": "screen-empty",
+   "label": "Pick one",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "first-run",
+   "artifactKind": "Screen",
+   "situation": "Two versions of the first screen of a new project.",
+   "prompt": "Which version works better for Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "[ Projects ]\n\n   No projects yet.\n   [ Try the sample project ]",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "[ Projects ]\n\n   (nothing here)",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Relay needs a next step after an error. Version B: Nothing says what comes next.",
+   "review": true,
+   "pool": "screens",
+   "moral": "An empty screen is a chance to say what comes first.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0126",
+   "parts": [
+    {
+     "id": "ux-d-0126a",
+     "kind": "failure",
+     "source": "screen-jobs",
+     "label": "Tap it",
+     "concept": "screens",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Web page",
+     "prompt": "Tap the part that lets Ana down.",
+     "choices": [
+      {
+       "label": "Your jobs",
+       "look": "title"
+      },
+      {
+       "label": "Showing all 1,240 jobs since 2019",
+       "look": "text"
+      },
+      {
+       "label": "Start a job like last time",
+       "look": "link"
+      },
+      {
+       "label": "For programs: save this page as a picture",
+       "look": "text"
+      },
+      {
+       "label": "Stop job 1240",
+       "look": "button"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Ana needs a few choices at a time. Everything ever run, when the question is how today’s run went. The part “Start a job like last time” doesn't trouble Ana, though it would let Leo down.",
+     "review": true,
+     "pool": "screens",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0126b",
+     "kind": "failure",
+     "source": "screen-jobs",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Web page",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "Your jobs",
+       "look": "title"
+      },
+      {
+       "label": "Showing all 1,240 jobs since 2019",
+       "look": "text"
+      },
+      {
+       "label": "Start a job like last time",
+       "look": "link"
+      },
+      {
+       "label": "For programs: save this page as a picture",
+       "look": "text"
+      },
+      {
+       "label": "Stop job 1240",
+       "look": "button"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Relay needs output a program can read. A program cannot read job states out of a picture. The part “Showing all 1,240 jobs since 2019” doesn't trouble Relay, though it would let Ana and Leo down.",
+     "review": true,
+     "pool": "screens",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0126c",
+     "kind": "serves",
+     "source": "screen-jobs#fix3",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "daily-use",
+     "change": "A fix for Relay's problem: Offer the list as JSON at /jobs.json.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Noor, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 1,
+     "explanation": "It gives output a program can read (needed by Relay).",
+     "review": true,
+     "artifactKind": "Web page",
+     "cast": [
+      "ana",
+      "leo",
+      "noor",
+      "sam",
+      "relay"
+     ],
+     "pool": "screens",
+     "moral": "Make the list short and the state plain.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "screens",
+   "capstone": true,
+   "date": "2027-03-28",
+   "level": "capstone",
+   "serial": 126
   }
  ],
  "unlimited": [
@@ -12524,6 +13537,682 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 115,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0116",
+   "kind": "better",
+   "source": "screen-empty",
+   "label": "Pick one",
+   "concept": "screens",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "first-run",
+   "artifactKind": "Screen",
+   "situation": "Two versions of the first screen of a new project.",
+   "prompt": "Which version works better for Ana?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "[ Projects ]\n\n   (nothing here)",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "[ Projects ]\n\n   No projects yet.\n   [ Try the sample project ]",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs a quick first success and a next step after an error. Version A: It gives a newcomer nothing to do first. Nothing says what comes next.",
+   "review": true,
+   "pool": "screens",
+   "moral": "An empty screen is a chance to say what comes first.",
+   "level": 2,
+   "difficulty": 2,
+   "serial": 116,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0117",
+   "kind": "better",
+   "source": "screen-empty",
+   "label": "Pick one",
+   "concept": "screens",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "first-run",
+   "artifactKind": "Screen",
+   "situation": "Two versions of the first screen of a new project.",
+   "prompt": "Which version works better for Leo?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "[ Projects ]\n\n   (nothing here)",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "[ Projects ]\n\n   No projects yet.\n   [ Try the sample project ]",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Leo needs a next step after an error. Version A: Nothing says what comes next.",
+   "review": true,
+   "pool": "screens",
+   "moral": "An empty screen is a chance to say what comes first.",
+   "level": 2,
+   "difficulty": 2,
+   "serial": 117,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0118",
+   "kind": "better",
+   "source": "screen-warning",
+   "label": "Pick one",
+   "concept": "screens",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Screen",
+   "situation": "Two versions of a status screen.",
+   "prompt": "Which version works better for Ana?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "[ Status ]\nLast backup: failed. [ Try again ]\nVersion 4.2, uptime 41 days",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "[ Status ]\nVersion 4.2, theme: light, 12 plugins, 3 users, uptime 41 days\nLast backup: failed",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Ana needs the most important thing first. Version B: The one line that matters is last, after facts nobody came for.",
+   "review": true,
+   "pool": "screens",
+   "moral": "Put the news where reading starts.",
+   "level": 2,
+   "difficulty": 2,
+   "serial": 118,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0119",
+   "kind": "better",
+   "source": "screen-warning",
+   "label": "Pick one",
+   "concept": "screens",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Screen",
+   "situation": "Two versions of a status screen.",
+   "prompt": "Which version works better for Leo?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "[ Status ]\nLast backup: failed. [ Try again ]\nVersion 4.2, uptime 41 days",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "[ Status ]\nVersion 4.2, theme: light, 12 plugins, 3 users, uptime 41 days\nLast backup: failed",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Leo needs the most important thing first. Version B: The one line that matters is last, after facts nobody came for.",
+   "review": true,
+   "pool": "screens",
+   "moral": "Put the news where reading starts.",
+   "level": 2,
+   "difficulty": 2,
+   "serial": 119,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0120",
+   "kind": "better",
+   "source": "screen-icons",
+   "label": "Pick one",
+   "concept": "agent",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Screen",
+   "situation": "Two toolbars for the same screen.",
+   "prompt": "Which version works better for Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "[ ⟳ Refresh ] [ ⤓ Download ] [ ⌗ Grid ] [ ◐ Dark ]",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "[ ⟳ ] [ ⤓ ] [ ⌗ ] [ ◐ ]",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Relay needs a text label on every control and picture. Version B: None of the four buttons has a name.",
+   "review": true,
+   "pool": "screens",
+   "moral": "A picture of a thing is not its name.",
+   "level": 2,
+   "difficulty": 2,
+   "serial": 120,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0121",
+   "kind": "serves",
+   "source": "sc-names",
+   "label": "Who gains",
+   "concept": "agent",
+   "stage": "daily-use",
+   "change": "Give every picture button a name in words.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Noor, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 2,
+   "explanation": "It gives a text label on every control and picture (needed by Noor and Relay).",
+   "review": true,
+   "cast": [
+    "ana",
+    "leo",
+    "noor",
+    "sam",
+    "relay"
+   ],
+   "pool": "screens",
+   "moral": "A screen is a conversation; check who can take part.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 121,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0122",
+   "kind": "serves",
+   "source": "sc-five",
+   "label": "Who gains",
+   "concept": "screens",
+   "stage": "daily-use",
+   "change": "Show five jobs at first instead of all of them.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Noor, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 0,
+   "explanation": "It gives a few choices at a time (needed by Ana and Leo).",
+   "review": true,
+   "cast": [
+    "ana",
+    "leo",
+    "noor",
+    "sam",
+    "relay"
+   ],
+   "pool": "screens",
+   "moral": "A screen is a conversation; check who can take part.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 122,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0123",
+   "kind": "serves",
+   "source": "sc-shadow",
+   "label": "Who gains",
+   "concept": "screens",
+   "stage": "daily-use",
+   "change": "Add softer shadows behind every window.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Noor, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 3,
+   "explanation": "It meets no one's need in the cast. It may be pleasant, but nobody here was stuck without it.",
+   "review": true,
+   "cast": [
+    "ana",
+    "leo",
+    "noor",
+    "sam",
+    "relay"
+   ],
+   "pool": "screens",
+   "moral": "A screen is a conversation; check who can take part.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 123,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0124",
+   "kind": "serves",
+   "source": "sc-json",
+   "label": "Who gains",
+   "concept": "agent",
+   "stage": "daily-use",
+   "change": "Offer every page’s data as JSON.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Noor, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 1,
+   "explanation": "It gives output a program can read (needed by Relay).",
+   "review": true,
+   "cast": [
+    "ana",
+    "leo",
+    "noor",
+    "sam",
+    "relay"
+   ],
+   "pool": "screens",
+   "moral": "A screen is a conversation; check who can take part.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 124,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0125",
+   "kind": "failure",
+   "source": "screen-upload",
+   "label": "Tap it",
+   "concept": "screens",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "first-run",
+   "artifactKind": "Screen",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Upload your data",
+     "look": "title"
+    },
+    {
+     "label": "Drop files onto this picture of a cloud (there is no other way)",
+     "look": "picture"
+    },
+    {
+     "label": "Only HDF5 stacks with a valid manifest",
+     "look": "text"
+    },
+    {
+     "label": "Upload limits: ask around",
+     "look": "link"
+    },
+    {
+     "label": "Cancel",
+     "look": "button"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Sam needs exact details: types, defaults, return values. A developer needs the actual limits, in bytes and files. The part “Drop files onto this picture of a cloud (there is no other way)” doesn't trouble Sam, though it would let Noor and Relay down.",
+   "review": true,
+   "pool": "screens",
+   "moral": "If the only way in is a drag, some people stay outside.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 125,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0126",
+   "kind": "failure",
+   "source": "screen-results",
+   "label": "Tap it",
+   "concept": "screens",
+   "persona": {
+    "id": "noor",
+    "name": "Noor",
+    "who": "a data analyst who uses a screen reader",
+    "kind": "human",
+    "role": "user",
+    "level": "weekly user",
+    "goal": "Check this week’s results before the team meeting.",
+    "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Screen",
+   "prompt": "Tap the part that lets Noor down.",
+   "choices": [
+    {
+     "label": "Run 2026-03-14: results",
+     "look": "title"
+    },
+    {
+     "label": "chart.png (no description)",
+     "look": "picture"
+    },
+    {
+     "label": "View: raw, smooth, masked, binned, stacked, ratio, residual, log, polar, sum, mean, median",
+     "look": "menu"
+    },
+    {
+     "label": "Averages are worked out as usual",
+     "look": "text"
+    },
+    {
+     "label": "Download as CSV",
+     "look": "button"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Noor needs a text label on every control and picture. Without a description, the result reaches only people who can see the chart. The part “View: raw, smooth, masked, binned, stacked, ratio, residual, log, polar, sum, mean, median” doesn't trouble Noor, though it would let Ana and Leo down.",
+   "review": true,
+   "pool": "screens",
+   "moral": "Say the result; then draw it.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 126,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0127",
+   "kind": "failure",
+   "source": "screen-results",
+   "label": "Tap it",
+   "concept": "screens",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Screen",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Run 2026-03-14: results",
+     "look": "title"
+    },
+    {
+     "label": "chart.png (no description)",
+     "look": "picture"
+    },
+    {
+     "label": "View: raw, smooth, masked, binned, stacked, ratio, residual, log, polar, sum, mean, median",
+     "look": "menu"
+    },
+    {
+     "label": "Averages are worked out as usual",
+     "look": "text"
+    },
+    {
+     "label": "Download as CSV",
+     "look": "button"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Sam needs exact details: types, defaults, return values. A developer needs to know which average, over what. The part “chart.png (no description)” doesn't trouble Sam, though it would let Noor and Relay down.",
+   "review": true,
+   "pool": "screens",
+   "moral": "Say the result; then draw it.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 127,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0128",
+   "kind": "failure",
+   "source": "screen-delete",
+   "label": "Tap it",
+   "concept": "screens",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Screen",
+   "prompt": "Tap the part that lets Leo down.",
+   "choices": [
+    {
+     "label": "Clean up project",
+     "look": "title"
+    },
+    {
+     "label": "🗑 (a button with no name)",
+     "look": "icon"
+    },
+    {
+     "label": "This will purge stale derived artifacts",
+     "look": "text"
+    },
+    {
+     "label": "Keep the ones I usually keep",
+     "look": "check"
+    },
+    {
+     "label": "Not now",
+     "look": "button"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Leo needs a worked example. Someone back after months does not remember which those are. The part “🗑 (a button with no name)” doesn't trouble Leo, though it would let Noor and Relay down.",
+   "review": true,
+   "pool": "screens",
+   "moral": "A dangerous button should say what it does.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 128,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0129",
+   "kind": "failure",
+   "source": "screen-update",
+   "label": "Tap it",
+   "concept": "screens",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Screen",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "Update available",
+     "look": "title"
+    },
+    {
+     "label": "Migrates your schema to the new ORM layer",
+     "look": "text"
+    },
+    {
+     "label": "What changed: the interface",
+     "look": "link"
+    },
+    {
+     "label": "The program waits here until someone answers",
+     "look": "text"
+    },
+    {
+     "label": "Update",
+     "look": "button"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained. A newcomer can't tell whether to press Update. The part “What changed: the interface” doesn't trouble Ana, though it would let Sam down.",
+   "review": true,
+   "pool": "screens",
+   "moral": "An update screen has one question to answer: what now?",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 129,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0130",
+   "kind": "failure",
+   "source": "screen-signin",
+   "label": "Tap it",
+   "concept": "agent",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "first-run",
+   "artifactKind": "Web page",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "Sign in to gridmerge",
+     "look": "title"
+    },
+    {
+     "label": "Email",
+     "look": "field"
+    },
+    {
+     "label": "Sign in with: 9 services, 4 institutions, a card, a code, a key or a phone",
+     "look": "menu"
+    },
+    {
+     "label": "Session length: the standard one",
+     "look": "text"
+    },
+    {
+     "label": "To continue, answer the puzzle in the picture",
+     "look": "picture"
+    }
+   ],
+   "answer": 4,
+   "explanation": "Relay needs a way to run without answering questions. An agent signing in for its user can't answer it. The part “Sign in with: 9 services, 4 institutions, a card, a code, a key or a phone” doesn't trouble Relay, though it would let Ana and Leo down.",
+   "review": true,
+   "pool": "screens",
+   "moral": "Ask for one thing, then the next.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 130,
    "maxAttempts": 2
   }
  ]

@@ -43,6 +43,7 @@ Later material comes in **pools**, one file each in `tools/pools/` and listed in
 1. **Transitions:** upgrades, migrations and deprecations.
 2. **Community:** asking for help, answering, reporting a problem, contributing.
 3. **Accessibility:** pictures and controls without labels, mouse-only actions, meaning carried by color, and too many choices at once. Adds **Noor**, a data analyst who uses a screen reader, to the cast; earlier puzzles keep the cast they were made with. The whole pool is marked for review.
+4. **Screens:** simple drawn screens and web pages, tapped piece by piece. Two weeks, marked for review.
 
 ## Phases
 
