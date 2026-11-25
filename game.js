@@ -93,6 +93,7 @@
         'first-contact': 'First contact',
         consistency: 'Consistency',
         agent: 'Agent needs',
+        transitions: 'Upgrades and transitions',
       },
       help: `
         <h2>How to play</h2>

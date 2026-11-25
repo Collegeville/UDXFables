@@ -32,11 +32,15 @@ Stakeholder personas (sponsor, line management, project management, internal and
 
 Every piece of an artifact in `tools/artifacts.js` lists the needs it fails, with a note saying why; every version, artifact and change does the same. `tools/build-bank.js` keeps a question only when exactly one choice fits the named person's needs, and stops if a hand-written answer disagrees. Whether a change serves the people, the agent or both is worked out from which side of the cast has the needs it meets. The tests re-derive every answer on their own.
 
-So the answers are only as good as the persona model. Puzzles that involve the agent (33 of 96) are marked for review. Open `review.html` from Finder to read them with their answers and explanations. The publish step does not copy that page to the site.
+So the answers are only as good as the persona model. Puzzles that involve the agent are marked for review. Open `review.html` from Finder to read them with their answers and explanations. The publish step does not copy that page to the site.
 
 ## The bank
 
-`node tools/build-bank.js` (under a second) writes `puzzles/bank.js`: four weeks of daily puzzles (28 days, 36 questions) from 2026-11-23, and 60 Unlimited questions across six concepts: know your persona, clarity and order, errors that help, first contact, consistency, and agent needs. No artifact appears twice in a week. Tool names (gridmerge, specfit, ...) are fictional.
+`node tools/build-bank.js` (under a second) writes `puzzles/bank.js`. The first edition is four weeks of daily puzzles (28 days, 36 questions) from 2026-11-23, and 60 Unlimited questions across six concepts: know your persona, clarity and order, errors that help, first contact, consistency, and agent needs. No artifact appears twice in a week. Tool names (gridmerge, specfit, ...) are fictional.
+
+Later material comes in **pools**, one file each in `tools/pools/` and listed in `tools/pools/index.js`. A pool is drawn only from its own artifacts and adds four weeks of daily puzzles after the ones before it, plus Unlimited puzzles at the end of that list, so adding a pool never changes an earlier puzzle (`test/fixtures/bank-v1.json` pins the first edition). Within a pool no question is asked twice, and no two people are asked about the same flaw in an artifact. Pools so far:
+
+1. **Transitions:** upgrades, migrations and deprecations.
 
 ## Phases
 

@@ -2,7 +2,7 @@
 window.UDXFABLES_BANK = {
  "game": "UDXFables",
  "seed": "udxfables-v1",
- "generator": "build-bank.js v1",
+ "generator": "build-bank.js v2",
  "firstDay": "2026-11-23",
  "cast": [
   {
@@ -52,7 +52,8 @@ window.UDXFABLES_BANK = {
   "first-run": "First run",
   "daily-use": "Daily use",
   "get-help": "Get help",
-  "contribute": "Contribute"
+  "contribute": "Contribute",
+  "upgrade": "Upgrade"
  },
  "daily": [
   {
@@ -1844,6 +1845,1884 @@ window.UDXFABLES_BANK = {
    "date": "2026-12-20",
    "level": "capstone",
    "serial": 28
+  },
+  {
+   "id": "ux-d-0029",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2026-12-21",
+   "level": 1,
+   "serial": 29,
+   "kind": "who",
+   "source": "upgrade-short",
+   "label": "Who",
+   "stage": "upgrade",
+   "artifactKind": "Upgrade steps",
+   "text": "You need Python 3.11 or later. Check with:\n    python3 --version\nUpgrade:\n    pip install --upgrade cellcount\nTry it, and answer the two questions it asks:\n    cellcount demo",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Relay",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "It fits Leo's needs. The demo asks questions, and Relay can't answer them. Nothing about what changed in the interface, which Sam has to code against.",
+   "review": true,
+   "pool": "transitions",
+   "moral": "Short steps serve the person who only wants to get back to work.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0030",
+   "difficulty": 2.2,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2026-12-22",
+   "level": 2,
+   "serial": 30,
+   "kind": "better",
+   "source": "migrate-show",
+   "label": "Pick one",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Migration guide",
+   "situation": "Two ways to explain the renamed replay command.",
+   "prompt": "Which version works better for Leo?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Before:  meshprep replay run-2025-06-10\nNow:     meshprep run --from run-2025-06-10",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "replay has been folded into run, which accepts the identifier of an\nearlier run through its source option.",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Leo needs a worked example. Version B: It describes the new form without ever showing it.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "One line before and one line after beats a paragraph.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0031",
+   "difficulty": 3.2,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2026-12-23",
+   "level": 3,
+   "serial": 31,
+   "kind": "failure",
+   "source": "breaking-notes",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Release note",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "# logsift 3.0"
+    },
+    {
+     "label": "We modernized the I/O stack and dropped the legacy shims."
+    },
+    {
+     "label": "load() now returns something more convenient."
+    },
+    {
+     "label": "Removed commands are shown crossed out in the picture on our website."
+    },
+    {
+     "label": "Upgrade with: pip install --upgrade logsift"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. A developer needs the new return type, not a promise that it is nicer. The part “We modernized the I/O stack and dropped the legacy shims.” doesn't trouble Sam, though it would let Ana down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "“Modernized” is what it meant to the author, not to the reader.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0032",
+   "difficulty": 4.2,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2026-12-24",
+   "level": 4,
+   "serial": 32,
+   "kind": "failure",
+   "source": "migrate-config",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Migration guide",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "# Moving your settings from tracealign 1 to tracealign 2"
+    },
+    {
+     "label": "Port your settings to the new TOML schema."
+    },
+    {
+     "label": "Old keys map to new keys in the obvious way."
+    },
+    {
+     "label": "The tool asks you to confirm each key it moves."
+    },
+    {
+     "label": "Your old file is kept as ~/.tracealignrc.bak."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. “TOML schema” is never explained, and there is no command to run. The part “Old keys map to new keys in the obvious way.” doesn't trouble Ana, though it would let Sam down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "A migration guide that skips the mapping is only an announcement.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0033",
+   "difficulty": 5.2,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2026-12-25",
+   "level": 5,
+   "serial": 33,
+   "kind": "failure",
+   "source": "retire-notice",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Deprecation notice",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "The report command is being retired. Its last release is 2.9, in June."
+    },
+    {
+     "label": "It is superseded by the declarative templating layer."
+    },
+    {
+     "label": "The new output has roughly the same fields."
+    },
+    {
+     "label": "Until June, report prints a decorative banner around the table."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained. A newcomer can't tell from this which command to use now. The part “The new output has roughly the same fields.” doesn't trouble Ana, though it would let Sam down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "Retiring something is a promise to say what comes next.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0034",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2026-12-26",
+   "level": 6,
+   "serial": 34,
+   "kind": "failure",
+   "source": "old-results",
+   "label": "Tap it",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Upgrade guide",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "## Result files made before 2.0"
+    },
+    {
+     "label": "Re-encode old files before use."
+    },
+    {
+     "label": "To compare an old run with a new one, adapt your usual steps."
+    },
+    {
+     "label": "A wizard then asks about each file in turn."
+    },
+    {
+     "label": "Files made with 2.0 or later open as they are."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Relay needs a way to run without answering questions. Questions file by file stop an unattended run. The part “Re-encode old files before use.” doesn't trouble Relay, though it would let Ana down.",
+   "review": true,
+   "pool": "transitions",
+   "moral": "Old data is part of the product.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0035",
+   "parts": [
+    {
+     "id": "ux-d-0035a",
+     "kind": "failure",
+     "source": "upgrade-steps",
+     "label": "Tap it",
+     "concept": "transitions",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     },
+     "stage": "upgrade",
+     "artifactKind": "Upgrade steps",
+     "prompt": "Tap the part that lets Ana down.",
+     "choices": [
+      {
+       "label": "1. Close any open projects."
+      },
+      {
+       "label": "2. Update the rest of your toolchain as needed."
+      },
+      {
+       "label": "3. Upgrade:\n    pip install --upgrade tidyrun"
+      },
+      {
+       "label": "4. Redo last season’s analysis the new way."
+      },
+      {
+       "label": "5. Press any key to finish."
+      }
+     ],
+     "answer": 1,
+     "explanation": "Ana needs what to have before starting. It doesn't say what has to be updated, or to which version, before step 3 can work. The part “4. Redo last season’s analysis the new way.” doesn't trouble Ana, though it would let Leo down.",
+     "review": false,
+     "pool": "transitions",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0035b",
+     "kind": "failure",
+     "source": "upgrade-steps",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "upgrade",
+     "artifactKind": "Upgrade steps",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "1. Close any open projects."
+      },
+      {
+       "label": "2. Update the rest of your toolchain as needed."
+      },
+      {
+       "label": "3. Upgrade:\n    pip install --upgrade tidyrun"
+      },
+      {
+       "label": "4. Redo last season’s analysis the new way."
+      },
+      {
+       "label": "5. Press any key to finish."
+      }
+     ],
+     "answer": 4,
+     "explanation": "Relay needs a way to run without answering questions. There is no one at the keyboard when an agent runs this. The part “2. Update the rest of your toolchain as needed.” doesn't trouble Relay, though it would let Ana down.",
+     "review": true,
+     "pool": "transitions",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0035c",
+     "kind": "serves",
+     "source": "upgrade-steps#fix4",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "upgrade",
+     "change": "A fix for Relay's problem: Finish without waiting for a key.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 1,
+     "explanation": "It gives a way to run without answering questions (needed by Relay).",
+     "review": true,
+     "artifactKind": "Upgrade steps",
+     "pool": "transitions",
+     "moral": "The step that says “as needed” is the step nobody can follow.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "transitions",
+   "capstone": true,
+   "date": "2026-12-27",
+   "level": "capstone",
+   "serial": 35
+  },
+  {
+   "id": "ux-d-0036",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2026-12-28",
+   "level": 1,
+   "serial": 36,
+   "kind": "who",
+   "source": "migrate-json",
+   "label": "Who",
+   "stage": "upgrade",
+   "artifactKind": "Command output",
+   "text": "$ specfit migrate-settings --yes --json\n{\"from\": \"1.8\", \"to\": \"2.0\", \"moved\": 11, \"failed\": 1,\n \"error\": \"threads: expected a whole number, found many\",\n \"next\": \"set threads to a number, then run this again\"}\nexit status 3",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Relay",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     }
+    }
+   ],
+   "answer": 2,
+   "explanation": "It fits Relay's needs. Raw JSON and an exit status are hard going for Ana. Leo gets no example of a settings line that would work.",
+   "review": true,
+   "pool": "transitions",
+   "moral": "Output made for programs should say everything, and need no explaining to them.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0037",
+   "difficulty": 2.2,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2026-12-29",
+   "level": 2,
+   "serial": 37,
+   "kind": "better",
+   "source": "deprecate-line",
+   "label": "Pick one",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Command output",
+   "situation": "Three ways logsift could warn about an option that is going away.",
+   "prompt": "Which version works better for Sam?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "warning: --fast is deprecated",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "warning: --fast stops working in 3.0; use --quick (added in 2.4)",
+     "version": 2
+    },
+    {
+     "label": "Version C",
+     "text": "warning: --fast is deprecated; use --quick",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Sam needs which version does what. Version A: It doesn't say when --fast stops working. Version C: It doesn't say when --fast stops working.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "A deprecation needs a date and a destination.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0038",
+   "difficulty": 3.2,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2026-12-30",
+   "level": 3,
+   "serial": 38,
+   "kind": "failure",
+   "source": "plugin-check",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Command output",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "$ datapack plugins check"
+    },
+    {
+     "label": "spectra 1.2: ABI mismatch"
+    },
+    {
+     "label": "plot 0.9: hook signature differs"
+    },
+    {
+     "label": "Disable both and continue? [Y/n]"
+    },
+    {
+     "label": "maps 3.0: ok"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained. “ABI mismatch” tells a newcomer nothing about what is wrong or which plugin version to get. The part “plot 0.9: hook signature differs” doesn't trouble Ana, though it would let Sam down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "A compatibility check should end with something to do.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0039",
+   "difficulty": 4.2,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2026-12-31",
+   "level": 4,
+   "serial": 39,
+   "kind": "failure",
+   "source": "two-versions",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Upgrade guide",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "## If two versions are installed"
+    },
+    {
+     "label": "Purge the stale egg-link from site-packages."
+    },
+    {
+     "label": "Plugins are looked up in the usual order."
+    },
+    {
+     "label": "The version in use has a star beside it in the launcher window."
+    },
+    {
+     "label": "Your projects are not touched by any of this."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. Three unexplained terms and no command. A newcomer could delete the wrong thing. The part “Plugins are looked up in the usual order.” doesn't trouble Ana, though it would let Sam down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "Help for a tangled setup has to untangle it, not name the knots.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0040",
+   "difficulty": 5.2,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-01-01",
+   "level": 5,
+   "serial": 40,
+   "kind": "failure",
+   "source": "roll-back",
+   "label": "Tap it",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Upgrade guide",
+   "prompt": "Tap the part that lets Leo down.",
+   "choices": [
+    {
+     "label": "## Going back to 1.x"
+    },
+    {
+     "label": "Roll back the environment in the normal way."
+    },
+    {
+     "label": "Runs made with 2.x can be opened in 1.x with a little work."
+    },
+    {
+     "label": "When the light on the status page turns green, the rollback is complete."
+    },
+    {
+     "label": "Rolling back never deletes results."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Leo needs a worked example. What work? One example would spare a returning user an afternoon. The part “Roll back the environment in the normal way.” doesn't trouble Leo, though it would let Ana down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "An upgrade you can’t undo is one people will put off.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0041",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-01-02",
+   "level": 6,
+   "serial": 41,
+   "kind": "failure",
+   "source": "deprecation-output",
+   "label": "Tap it",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Command output",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "$ tracealign convert run1.raw --fast"
+    },
+    {
+     "label": "DeprecationWarning: legacy kwarg shim invoked"
+    },
+    {
+     "label": "The replacement takes different arguments."
+    },
+    {
+     "label": "(Lines in orange need your attention.)"
+    },
+    {
+     "label": "wrote run1.csv (1,204 rows)"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Relay needs meaning in words, not color, symbols or layout. An agent reads text, not orange. The lines that matter need a word in front of them. The part “DeprecationWarning: legacy kwarg shim invoked” doesn't trouble Relay, though it would let Ana down.",
+   "review": true,
+   "pool": "transitions",
+   "moral": "A warning is only useful to someone who can tell what it warns about.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0042",
+   "parts": [
+    {
+     "id": "ux-d-0042a",
+     "kind": "failure",
+     "source": "api-rename",
+     "label": "Tap it",
+     "concept": "transitions",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     },
+     "stage": "upgrade",
+     "artifactKind": "Upgrade guide",
+     "prompt": "Tap the part that lets Sam down.",
+     "choices": [
+      {
+       "label": "fit_model() is now fit(). Added in 2.4; fit_model() stops working in 3.0."
+      },
+      {
+       "label": "The arguments have been tidied up."
+      },
+      {
+       "label": "In your notebooks, change the calls to match."
+      },
+      {
+       "label": "After 3.0, the old name does nothing and exits with status 0."
+      }
+     ],
+     "answer": 1,
+     "explanation": "Sam needs exact details: types, defaults, return values. A developer needs each argument, its type and its default, old and new. The part “In your notebooks, change the calls to match.” doesn't trouble Sam, though it would let Leo down.",
+     "review": false,
+     "pool": "transitions",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0042b",
+     "kind": "failure",
+     "source": "api-rename",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "upgrade",
+     "artifactKind": "Upgrade guide",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "fit_model() is now fit(). Added in 2.4; fit_model() stops working in 3.0."
+      },
+      {
+       "label": "The arguments have been tidied up."
+      },
+      {
+       "label": "In your notebooks, change the calls to match."
+      },
+      {
+       "label": "After 3.0, the old name does nothing and exits with status 0."
+      }
+     ],
+     "answer": 3,
+     "explanation": "Relay needs output a program can read. Status 0 tells a program that the fit ran. Nothing ran. The part “The arguments have been tidied up.” doesn't trouble Relay, though it would let Sam down.",
+     "review": true,
+     "pool": "transitions",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0042c",
+     "kind": "serves",
+     "source": "api-rename#fix3",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "upgrade",
+     "change": "A fix for Relay's problem: Exit with status 2, so a program can tell that nothing ran.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 1,
+     "explanation": "It gives output a program can read (needed by Relay).",
+     "review": true,
+     "artifactKind": "Upgrade guide",
+     "pool": "transitions",
+     "moral": "Silence that looks like success is the costliest kind of change.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "transitions",
+   "capstone": true,
+   "date": "2027-01-03",
+   "level": "capstone",
+   "serial": 42
+  },
+  {
+   "id": "ux-d-0043",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-01-04",
+   "level": 1,
+   "serial": 43,
+   "kind": "who",
+   "source": "removal-table",
+   "label": "Who",
+   "stage": "upgrade",
+   "artifactKind": "Upgrade guide",
+   "text": "Removed in 3.0         Since  Use instead\nfit_model(data, k: int) 2.4   fit(data, degree: int = 1) -> Fit\nread_raw(path: str)     2.6   load(path: str, strict: bool = True) -> Table\nCalls to a removed name exit with status 2 and name the replacement.",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Relay",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "It fits Relay's needs. Signatures and exit statuses mean nothing to a newcomer like Ana. No worked call for Leo to copy.",
+   "review": true,
+   "pool": "transitions",
+   "moral": "A precise table is a gift to some readers and a wall to others.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0044",
+   "difficulty": 2.2,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-01-05",
+   "level": 2,
+   "serial": 44,
+   "kind": "better",
+   "source": "upgrade-order",
+   "label": "Pick one",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Release note",
+   "situation": "The top of a release announcement, written two ways.",
+   "prompt": "Which version works better for Ana?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "gridmerge 3.0 has a new logo, a faster parser and a tidier website!\nMany thanks to everyone who helped.\n[...]\nOld project files must be converted before you open them.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "Before you open old projects in gridmerge 3.0, convert them:\n    gridmerge convert-old my-project\nAlso new: a faster parser.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs the most important thing first. Version A: The one thing every user must do comes last, after the celebration.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "Put what breaks before what shines.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0045",
+   "difficulty": 3.2,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-01-06",
+   "level": 3,
+   "serial": 45,
+   "kind": "failure",
+   "source": "retire-notice",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Deprecation notice",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "The report command is being retired. Its last release is 2.9, in June."
+    },
+    {
+     "label": "It is superseded by the declarative templating layer."
+    },
+    {
+     "label": "The new output has roughly the same fields."
+    },
+    {
+     "label": "Until June, report prints a decorative banner around the table."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. “Roughly” is no use to someone whose code reads those fields. The part “It is superseded by the declarative templating layer.” doesn't trouble Sam, though it would let Ana down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "Retiring something is a promise to say what comes next.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0046",
+   "difficulty": 4.2,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-01-07",
+   "level": 4,
+   "serial": 46,
+   "kind": "failure",
+   "source": "upgrade-steps",
+   "label": "Tap it",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Upgrade steps",
+   "prompt": "Tap the part that lets Leo down.",
+   "choices": [
+    {
+     "label": "1. Close any open projects."
+    },
+    {
+     "label": "2. Update the rest of your toolchain as needed."
+    },
+    {
+     "label": "3. Upgrade:\n    pip install --upgrade specfit"
+    },
+    {
+     "label": "4. Redo last season’s analysis the new way."
+    },
+    {
+     "label": "5. Press any key to finish."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Leo needs a worked example. The new way is not shown. A returning user needs one example of it. The part “2. Update the rest of your toolchain as needed.” doesn't trouble Leo, though it would let Ana down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "The step that says “as needed” is the step nobody can follow.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0047",
+   "difficulty": 5.2,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-01-08",
+   "level": 5,
+   "serial": 47,
+   "kind": "failure",
+   "source": "api-rename",
+   "label": "Tap it",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Upgrade guide",
+   "prompt": "Tap the part that lets Leo down.",
+   "choices": [
+    {
+     "label": "fit_model() is now fit(). Added in 2.4; fit_model() stops working in 3.0."
+    },
+    {
+     "label": "The arguments have been tidied up."
+    },
+    {
+     "label": "In your notebooks, change the calls to match."
+    },
+    {
+     "label": "After 3.0, the old name does nothing and exits with status 0."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Leo needs a worked example. No before-and-after example for someone who writes these calls twice a year. The part “The arguments have been tidied up.” doesn't trouble Leo, though it would let Sam down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "Silence that looks like success is the costliest kind of change.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0048",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-01-09",
+   "level": 6,
+   "serial": 48,
+   "kind": "better",
+   "source": "support-dates",
+   "label": "Pick one",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Support policy",
+   "situation": "Two ways to say which releases are still supported.",
+   "prompt": "Which version works better for Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "We support recent releases for a reasonable time.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "3.x: supported. 2.9: fixes until June 2027. 2.8 and earlier: not supported.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Relay needs which version does what. Version A: Neither “recent” nor “reasonable” says whether a given version is covered.",
+   "review": true,
+   "pool": "transitions",
+   "moral": "“Recent” is not a version number.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0049",
+   "parts": [
+    {
+     "id": "ux-d-0049a",
+     "kind": "failure",
+     "source": "two-versions",
+     "label": "Tap it",
+     "concept": "transitions",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     },
+     "stage": "upgrade",
+     "artifactKind": "Upgrade guide",
+     "prompt": "Tap the part that lets Sam down.",
+     "choices": [
+      {
+       "label": "## If two versions are installed"
+      },
+      {
+       "label": "Purge the stale egg-link from site-packages."
+      },
+      {
+       "label": "Plugins are looked up in the usual order."
+      },
+      {
+       "label": "The version in use has a star beside it in the launcher window."
+      },
+      {
+       "label": "Your projects are not touched by any of this."
+      }
+     ],
+     "answer": 2,
+     "explanation": "Sam needs exact details: types, defaults, return values. A developer debugging this needs the actual order, folder by folder. The part “Purge the stale egg-link from site-packages.” doesn't trouble Sam, though it would let Ana down.",
+     "review": false,
+     "pool": "transitions",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0049b",
+     "kind": "failure",
+     "source": "two-versions",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "upgrade",
+     "artifactKind": "Upgrade guide",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "## If two versions are installed"
+      },
+      {
+       "label": "Purge the stale egg-link from site-packages."
+      },
+      {
+       "label": "Plugins are looked up in the usual order."
+      },
+      {
+       "label": "The version in use has a star beside it in the launcher window."
+      },
+      {
+       "label": "Your projects are not touched by any of this."
+      }
+     ],
+     "answer": 3,
+     "explanation": "Relay needs meaning in words, not color, symbols or layout. A star in a window isn't text an agent can read. The part “Purge the stale egg-link from site-packages.” doesn't trouble Relay, though it would let Ana down.",
+     "review": true,
+     "pool": "transitions",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0049c",
+     "kind": "serves",
+     "source": "two-versions#fix3",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "upgrade",
+     "change": "A fix for Relay's problem: Print it: tracealign --version.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 1,
+     "explanation": "It gives meaning in words, not color, symbols or layout (needed by Relay).",
+     "review": true,
+     "artifactKind": "Upgrade guide",
+     "pool": "transitions",
+     "moral": "Help for a tangled setup has to untangle it, not name the knots.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "transitions",
+   "capstone": true,
+   "date": "2027-01-10",
+   "level": "capstone",
+   "serial": 49
+  },
+  {
+   "id": "ux-d-0050",
+   "difficulty": 1.1,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-01-11",
+   "level": 1,
+   "serial": 50,
+   "kind": "who",
+   "source": "before-now",
+   "label": "Who",
+   "stage": "upgrade",
+   "artifactKind": "Upgrade guide",
+   "text": "If you last used logsift a year ago:\n    before:  logsift replay run-2025-06-10\n    now:     logsift run --from run-2025-06-10\n    before:  logsift report\n    now:     logsift page",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "It fits Leo's needs. Commands only: none of the types or return values Sam needs. It assumes the new version is installed and working, so Ana would be stuck at the start.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "Returning users need a bridge from what they remember.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0051",
+   "difficulty": 2.2,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-01-12",
+   "level": 2,
+   "serial": 51,
+   "kind": "better",
+   "source": "changes-table",
+   "label": "Pick one",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Upgrade guide",
+   "situation": "Two ways to list what changed in the programming interface.",
+   "prompt": "Which version works better for Sam?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "load(path) -> list            becomes  load(path, strict=True) -> Table\nsave(rows, path, mode=\"w\")    becomes  save(table, path)",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "We rethought how loading works. It is now simpler and more flexible,\nand most code will need only small changes.",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Sam needs exact details: types, defaults, return values. Version B: No names, types or defaults to change code against.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "Developers upgrade from a list, not a story.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0052",
+   "difficulty": 3.2,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-01-13",
+   "level": 3,
+   "serial": 52,
+   "kind": "failure",
+   "source": "plugin-check",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Command output",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "$ cellcount plugins check"
+    },
+    {
+     "label": "spectra 1.2: ABI mismatch"
+    },
+    {
+     "label": "plot 0.9: hook signature differs"
+    },
+    {
+     "label": "Disable both and continue? [Y/n]"
+    },
+    {
+     "label": "maps 3.0: ok"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. Differs how? The plugin’s developer needs the expected signature and the one found. The part “spectra 1.2: ABI mismatch” doesn't trouble Sam, though it would let Ana down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "A compatibility check should end with something to do.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0053",
+   "difficulty": 4.2,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-01-14",
+   "level": 4,
+   "serial": 53,
+   "kind": "failure",
+   "source": "roll-back",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Upgrade guide",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "## Going back to 1.x"
+    },
+    {
+     "label": "Roll back the environment in the normal way."
+    },
+    {
+     "label": "Runs made with 2.x can be opened in 1.x with a little work."
+    },
+    {
+     "label": "When the light on the status page turns green, the rollback is complete."
+    },
+    {
+     "label": "Rolling back never deletes results."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. For someone who has never rolled anything back there is no normal way, and nothing to copy. The part “Runs made with 2.x can be opened in 1.x with a little work.” doesn't trouble Ana, though it would let Leo down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "An upgrade you can’t undo is one people will put off.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0054",
+   "difficulty": 5.2,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-01-15",
+   "level": 5,
+   "serial": 54,
+   "kind": "failure",
+   "source": "deprecation-output",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Command output",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "$ cellcount convert run1.raw --fast"
+    },
+    {
+     "label": "DeprecationWarning: legacy kwarg shim invoked"
+    },
+    {
+     "label": "The replacement takes different arguments."
+    },
+    {
+     "label": "(Lines in orange need your attention.)"
+    },
+    {
+     "label": "wrote run1.csv (1,204 rows)"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained. Nothing a newcomer typed is called a “kwarg” or a “shim”; the warning never mentions --fast. The part “The replacement takes different arguments.” doesn't trouble Ana, though it would let Sam down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "A warning is only useful to someone who can tell what it warns about.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0055",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-01-16",
+   "level": 6,
+   "serial": 55,
+   "kind": "better",
+   "source": "upgrade-run",
+   "label": "Pick one",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Command output",
+   "situation": "Two ways the upgrade command could run.",
+   "prompt": "Which version works better for Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "$ tracealign upgrade\nThis will convert 14 projects. Continue? [y/N]",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "$ tracealign upgrade --yes\nConverted 14 projects. Backups are in backups/.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Relay needs a way to run without answering questions. Version A: It waits for an answer that an unattended run can never give.",
+   "review": true,
+   "pool": "transitions",
+   "moral": "Unattended means nobody is there to say yes.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0056",
+   "parts": [
+    {
+     "id": "ux-d-0056a",
+     "kind": "failure",
+     "source": "breaking-notes",
+     "label": "Tap it",
+     "concept": "transitions",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     },
+     "stage": "upgrade",
+     "artifactKind": "Release note",
+     "prompt": "Tap the part that lets Ana down.",
+     "choices": [
+      {
+       "label": "# meshprep 3.0"
+      },
+      {
+       "label": "We modernized the I/O stack and dropped the legacy shims."
+      },
+      {
+       "label": "load() now returns something more convenient."
+      },
+      {
+       "label": "Removed commands are shown crossed out in the picture on our website."
+      },
+      {
+       "label": "Upgrade with: pip install --upgrade meshprep"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Ana needs plain words, with any jargon explained. A newcomer can't tell whether anything they do is affected. The part “load() now returns something more convenient.” doesn't trouble Ana, though it would let Sam down.",
+     "review": false,
+     "pool": "transitions",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0056b",
+     "kind": "failure",
+     "source": "breaking-notes",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "upgrade",
+     "artifactKind": "Release note",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "# meshprep 3.0"
+      },
+      {
+       "label": "We modernized the I/O stack and dropped the legacy shims."
+      },
+      {
+       "label": "load() now returns something more convenient."
+      },
+      {
+       "label": "Removed commands are shown crossed out in the picture on our website."
+      },
+      {
+       "label": "Upgrade with: pip install --upgrade meshprep"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Relay needs meaning in words, not color, symbols or layout. A picture of crossed-out names tells an agent nothing. The part “We modernized the I/O stack and dropped the legacy shims.” doesn't trouble Relay, though it would let Ana down.",
+     "review": true,
+     "pool": "transitions",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0056c",
+     "kind": "serves",
+     "source": "breaking-notes#fix3",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "upgrade",
+     "change": "A fix for Relay's problem: List the removed commands as text.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 1,
+     "explanation": "It gives meaning in words, not color, symbols or layout (needed by Relay).",
+     "review": true,
+     "artifactKind": "Release note",
+     "pool": "transitions",
+     "moral": "“Modernized” is what it meant to the author, not to the reader.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "transitions",
+   "capstone": true,
+   "date": "2027-01-17",
+   "level": "capstone",
+   "serial": 56
   }
  ],
  "unlimited": [
@@ -4429,6 +6308,742 @@ window.UDXFABLES_BANK = {
    "difficulty": 6,
    "moral": "An agent can only act on what is written down.",
    "serial": 60,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0061",
+   "kind": "better",
+   "source": "upgrade-order",
+   "label": "Pick one",
+   "concept": "transitions",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Release note",
+   "situation": "The top of a release announcement, written two ways.",
+   "prompt": "Which version works better for Leo?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "tidyrun 3.0 has a new logo, a faster parser and a tidier website!\nMany thanks to everyone who helped.\n[...]\nOld project files must be converted before you open them.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "Before you open old projects in tidyrun 3.0, convert them:\n    tidyrun convert-old my-project\nAlso new: a faster parser.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Leo needs the most important thing first. Version A: The one thing every user must do comes last, after the celebration.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "Put what breaks before what shines.",
+   "level": 2,
+   "difficulty": 2,
+   "serial": 61,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0062",
+   "kind": "better",
+   "source": "migrate-show",
+   "label": "Pick one",
+   "concept": "transitions",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Migration guide",
+   "situation": "Two ways to explain the renamed replay command.",
+   "prompt": "Which version works better for Ana?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Before:  gridmerge replay run-2025-06-10\nNow:     gridmerge run --from run-2025-06-10",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "replay has been folded into run, which accepts the identifier of an\nearlier run through its source option.",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Ana needs an exact command to copy. Version B: There is no command to copy.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "One line before and one line after beats a paragraph.",
+   "level": 2,
+   "difficulty": 2,
+   "serial": 62,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0063",
+   "kind": "better",
+   "source": "support-dates",
+   "label": "Pick one",
+   "concept": "transitions",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Support policy",
+   "situation": "Two ways to say which releases are still supported.",
+   "prompt": "Which version works better for Sam?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "We support recent releases for a reasonable time.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "3.x: supported. 2.9: fixes until June 2027. 2.8 and earlier: not supported.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Sam needs which version does what. Version A: Neither “recent” nor “reasonable” says whether a given version is covered.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "“Recent” is not a version number.",
+   "level": 2,
+   "difficulty": 2,
+   "serial": 63,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0064",
+   "kind": "better",
+   "source": "deprecate-line",
+   "label": "Pick one",
+   "concept": "agent",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Command output",
+   "situation": "Three ways cellcount could warn about an option that is going away.",
+   "prompt": "Which version works better for Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "warning: --fast is deprecated; use --quick",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "warning: --fast is deprecated",
+     "version": 0
+    },
+    {
+     "label": "Version C",
+     "text": "warning: --fast stops working in 3.0; use --quick (added in 2.4)",
+     "version": 2
+    }
+   ],
+   "answer": 2,
+   "explanation": "Relay needs a next step after an error and which version does what. Version A: It doesn't say when --fast stops working. Version B: It offers nothing to use instead. It doesn't say when --fast stops working.",
+   "review": true,
+   "pool": "transitions",
+   "moral": "A deprecation needs a date and a destination.",
+   "level": 2,
+   "difficulty": 2,
+   "serial": 64,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0065",
+   "kind": "serves",
+   "source": "tr-dates",
+   "label": "Who gains",
+   "concept": "agent",
+   "stage": "daily-use",
+   "change": "Give every deprecated command the release in which it will be removed.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 2,
+   "explanation": "It gives which version does what (needed by Sam and Relay).",
+   "review": true,
+   "pool": "transitions",
+   "moral": "A change is finished when the people who depend on it have crossed over.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 65,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0066",
+   "kind": "serves",
+   "source": "tr-undo",
+   "label": "Who gains",
+   "concept": "transitions",
+   "stage": "daily-use",
+   "change": "Add a worked example of going back to the previous release.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 0,
+   "explanation": "It gives a worked example (needed by Leo).",
+   "review": false,
+   "pool": "transitions",
+   "moral": "A change is finished when the people who depend on it have crossed over.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 66,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0067",
+   "kind": "serves",
+   "source": "tr-unattended",
+   "label": "Who gains",
+   "concept": "agent",
+   "stage": "daily-use",
+   "change": "Let the upgrade run from start to finish without asking anything.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 1,
+   "explanation": "It gives a way to run without answering questions (needed by Relay).",
+   "review": true,
+   "pool": "transitions",
+   "moral": "A change is finished when the people who depend on it have crossed over.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 67,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0068",
+   "kind": "serves",
+   "source": "tr-party",
+   "label": "Who gains",
+   "concept": "transitions",
+   "stage": "daily-use",
+   "change": "Announce each release with a longer celebration video.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 3,
+   "explanation": "It meets no one's need in the cast. It may be pleasant, but nobody here was stuck without it.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "A change is finished when the people who depend on it have crossed over.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 68,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0069",
+   "kind": "serves",
+   "source": "tr-needs",
+   "label": "Who gains",
+   "concept": "transitions",
+   "stage": "daily-use",
+   "change": "Start each upgrade guide with what must be installed first.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 0,
+   "explanation": "It gives what to have before starting (needed by Ana).",
+   "review": false,
+   "pool": "transitions",
+   "moral": "A change is finished when the people who depend on it have crossed over.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 69,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0070",
+   "kind": "serves",
+   "source": "tr-plan-json",
+   "label": "Who gains",
+   "concept": "agent",
+   "stage": "daily-use",
+   "change": "Print the upgrade plan as JSON before changing anything.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 1,
+   "explanation": "It gives output a program can read (needed by Relay).",
+   "review": true,
+   "pool": "transitions",
+   "moral": "A change is finished when the people who depend on it have crossed over.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 70,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0071",
+   "kind": "failure",
+   "source": "migrate-config",
+   "label": "Tap it",
+   "concept": "transitions",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Migration guide",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "# Moving your settings from cellcount 1 to cellcount 2"
+    },
+    {
+     "label": "Port your settings to the new TOML schema."
+    },
+    {
+     "label": "Old keys map to new keys in the obvious way."
+    },
+    {
+     "label": "The tool asks you to confirm each key it moves."
+    },
+    {
+     "label": "Your old file is kept as ~/.cellcountrc.bak."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. Nothing lists which old key becomes which new one, or what the new defaults are. The part “Port your settings to the new TOML schema.” doesn't trouble Sam, though it would let Ana down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "A migration guide that skips the mapping is only an announcement.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 71,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0072",
+   "kind": "failure",
+   "source": "deprecation-output",
+   "label": "Tap it",
+   "concept": "transitions",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Command output",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "$ tracealign convert run1.raw --fast"
+    },
+    {
+     "label": "DeprecationWarning: legacy kwarg shim invoked"
+    },
+    {
+     "label": "The replacement takes different arguments."
+    },
+    {
+     "label": "(Lines in orange need your attention.)"
+    },
+    {
+     "label": "wrote run1.csv (1,204 rows)"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. Which arguments, of what type, with what defaults? A developer has nothing to change the call to. The part “DeprecationWarning: legacy kwarg shim invoked” doesn't trouble Sam, though it would let Ana down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "A warning is only useful to someone who can tell what it warns about.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 72,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0073",
+   "kind": "failure",
+   "source": "old-results",
+   "label": "Tap it",
+   "concept": "transitions",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Upgrade guide",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "## Result files made before 2.0"
+    },
+    {
+     "label": "Re-encode old files before use."
+    },
+    {
+     "label": "To compare an old run with a new one, adapt your usual steps."
+    },
+    {
+     "label": "A wizard then asks about each file in turn."
+    },
+    {
+     "label": "Files made with 2.0 or later open as they are."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. “Re-encode” with what? There is no command to copy. The part “To compare an old run with a new one, adapt your usual steps.” doesn't trouble Ana, though it would let Leo down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "Old data is part of the product.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 73,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0074",
+   "kind": "failure",
+   "source": "old-results",
+   "label": "Tap it",
+   "concept": "transitions",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Upgrade guide",
+   "prompt": "Tap the part that lets Leo down.",
+   "choices": [
+    {
+     "label": "## Result files made before 2.0"
+    },
+    {
+     "label": "Re-encode old files before use."
+    },
+    {
+     "label": "To compare an old run with a new one, adapt your usual steps."
+    },
+    {
+     "label": "A wizard then asks about each file in turn."
+    },
+    {
+     "label": "Files made with 2.0 or later open as they are."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Leo needs a worked example. Someone back after a year has no “usual steps” in mind. One worked comparison would do it. The part “Re-encode old files before use.” doesn't trouble Leo, though it would let Ana down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "Old data is part of the product.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 74,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0075",
+   "kind": "failure",
+   "source": "migrate-config",
+   "label": "Tap it",
+   "concept": "agent",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Migration guide",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "# Moving your settings from datapack 1 to datapack 2"
+    },
+    {
+     "label": "Port your settings to the new TOML schema."
+    },
+    {
+     "label": "Old keys map to new keys in the obvious way."
+    },
+    {
+     "label": "The tool asks you to confirm each key it moves."
+    },
+    {
+     "label": "Your old file is kept as ~/.datapackrc.bak."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Relay needs a way to run without answering questions. An agent can't answer a question for every key, so the migration never finishes. The part “Port your settings to the new TOML schema.” doesn't trouble Relay, though it would let Ana down.",
+   "review": true,
+   "pool": "transitions",
+   "moral": "A migration guide that skips the mapping is only an announcement.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 75,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0076",
+   "kind": "failure",
+   "source": "retire-notice",
+   "label": "Tap it",
+   "concept": "agent",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Deprecation notice",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "The report command is being retired. Its last release is 2.9, in June."
+    },
+    {
+     "label": "It is superseded by the declarative templating layer."
+    },
+    {
+     "label": "The new output has roughly the same fields."
+    },
+    {
+     "label": "Until June, report prints a decorative banner around the table."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Relay needs output a program can read. A banner mixed into the output breaks every program that reads the table. The part “It is superseded by the declarative templating layer.” doesn't trouble Relay, though it would let Ana down.",
+   "review": true,
+   "pool": "transitions",
+   "moral": "Retiring something is a promise to say what comes next.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 76,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0077",
+   "kind": "failure",
+   "source": "plugin-check",
+   "label": "Tap it",
+   "concept": "agent",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Command output",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "$ gridmerge plugins check"
+    },
+    {
+     "label": "spectra 1.2: ABI mismatch"
+    },
+    {
+     "label": "plot 0.9: hook signature differs"
+    },
+    {
+     "label": "Disable both and continue? [Y/n]"
+    },
+    {
+     "label": "maps 3.0: ok"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Relay needs a way to run without answering questions. An agent can't answer, so the check stops here. The part “spectra 1.2: ABI mismatch” doesn't trouble Relay, though it would let Ana down.",
+   "review": true,
+   "pool": "transitions",
+   "moral": "A compatibility check should end with something to do.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 77,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0078",
+   "kind": "failure",
+   "source": "roll-back",
+   "label": "Tap it",
+   "concept": "agent",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Upgrade guide",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "## Going back to 1.x"
+    },
+    {
+     "label": "Roll back the environment in the normal way."
+    },
+    {
+     "label": "Runs made with 2.x can be opened in 1.x with a little work."
+    },
+    {
+     "label": "When the light on the status page turns green, the rollback is complete."
+    },
+    {
+     "label": "Rolling back never deletes results."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Relay needs meaning in words, not color, symbols or layout. A green light on a page is not something an agent can read. The part “Roll back the environment in the normal way.” doesn't trouble Relay, though it would let Ana down.",
+   "review": true,
+   "pool": "transitions",
+   "moral": "An upgrade you can’t undo is one people will put off.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 78,
    "maxAttempts": 2
   }
  ]

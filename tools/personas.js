@@ -66,11 +66,15 @@ for (const [id, p] of Object.entries(PERSONAS)) {
   for (const n of p.needs) if (!NEEDS[n]) throw new Error(`${id} has an unknown need: ${n}`);
 }
 
+// The cast a puzzle is about. Edition 1 (the first four weeks) and most pools use the first four;
+// a pool may name others. Puzzles already published keep the cast they were made with.
+const FIRST_CAST = ['ana', 'leo', 'sam', 'relay'];
+
 // 'human', 'agent', 'both', or null when no one in the cast has the need.
-function sideOf(need) {
-  const kinds = new Set(Object.values(PERSONAS).filter((p) => p.needs.includes(need)).map((p) => p.kind));
+function sideOf(need, cast = FIRST_CAST) {
+  const kinds = new Set(cast.map((id) => PERSONAS[id]).filter((p) => p.needs.includes(need)).map((p) => p.kind));
   return kinds.size === 2 ? 'both' : kinds.has('human') ? 'human' : kinds.has('agent') ? 'agent' : null;
 }
-for (const n of Object.keys(NEEDS)) if (!sideOf(n)) throw new Error(`No one in the cast needs ${n}`);
+for (const n of Object.keys(NEEDS)) if (!sideOf(n, Object.keys(PERSONAS))) throw new Error(`No one in the cast needs ${n}`);
 
-module.exports = { NEEDS, PERSONAS, sideOf };
+module.exports = { NEEDS, PERSONAS, FIRST_CAST, sideOf };
