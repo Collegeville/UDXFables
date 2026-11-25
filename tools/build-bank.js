@@ -290,12 +290,12 @@ function poolQuestions(c, tool, r) {
     Q.serves({ key: `${c.src.key}#fix${agent.answer}`, text: `A fix for Relay's problem: ${fix.text}`, meets: fix.meets }, tool, { stage: c.src.stage, artifactKind: c.src.kind, choicesFrom: 'fix' })];
 }
 
-// What makes a question its own: the artifact and, for a flaw to tap, which part. Two people are
-// never asked about the same flaw.
-const askId = (c, persona = c.persona) => `${c.src.key}|${['failure', 'capstone'].includes(c.type) ? `part${Q.failure(c.src, persona, 'x').answer}${persona === 'relay' ? ' relay' : ''}` : `${c.type} ${persona ?? ''}`}`;
+// What makes a question its own: the artifact and, for a flaw to tap, which part. No flaw is asked
+// about twice, for a person or the agent.
+const askId = (c, persona = c.persona) => `${c.src.key}|${['failure', 'capstone'].includes(c.type) ? `part${Q.failure(c.src, persona, 'x').answer}` : `${c.type} ${persona ?? ''}`}`;
 
 const poolMoral = (pool, c) => c.src.moral ?? pool.moral;
-const inPool = (pool, q) => ({ ...q, pool: pool.key, concept: q.concept === 'agent' ? 'agent' : pool.concept, review: q.review || !!pool.review });
+const inPool = (pool, q) => ({ ...q, ...(q.kind === 'serves' && { cast }), pool: pool.key, concept: q.concept === 'agent' ? 'agent' : pool.concept, review: q.review || !!pool.review });
 
 // Lays out a pool's weeks by search: some choices leave a later day with nothing to ask.
 function poolWeeks(pool, firstWeek) {

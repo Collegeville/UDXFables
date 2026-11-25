@@ -4,5 +4,6 @@
 const POOLS = [
   require('./transitions.js'),
   require('./community.js'),
+  require('./accessibility.js'),
 ];
 module.exports = { POOLS };

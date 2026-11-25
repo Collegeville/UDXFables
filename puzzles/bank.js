@@ -44,6 +44,16 @@ window.UDXFABLES_BANK = {
    "level": "daily power user",
    "goal": "Run the tool for its user and report what happened.",
    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+  },
+  {
+   "id": "noor",
+   "name": "Noor",
+   "who": "a data analyst who uses a screen reader",
+   "kind": "human",
+   "role": "user",
+   "level": "weekly user",
+   "goal": "Check this week’s results before the team meeting.",
+   "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
   }
  ],
  "stages": {
@@ -2298,6 +2308,12 @@ window.UDXFABLES_BANK = {
      "explanation": "It gives a way to run without answering questions (needed by Relay).",
      "review": true,
      "artifactKind": "Upgrade steps",
+     "cast": [
+      "ana",
+      "leo",
+      "sam",
+      "relay"
+     ],
      "pool": "transitions",
      "moral": "The step that says “as needed” is the step nobody can follow.",
      "maxAttempts": 2
@@ -2751,7 +2767,7 @@ window.UDXFABLES_BANK = {
      "label": "Who gains",
      "concept": "agent",
      "stage": "upgrade",
-     "change": "A fix for Relay's problem: Exit with status 2, so a program can tell that nothing ran.",
+     "change": "A fix for Relay's problem: Exit with status 2, and say to call fit() instead.",
      "prompt": "Who in the cast does this change serve?",
      "choices": [
       {
@@ -2767,10 +2783,16 @@ window.UDXFABLES_BANK = {
        "label": "Neither"
       }
      ],
-     "answer": 1,
-     "explanation": "It gives output a program can read (needed by Relay).",
+     "answer": 2,
+     "explanation": "It gives output a program can read (needed by Relay), and a next step after an error (needed by Ana and Leo and Relay).",
      "review": true,
      "artifactKind": "Upgrade guide",
+     "cast": [
+      "ana",
+      "leo",
+      "sam",
+      "relay"
+     ],
      "pool": "transitions",
      "moral": "Silence that looks like success is the costliest kind of change.",
      "maxAttempts": 2
@@ -3215,7 +3237,7 @@ window.UDXFABLES_BANK = {
      "label": "Who gains",
      "concept": "agent",
      "stage": "upgrade",
-     "change": "A fix for Relay's problem: Print it: tracealign --version.",
+     "change": "A fix for Relay's problem: Give a command that prints it: tracealign --version.",
      "prompt": "Who in the cast does this change serve?",
      "choices": [
       {
@@ -3231,10 +3253,16 @@ window.UDXFABLES_BANK = {
        "label": "Neither"
       }
      ],
-     "answer": 1,
-     "explanation": "It gives meaning in words, not color, symbols or layout (needed by Relay).",
+     "answer": 2,
+     "explanation": "It gives meaning in words, not color, symbols or layout (needed by Relay), and an exact command to copy (needed by Ana).",
      "review": true,
      "artifactKind": "Upgrade guide",
+     "cast": [
+      "ana",
+      "leo",
+      "sam",
+      "relay"
+     ],
      "pool": "transitions",
      "moral": "Help for a tangled setup has to untangle it, not name the knots.",
      "maxAttempts": 2
@@ -3705,6 +3733,12 @@ window.UDXFABLES_BANK = {
      "explanation": "It gives meaning in words, not color, symbols or layout (needed by Relay).",
      "review": true,
      "artifactKind": "Release note",
+     "cast": [
+      "ana",
+      "leo",
+      "sam",
+      "relay"
+     ],
      "pool": "transitions",
      "moral": "“Modernized” is what it meant to the author, not to the reader.",
      "maxAttempts": 2
@@ -4179,6 +4213,12 @@ window.UDXFABLES_BANK = {
      "explanation": "It gives meaning in words, not color, symbols or layout (needed by Relay).",
      "review": true,
      "artifactKind": "Issue page",
+     "cast": [
+      "ana",
+      "leo",
+      "sam",
+      "relay"
+     ],
      "pool": "community",
      "moral": "Status should say what it means for the person waiting.",
      "maxAttempts": 2
@@ -4649,6 +4689,12 @@ window.UDXFABLES_BANK = {
      "explanation": "It gives a way to run without answering questions (needed by Relay).",
      "review": true,
      "artifactKind": "Contributing guide",
+     "cast": [
+      "ana",
+      "leo",
+      "sam",
+      "relay"
+     ],
      "pool": "community",
      "moral": "The first contribution is mostly setup; write for it.",
      "maxAttempts": 2
@@ -5124,6 +5170,12 @@ window.UDXFABLES_BANK = {
      "explanation": "It gives a way to run without answering questions (needed by Relay).",
      "review": true,
      "artifactKind": "Support reply",
+     "cast": [
+      "ana",
+      "leo",
+      "sam",
+      "relay"
+     ],
      "pool": "community",
      "moral": "Every reply should leave the person able to take the next step.",
      "maxAttempts": 2
@@ -5578,7 +5630,7 @@ window.UDXFABLES_BANK = {
      "label": "Who gains",
      "concept": "agent",
      "stage": "get-help",
-     "change": "A fix for Relay's problem: Give the address of the help service in text.",
+     "change": "A fix for Relay's problem: Give a command that opens it: logsift help --live.",
      "prompt": "Who in the cast does this change serve?",
      "choices": [
       {
@@ -5594,10 +5646,16 @@ window.UDXFABLES_BANK = {
        "label": "Neither"
       }
      ],
-     "answer": 1,
-     "explanation": "It gives meaning in words, not color, symbols or layout (needed by Relay).",
+     "answer": 2,
+     "explanation": "It gives meaning in words, not color, symbols or layout (needed by Relay), and an exact command to copy (needed by Ana).",
      "review": true,
      "artifactKind": "Support page",
+     "cast": [
+      "ana",
+      "leo",
+      "sam",
+      "relay"
+     ],
      "pool": "community",
      "moral": "Help that needs insider words only helps insiders.",
      "maxAttempts": 2
@@ -5616,6 +5674,1916 @@ window.UDXFABLES_BANK = {
    "date": "2027-02-14",
    "level": "capstone",
    "serial": 84
+  },
+  {
+   "id": "ux-d-0085",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-02-15",
+   "level": 1,
+   "serial": 85,
+   "kind": "who",
+   "source": "guided-start",
+   "label": "Who",
+   "stage": "first-run",
+   "artifactKind": "First run",
+   "text": "Welcome. One step at a time, with the mouse:\n1. Drag your data file onto the picture of a folder.\n2. You will see your first plot. That’s it!\nExample: drag run1.raw, and you will see 12 peaks.",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Noor",
+     "persona": {
+      "id": "noor",
+      "name": "Noor",
+      "who": "a data analyst who uses a screen reader",
+      "kind": "human",
+      "role": "user",
+      "level": "weekly user",
+      "goal": "Check this week’s results before the team meeting.",
+      "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    }
+   ],
+   "answer": 2,
+   "explanation": "It fits Leo's needs. None of the exact details Sam needs. Dragging with the mouse is the only way in, and Noor uses the keyboard.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "One step at a time is a kindness to a beginner.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0086",
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-02-16",
+   "level": 2,
+   "serial": 86,
+   "kind": "better",
+   "source": "menu-size",
+   "label": "Pick one",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Menu",
+   "situation": "Two versions of the main menu.",
+   "prompt": "Which version works better for Ana?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Open, Fit, Plot, More…",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "New, Open, Convert, Merge, Fit, Plot, Export, Import, Sync, Clean,\nReplay, Diff, Share, Lock, Tag, Split, Audit, Report",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Ana needs a few choices at a time. Version B: Eighteen choices at once, with nothing to say which matter.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Choices cost attention.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0087",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-02-17",
+   "level": 3,
+   "serial": 87,
+   "kind": "failure",
+   "source": "lesson-pages",
+   "label": "Tap it",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "first-run",
+   "artifactKind": "Tutorial",
+   "prompt": "Tap the part that lets Leo down.",
+   "choices": [
+    {
+     "label": "Learn specfit in an hour"
+    },
+    {
+     "label": "Page 1 introduces all nine commands and their options together."
+    },
+    {
+     "label": "What each command returns is left as an exercise."
+    },
+    {
+     "label": "Each page waits for a quiz answer before the next one loads."
+    },
+    {
+     "label": "The whole text can be read from the keyboard."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Leo needs a few choices at a time. Nine commands at once leaves a learner with none. The part “What each command returns is left as an exercise.” doesn't trouble Leo, though it would let Sam down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Teach one thing, then the next.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0088",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-02-18",
+   "level": 4,
+   "serial": 88,
+   "kind": "failure",
+   "source": "results-page",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Results page",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "# Results, week 14"
+    },
+    {
+     "label": "[picture: chart1.png, no description]"
+    },
+    {
+     "label": "Show as: raw, smooth, masked, binned, stacked, ratio, residual, log, linear, polar, sum or mean"
+    },
+    {
+     "label": "The numbers are averaged in the customary way."
+    },
+    {
+     "label": "Updated every Monday at noon."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Sam needs exact details: types, defaults, return values. A developer needs the exact method: which average, over how many rows. The part “[picture: chart1.png, no description]” doesn't trouble Sam, though it would let Noor and Relay down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "A chart without words is a chart for some.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0089",
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-02-19",
+   "level": 5,
+   "serial": 89,
+   "kind": "failure",
+   "source": "recover-window",
+   "label": "Tap it",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Error message",
+   "prompt": "Tap the part that lets Leo down.",
+   "choices": [
+    {
+     "label": "Saving failed: the disk is full. Free some space and save again."
+    },
+    {
+     "label": "Or choose one of the fourteen ways to recover listed here."
+    },
+    {
+     "label": "Recovered files use the usual naming."
+    },
+    {
+     "label": "Nothing else runs until someone answers this message."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Leo needs a few choices at a time. Fourteen ways out, at a bad moment, is as good as none. The part “Recovered files use the usual naming.” doesn't trouble Leo, though it would let Sam down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "When things go wrong, offer one good way out.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0090",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-02-20",
+   "level": 6,
+   "serial": 90,
+   "kind": "failure",
+   "source": "first-form",
+   "label": "Tap it",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "first-run",
+   "artifactKind": "Sign-up form",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "Create your tracealign project"
+    },
+    {
+     "label": "Fill in all 31 labeled fields, required or not, before the first run."
+    },
+    {
+     "label": "To copy an earlier project, follow the same steps as for that one."
+    },
+    {
+     "label": "A program that creates a project gets a styled web page as its answer."
+    },
+    {
+     "label": "You can rename the project at any time."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Relay needs output a program can read. A program needs the new project’s identifier as data, not decoration. The part “Fill in all 31 labeled fields, required or not, before the first run.” doesn't trouble Relay, though it would let Ana and Leo down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Every field is a reason to stop.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0091",
+   "parts": [
+    {
+     "id": "ux-d-0091a",
+     "kind": "failure",
+     "source": "file-picker",
+     "label": "Tap it",
+     "concept": "accessibility",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     },
+     "stage": "daily-use",
+     "artifactKind": "File window",
+     "prompt": "Tap the part that lets Ana down.",
+     "choices": [
+      {
+       "label": "Choose a file to open"
+      },
+      {
+       "label": "Files open only with a double click."
+      },
+      {
+       "label": "Every file on the computer is listed, newest to oldest, 4,812 in all."
+      },
+      {
+       "label": "Hidden kinds of file follow the standard pattern."
+      },
+      {
+       "label": "Files in use by someone else say so."
+      }
+     ],
+     "answer": 2,
+     "explanation": "Ana needs a few choices at a time. Thousands of files to face when the one wanted is in the project folder. The part “Files open only with a double click.” doesn't trouble Ana, though it would let Noor and Relay down.",
+     "review": true,
+     "pool": "accessibility",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0091b",
+     "kind": "failure",
+     "source": "file-picker",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "daily-use",
+     "artifactKind": "File window",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "Choose a file to open"
+      },
+      {
+       "label": "Files open only with a double click."
+      },
+      {
+       "label": "Every file on the computer is listed, newest to oldest, 4,812 in all."
+      },
+      {
+       "label": "Hidden kinds of file follow the standard pattern."
+      },
+      {
+       "label": "Files in use by someone else say so."
+      }
+     ],
+     "answer": 1,
+     "explanation": "Relay needs a way that does not need a mouse. Without a mouse there is no double click, and the file stays closed. The part “Every file on the computer is listed, newest to oldest, 4,812 in all.” doesn't trouble Relay, though it would let Ana and Leo down.",
+     "review": true,
+     "pool": "accessibility",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0091c",
+     "kind": "serves",
+     "source": "file-picker#fix1",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "daily-use",
+     "change": "A fix for Relay's problem: Let Enter open the selected file, and add cellcount open FILE.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Noor, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 2,
+     "explanation": "It gives a way that does not need a mouse (needed by Noor and Relay).",
+     "review": true,
+     "artifactKind": "File window",
+     "cast": [
+      "ana",
+      "leo",
+      "noor",
+      "sam",
+      "relay"
+     ],
+     "pool": "accessibility",
+     "moral": "The fastest path should not be the only path.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": true,
+   "date": "2027-02-21",
+   "level": "capstone",
+   "serial": 91
+  },
+  {
+   "id": "ux-d-0092",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-02-22",
+   "level": 1,
+   "serial": 92,
+   "kind": "who",
+   "source": "alerts-json",
+   "label": "Who",
+   "stage": "daily-use",
+   "artifactKind": "Command output",
+   "text": "$ tidyrun alerts --json\n{\"alerts\": [{\"sensor\": 14, \"state\": \"failed\", \"cause\": \"no power\"},\n            {\"sensor\": 15, \"state\": \"failed\", \"cause\": \"no power\"}],\n \"next\": \"check the supply, then run tidyrun resume\", \"version\": \"2.4\"}",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    },
+    {
+     "label": "Relay",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     }
+    }
+   ],
+   "answer": 2,
+   "explanation": "It fits Relay's needs. No worked example for Leo. Raw JSON is hard going for Ana.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "One reader’s noise is another’s interface.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0093",
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-02-23",
+   "level": 2,
+   "serial": 93,
+   "kind": "better",
+   "source": "setup-steps",
+   "label": "Pick one",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "first-run",
+   "artifactKind": "First run",
+   "situation": "Two ways to set up a new project.",
+   "prompt": "Which version works better for Leo?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Where is your data? (You can change everything else later.)",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "Choose your engine, precision, cache, theme, units, locale, backend,\nscheduler, solver and color map to begin:",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Leo needs a few choices at a time. Version B: Ten choices before anything has happened.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Start with one thing.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0094",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-02-24",
+   "level": 3,
+   "serial": 94,
+   "kind": "failure",
+   "source": "help-booking",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "get-help",
+   "artifactKind": "Booking page",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "Book a help session"
+    },
+    {
+     "label": "First choose a helper from 58, by reading their profiles."
+    },
+    {
+     "label": "To ask about an earlier analysis, name it as you did then."
+    },
+    {
+     "label": "Booking asks you to confirm twice."
+    },
+    {
+     "label": "Sessions last 20 minutes."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs a few choices at a time. Fifty-eight profiles is a lot to read before asking for help. The part “To ask about an earlier analysis, name it as you did then.” doesn't trouble Ana, though it would let Leo down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Make the simple request simple.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0095",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-02-25",
+   "level": 4,
+   "serial": 95,
+   "kind": "failure",
+   "source": "plot-editor",
+   "label": "Tap it",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Plot editor",
+   "prompt": "Tap the part that lets Leo down.",
+   "choices": [
+    {
+     "label": "Edit your plot"
+    },
+    {
+     "label": "To move a label, drag it with the mouse. There is no other way."
+    },
+    {
+     "label": "For the house style, set it up as you normally would."
+    },
+    {
+     "label": "The file format of a saved plot: see the code."
+    },
+    {
+     "label": "Saved plots are kept next to the data."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Leo needs a worked example. Someone who was last here in spring has no “normally”. One example would help. The part “To move a label, drag it with the mouse. There is no other way.” doesn't trouble Leo, though it would let Noor and Relay down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Not everyone holds a mouse.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0096",
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-02-26",
+   "level": 5,
+   "serial": 96,
+   "kind": "failure",
+   "source": "settings-window",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Settings window",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "Settings for datapack"
+    },
+    {
+     "label": "[ ◐ ]  [ ⟳ ]  [ ⌗ ]  (three buttons, no names)"
+    },
+    {
+     "label": "All 64 settings are on this one page, in no groups."
+    },
+    {
+     "label": "The allowed values are the sensible ones."
+    },
+    {
+     "label": "Changes take effect at once, and can be undone."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Ana needs a few choices at a time. Sixty-four settings at once is too much to face for someone who needs one of them. The part “[ ◐ ]  [ ⟳ ]  [ ⌗ ]  (three buttons, no names)” doesn't trouble Ana, though it would let Noor and Relay down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "A control with no name is a wall.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0097",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-02-27",
+   "level": 6,
+   "serial": 97,
+   "kind": "failure",
+   "source": "sensor-list",
+   "label": "Tap it",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Sensor list",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "Sensors"
+    },
+    {
+     "label": "All 900 sensors are listed at once, with every reading from today."
+    },
+    {
+     "label": "Positions use the customary coordinates."
+    },
+    {
+     "label": "The list is sent to programs as loose prose."
+    },
+    {
+     "label": "Press R to refresh."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Relay needs output a program can read. A program would have to guess where each reading begins and ends. The part “All 900 sensors are listed at once, with every reading from today.” doesn't trouble Relay, though it would let Ana and Leo down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Start small, and let people ask for more.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0098",
+   "parts": [
+    {
+     "id": "ux-d-0098a",
+     "kind": "failure",
+     "source": "email-report",
+     "label": "Tap it",
+     "concept": "accessibility",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Email report",
+     "prompt": "Tap the part that lets Ana down.",
+     "choices": [
+      {
+       "label": "Subject: cellcount weekly report"
+      },
+      {
+       "label": "The whole report is one picture of a table."
+      },
+      {
+       "label": "Below it: 40 links of equal size, most of them to old reports."
+      },
+      {
+       "label": "To repeat the analysis, do as in the spring."
+      },
+      {
+       "label": "Sent every Friday at five."
+      }
+     ],
+     "answer": 2,
+     "explanation": "Ana needs a few choices at a time. Forty equal links leave a busy reader to hunt for the one that matters. The part “The whole report is one picture of a table.” doesn't trouble Ana, though it would let Noor and Relay down.",
+     "review": true,
+     "pool": "accessibility",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0098b",
+     "kind": "failure",
+     "source": "email-report",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Email report",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "Subject: cellcount weekly report"
+      },
+      {
+       "label": "The whole report is one picture of a table."
+      },
+      {
+       "label": "Below it: 40 links of equal size, most of them to old reports."
+      },
+      {
+       "label": "To repeat the analysis, do as in the spring."
+      },
+      {
+       "label": "Sent every Friday at five."
+      }
+     ],
+     "answer": 1,
+     "explanation": "Relay needs a text label on every control and picture. The email holds no words at all for a screen reader or an agent to read. The part “Below it: 40 links of equal size, most of them to old reports.” doesn't trouble Relay, though it would let Ana and Leo down.",
+     "review": true,
+     "pool": "accessibility",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0098c",
+     "kind": "serves",
+     "source": "email-report#fix1",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "daily-use",
+     "change": "A fix for Relay's problem: Send the table as text.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Noor, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 2,
+     "explanation": "It gives a text label on every control and picture (needed by Noor and Relay), and output a program can read (needed by Relay).",
+     "review": true,
+     "artifactKind": "Email report",
+     "cast": [
+      "ana",
+      "leo",
+      "noor",
+      "sam",
+      "relay"
+     ],
+     "pool": "accessibility",
+     "moral": "An email should read well when it is read aloud.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": true,
+   "date": "2027-02-28",
+   "level": "capstone",
+   "serial": 98
+  },
+  {
+   "id": "ux-d-0099",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-03-01",
+   "level": 1,
+   "serial": 99,
+   "kind": "who",
+   "source": "key-table",
+   "label": "Who",
+   "stage": "daily-use",
+   "artifactKind": "Keyboard reference",
+   "text": "Key   Action          Argument            Default  Since\nS     skip_row        row: int            current  2.1\nP     plot            style: str          \"line\"   2.0\nG     goto            row: int            1        2.4\n(38 more keys on this page. Any error is reported with its cause.)",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "It fits Sam's needs. Arguments and types are jargon to Ana. Forty-one keys at once is too much for Leo, who needs two of them.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "A dense reference is a good tool in the right hands.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0100",
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-03-02",
+   "level": 2,
+   "serial": 100,
+   "kind": "better",
+   "source": "report-first",
+   "label": "Pick one",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Email report",
+   "situation": "Two ways to begin the weekly email.",
+   "prompt": "Which version works better for Ana?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "You get this email because you are on the list. To leave, see below.\nThis list is run by the data group. [...]\nAlert: two sensors failed on Tuesday.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "Alert: two sensors failed on Tuesday.\n[...]\nYou get this email because you are on the list.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs the most important thing first. Version A: The alert comes after everything else.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "What is heard first matters most.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0101",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-03-03",
+   "level": 3,
+   "serial": 101,
+   "kind": "failure",
+   "source": "file-picker",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "daily-use",
+   "artifactKind": "File window",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Choose a file to open"
+    },
+    {
+     "label": "Files open only with a double click."
+    },
+    {
+     "label": "Every file on the computer is listed, newest to oldest, 4,812 in all."
+    },
+    {
+     "label": "Hidden kinds of file follow the standard pattern."
+    },
+    {
+     "label": "Files in use by someone else say so."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Sam needs exact details: types, defaults, return values. Which pattern? A developer adding a file format needs it exactly. The part “Files open only with a double click.” doesn't trouble Sam, though it would let Noor and Relay down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "The fastest path should not be the only path.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0102",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-03-04",
+   "level": 4,
+   "serial": 102,
+   "kind": "failure",
+   "source": "first-form",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "first-run",
+   "artifactKind": "Sign-up form",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "Create your logsift project"
+    },
+    {
+     "label": "Fill in all 31 labeled fields, required or not, before the first run."
+    },
+    {
+     "label": "To copy an earlier project, follow the same steps as for that one."
+    },
+    {
+     "label": "A program that creates a project gets a styled web page as its answer."
+    },
+    {
+     "label": "You can rename the project at any time."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs a few choices at a time. Thirty-one questions at once, when two would be enough to start. The part “To copy an earlier project, follow the same steps as for that one.” doesn't trouble Ana, though it would let Leo down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Every field is a reason to stop.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0103",
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-03-05",
+   "level": 5,
+   "serial": 103,
+   "kind": "failure",
+   "source": "sensor-list",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Sensor list",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Sensors"
+    },
+    {
+     "label": "All 900 sensors are listed at once, with every reading from today."
+    },
+    {
+     "label": "Positions use the customary coordinates."
+    },
+    {
+     "label": "The list is sent to programs as loose prose."
+    },
+    {
+     "label": "Press R to refresh."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. A developer cannot place a sensor without knowing which coordinates. The part “All 900 sensors are listed at once, with every reading from today.” doesn't trouble Sam, though it would let Ana and Leo down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Start small, and let people ask for more.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0104",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-03-06",
+   "level": 6,
+   "serial": 104,
+   "kind": "better",
+   "source": "shortcut-keys",
+   "label": "Pick one",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Documentation",
+   "situation": "Two ways to let people mark a row to skip.",
+   "prompt": "Which version works better for Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Right-click the row with the mouse, then click Skip.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "Move to the row and press S. (Or right-click it and choose Skip.)",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Relay needs a way that does not need a mouse. Version A: It can only be done with a mouse.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Give every action a key.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0105",
+   "parts": [
+    {
+     "id": "ux-d-0105a",
+     "kind": "failure",
+     "source": "results-page",
+     "label": "Tap it",
+     "concept": "accessibility",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Results page",
+     "prompt": "Tap the part that lets Ana down.",
+     "choices": [
+      {
+       "label": "# Results, week 14"
+      },
+      {
+       "label": "[picture: chart1.png, no description]"
+      },
+      {
+       "label": "Show as: raw, smooth, masked, binned, stacked, ratio, residual, log, linear, polar, sum or mean"
+      },
+      {
+       "label": "The numbers are averaged in the customary way."
+      },
+      {
+       "label": "Updated every Monday at noon."
+      }
+     ],
+     "answer": 2,
+     "explanation": "Ana needs a few choices at a time. Twelve choices at once, most of them rarely used, for someone who wants to see the result. The part “[picture: chart1.png, no description]” doesn't trouble Ana, though it would let Noor and Relay down.",
+     "review": true,
+     "pool": "accessibility",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0105b",
+     "kind": "failure",
+     "source": "results-page",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Results page",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "# Results, week 14"
+      },
+      {
+       "label": "[picture: chart1.png, no description]"
+      },
+      {
+       "label": "Show as: raw, smooth, masked, binned, stacked, ratio, residual, log, linear, polar, sum or mean"
+      },
+      {
+       "label": "The numbers are averaged in the customary way."
+      },
+      {
+       "label": "Updated every Monday at noon."
+      }
+     ],
+     "answer": 1,
+     "explanation": "Relay needs a text label on every control and picture. With no description, a screen reader or an agent gets “picture” and nothing more. The result is in there. The part “Show as: raw, smooth, masked, binned, stacked, ratio, residual, log, linear, polar, sum or mean” doesn't trouble Relay, though it would let Ana and Leo down.",
+     "review": true,
+     "pool": "accessibility",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0105c",
+     "kind": "serves",
+     "source": "results-page#fix1",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "daily-use",
+     "change": "A fix for Relay's problem: Describe it: “Line chart: flux falls from 8.1 on Monday to 3.4 on Friday.”",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Noor, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 2,
+     "explanation": "It gives a text label on every control and picture (needed by Noor and Relay).",
+     "review": true,
+     "artifactKind": "Results page",
+     "cast": [
+      "ana",
+      "leo",
+      "noor",
+      "sam",
+      "relay"
+     ],
+     "pool": "accessibility",
+     "moral": "A chart without words is a chart for some.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": true,
+   "date": "2027-03-07",
+   "level": "capstone",
+   "serial": 105
+  },
+  {
+   "id": "ux-d-0106",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-03-08",
+   "level": 1,
+   "serial": 106,
+   "kind": "who",
+   "source": "spoken-summary",
+   "label": "Who",
+   "stage": "daily-use",
+   "artifactKind": "Results page",
+   "text": "Summary, read first: two sensors failed on Tuesday; flux fell from 8.1 to 3.4.\nEvery picture is described. Press S for sensors, P for plots.\nFiles: results.csv (opening it asks you to confirm).",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Noor",
+     "persona": {
+      "id": "noor",
+      "name": "Noor",
+      "who": "a data analyst who uses a screen reader",
+      "kind": "human",
+      "role": "user",
+      "level": "weekly user",
+      "goal": "Check this week’s results before the team meeting.",
+      "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "It fits Noor's needs. Leo gets no worked command for rerunning it. “Flux” and “sensors” are never explained for Ana.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Words in order serve anyone who listens.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0107",
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-03-09",
+   "level": 2,
+   "serial": 107,
+   "kind": "better",
+   "source": "status-words",
+   "label": "Pick one",
+   "persona": {
+    "id": "noor",
+    "name": "Noor",
+    "who": "a data analyst who uses a screen reader",
+    "kind": "human",
+    "role": "user",
+    "level": "weekly user",
+    "goal": "Check this week’s results before the team meeting.",
+    "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Status page",
+   "situation": "Two ways to show which steps finished.",
+   "prompt": "Which version works better for Noor?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "ingest ●   clean ●   fit ●   (green is done, red is failed)",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "ingest: done   clean: done   fit: FAILED",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Noor needs meaning in words, not color, symbols or layout. Version A: The answer is only in the colors of the dots.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Color can help; it can’t be the only one talking.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0108",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-03-10",
+   "level": 3,
+   "serial": 108,
+   "kind": "failure",
+   "source": "recover-window",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Error message",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Saving failed: the disk is full. Free some space and save again."
+    },
+    {
+     "label": "Or choose one of the fourteen ways to recover listed here."
+    },
+    {
+     "label": "Recovered files use the usual naming."
+    },
+    {
+     "label": "Nothing else runs until someone answers this message."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. A developer whose code looks for recovered files needs the exact pattern. The part “Or choose one of the fourteen ways to recover listed here.” doesn't trouble Sam, though it would let Ana and Leo down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "When things go wrong, offer one good way out.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0109",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-03-11",
+   "level": 4,
+   "serial": 109,
+   "kind": "failure",
+   "source": "lesson-pages",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "first-run",
+   "artifactKind": "Tutorial",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Learn tidyrun in an hour"
+    },
+    {
+     "label": "Page 1 introduces all nine commands and their options together."
+    },
+    {
+     "label": "What each command returns is left as an exercise."
+    },
+    {
+     "label": "Each page waits for a quiz answer before the next one loads."
+    },
+    {
+     "label": "The whole text can be read from the keyboard."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. A developer wants the return values stated. The part “Page 1 introduces all nine commands and their options together.” doesn't trouble Sam, though it would let Ana and Leo down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Teach one thing, then the next.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0110",
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-03-12",
+   "level": 5,
+   "serial": 110,
+   "kind": "failure",
+   "source": "plot-editor",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Plot editor",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Edit your plot"
+    },
+    {
+     "label": "To move a label, drag it with the mouse. There is no other way."
+    },
+    {
+     "label": "For the house style, set it up as you normally would."
+    },
+    {
+     "label": "The file format of a saved plot: see the code."
+    },
+    {
+     "label": "Saved plots are kept next to the data."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Sam needs exact details: types, defaults, return values. A developer needs the fields and their types. The part “To move a label, drag it with the mouse. There is no other way.” doesn't trouble Sam, though it would let Noor and Relay down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Not everyone holds a mouse.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0111",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-03-13",
+   "level": 6,
+   "serial": 111,
+   "kind": "better",
+   "source": "chart-words",
+   "label": "Pick one",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Results page",
+   "situation": "Two ways to publish the same chart.",
+   "prompt": "Which version works better for Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "[picture: flux.png, described as “Flux by day: 8.1 on Monday,\nfalling to 3.4 on Friday”]",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "[picture: flux.png]",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Relay needs a text label on every control and picture. Version B: The picture has no description, so a screen reader has nothing to say.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Say what the picture says.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0112",
+   "parts": [
+    {
+     "id": "ux-d-0112a",
+     "kind": "failure",
+     "source": "settings-window",
+     "label": "Tap it",
+     "concept": "accessibility",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Settings window",
+     "prompt": "Tap the part that lets Sam down.",
+     "choices": [
+      {
+       "label": "Settings for datapack"
+      },
+      {
+       "label": "[ ◐ ]  [ ⟳ ]  [ ⌗ ]  (three buttons, no names)"
+      },
+      {
+       "label": "All 64 settings are on this one page, in no groups."
+      },
+      {
+       "label": "The allowed values are the sensible ones."
+      },
+      {
+       "label": "Changes take effect at once, and can be undone."
+      }
+     ],
+     "answer": 3,
+     "explanation": "Sam needs exact details: types, defaults, return values. A developer needs the actual range and default of each setting. The part “[ ◐ ]  [ ⟳ ]  [ ⌗ ]  (three buttons, no names)” doesn't trouble Sam, though it would let Noor and Relay down.",
+     "review": true,
+     "pool": "accessibility",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0112b",
+     "kind": "failure",
+     "source": "settings-window",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Settings window",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "Settings for datapack"
+      },
+      {
+       "label": "[ ◐ ]  [ ⟳ ]  [ ⌗ ]  (three buttons, no names)"
+      },
+      {
+       "label": "All 64 settings are on this one page, in no groups."
+      },
+      {
+       "label": "The allowed values are the sensible ones."
+      },
+      {
+       "label": "Changes take effect at once, and can be undone."
+      }
+     ],
+     "answer": 1,
+     "explanation": "Relay needs a text label on every control and picture. Without names, a screen reader says “button, button, button”, and an agent knows no more. The part “All 64 settings are on this one page, in no groups.” doesn't trouble Relay, though it would let Ana and Leo down.",
+     "review": true,
+     "pool": "accessibility",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0112c",
+     "kind": "serves",
+     "source": "settings-window#fix1",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "daily-use",
+     "change": "A fix for Relay's problem: Name them: Dark theme, Refresh, Show grid.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Noor, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 2,
+     "explanation": "It gives a text label on every control and picture (needed by Noor and Relay).",
+     "review": true,
+     "artifactKind": "Settings window",
+     "cast": [
+      "ana",
+      "leo",
+      "noor",
+      "sam",
+      "relay"
+     ],
+     "pool": "accessibility",
+     "moral": "A control with no name is a wall.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": true,
+   "date": "2027-03-14",
+   "level": "capstone",
+   "serial": 112
   }
  ],
  "unlimited": [
@@ -8402,6 +10370,12 @@ window.UDXFABLES_BANK = {
    "answer": 2,
    "explanation": "It gives which version does what (needed by Sam and Relay).",
    "review": true,
+   "cast": [
+    "ana",
+    "leo",
+    "sam",
+    "relay"
+   ],
    "pool": "transitions",
    "moral": "A change is finished when the people who depend on it have crossed over.",
    "level": 3,
@@ -8435,6 +10409,12 @@ window.UDXFABLES_BANK = {
    "answer": 0,
    "explanation": "It gives a worked example (needed by Leo).",
    "review": false,
+   "cast": [
+    "ana",
+    "leo",
+    "sam",
+    "relay"
+   ],
    "pool": "transitions",
    "moral": "A change is finished when the people who depend on it have crossed over.",
    "level": 3,
@@ -8468,6 +10448,12 @@ window.UDXFABLES_BANK = {
    "answer": 1,
    "explanation": "It gives a way to run without answering questions (needed by Relay).",
    "review": true,
+   "cast": [
+    "ana",
+    "leo",
+    "sam",
+    "relay"
+   ],
    "pool": "transitions",
    "moral": "A change is finished when the people who depend on it have crossed over.",
    "level": 3,
@@ -8501,6 +10487,12 @@ window.UDXFABLES_BANK = {
    "answer": 3,
    "explanation": "It meets no one's need in the cast. It may be pleasant, but nobody here was stuck without it.",
    "review": false,
+   "cast": [
+    "ana",
+    "leo",
+    "sam",
+    "relay"
+   ],
    "pool": "transitions",
    "moral": "A change is finished when the people who depend on it have crossed over.",
    "level": 3,
@@ -8534,6 +10526,12 @@ window.UDXFABLES_BANK = {
    "answer": 0,
    "explanation": "It gives what to have before starting (needed by Ana).",
    "review": false,
+   "cast": [
+    "ana",
+    "leo",
+    "sam",
+    "relay"
+   ],
    "pool": "transitions",
    "moral": "A change is finished when the people who depend on it have crossed over.",
    "level": 3,
@@ -8567,6 +10565,12 @@ window.UDXFABLES_BANK = {
    "answer": 1,
    "explanation": "It gives output a program can read (needed by Relay).",
    "review": true,
+   "cast": [
+    "ana",
+    "leo",
+    "sam",
+    "relay"
+   ],
    "pool": "transitions",
    "moral": "A change is finished when the people who depend on it have crossed over.",
    "level": 3,
@@ -9185,6 +11189,12 @@ window.UDXFABLES_BANK = {
    "answer": 0,
    "explanation": "It gives plain words, with any jargon explained (needed by Ana).",
    "review": false,
+   "cast": [
+    "ana",
+    "leo",
+    "sam",
+    "relay"
+   ],
    "pool": "community",
    "moral": "A community is only as open as its first instructions.",
    "level": 3,
@@ -9218,6 +11228,12 @@ window.UDXFABLES_BANK = {
    "answer": 0,
    "explanation": "It gives a worked example (needed by Leo).",
    "review": false,
+   "cast": [
+    "ana",
+    "leo",
+    "sam",
+    "relay"
+   ],
    "pool": "community",
    "moral": "A community is only as open as its first instructions.",
    "level": 3,
@@ -9251,6 +11267,12 @@ window.UDXFABLES_BANK = {
    "answer": 1,
    "explanation": "It gives a way to run without answering questions (needed by Relay).",
    "review": true,
+   "cast": [
+    "ana",
+    "leo",
+    "sam",
+    "relay"
+   ],
    "pool": "community",
    "moral": "A community is only as open as its first instructions.",
    "level": 3,
@@ -9284,6 +11306,12 @@ window.UDXFABLES_BANK = {
    "answer": 3,
    "explanation": "It meets no one's need in the cast. It may be pleasant, but nobody here was stuck without it.",
    "review": false,
+   "cast": [
+    "ana",
+    "leo",
+    "sam",
+    "relay"
+   ],
    "pool": "community",
    "moral": "A community is only as open as its first instructions.",
    "level": 3,
@@ -9317,6 +11345,12 @@ window.UDXFABLES_BANK = {
    "answer": 2,
    "explanation": "It gives which version does what (needed by Sam and Relay).",
    "review": true,
+   "cast": [
+    "ana",
+    "leo",
+    "sam",
+    "relay"
+   ],
    "pool": "community",
    "moral": "A community is only as open as its first instructions.",
    "level": 3,
@@ -9350,6 +11384,12 @@ window.UDXFABLES_BANK = {
    "answer": 2,
    "explanation": "It gives a next step after an error (needed by Ana and Leo and Relay).",
    "review": true,
+   "cast": [
+    "ana",
+    "leo",
+    "sam",
+    "relay"
+   ],
    "pool": "community",
    "moral": "A community is only as open as its first instructions.",
    "level": 3,
@@ -9723,6 +11763,767 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 97,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0098",
+   "kind": "better",
+   "source": "chart-words",
+   "label": "Pick one",
+   "concept": "accessibility",
+   "persona": {
+    "id": "noor",
+    "name": "Noor",
+    "who": "a data analyst who uses a screen reader",
+    "kind": "human",
+    "role": "user",
+    "level": "weekly user",
+    "goal": "Check this week’s results before the team meeting.",
+    "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Results page",
+   "situation": "Two ways to publish the same chart.",
+   "prompt": "Which version works better for Noor?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "[picture: flux.png, described as “Flux by day: 8.1 on Monday,\nfalling to 3.4 on Friday”]",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "[picture: flux.png]",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Noor needs a text label on every control and picture. Version B: The picture has no description, so a screen reader has nothing to say.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Say what the picture says.",
+   "level": 2,
+   "difficulty": 2,
+   "serial": 98,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0099",
+   "kind": "better",
+   "source": "menu-size",
+   "label": "Pick one",
+   "concept": "accessibility",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Menu",
+   "situation": "Two versions of the main menu.",
+   "prompt": "Which version works better for Leo?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Open, Fit, Plot, More…",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "New, Open, Convert, Merge, Fit, Plot, Export, Import, Sync, Clean,\nReplay, Diff, Share, Lock, Tag, Split, Audit, Report",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Leo needs a few choices at a time. Version B: Eighteen choices at once, with nothing to say which matter.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Choices cost attention.",
+   "level": 2,
+   "difficulty": 2,
+   "serial": 99,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0100",
+   "kind": "better",
+   "source": "shortcut-keys",
+   "label": "Pick one",
+   "concept": "accessibility",
+   "persona": {
+    "id": "noor",
+    "name": "Noor",
+    "who": "a data analyst who uses a screen reader",
+    "kind": "human",
+    "role": "user",
+    "level": "weekly user",
+    "goal": "Check this week’s results before the team meeting.",
+    "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Documentation",
+   "situation": "Two ways to let people mark a row to skip.",
+   "prompt": "Which version works better for Noor?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Move to the row and press S. (Or right-click it and choose Skip.)",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "Right-click the row with the mouse, then click Skip.",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Noor needs a way that does not need a mouse. Version B: It can only be done with a mouse.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Give every action a key.",
+   "level": 2,
+   "difficulty": 2,
+   "serial": 100,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0101",
+   "kind": "better",
+   "source": "setup-steps",
+   "label": "Pick one",
+   "concept": "accessibility",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "first-run",
+   "artifactKind": "First run",
+   "situation": "Two ways to set up a new project.",
+   "prompt": "Which version works better for Ana?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Where is your data? (You can change everything else later.)",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "Choose your engine, precision, cache, theme, units, locale, backend,\nscheduler, solver and color map to begin:",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Ana needs plain words, with any jargon explained and a few choices at a time. Version B: Ten choices before anything has happened. Most of the words mean nothing to a newcomer.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Start with one thing.",
+   "level": 2,
+   "difficulty": 2,
+   "serial": 101,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0102",
+   "kind": "better",
+   "source": "report-first",
+   "label": "Pick one",
+   "concept": "accessibility",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Email report",
+   "situation": "Two ways to begin the weekly email.",
+   "prompt": "Which version works better for Leo?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Alert: two sensors failed on Tuesday.\n[...]\nYou get this email because you are on the list.",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "You get this email because you are on the list. To leave, see below.\nThis list is run by the data group. [...]\nAlert: two sensors failed on Tuesday.",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Leo needs the most important thing first. Version B: The alert comes after everything else.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "What is heard first matters most.",
+   "level": 2,
+   "difficulty": 2,
+   "serial": 102,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0103",
+   "kind": "better",
+   "source": "report-first",
+   "label": "Pick one",
+   "concept": "accessibility",
+   "persona": {
+    "id": "noor",
+    "name": "Noor",
+    "who": "a data analyst who uses a screen reader",
+    "kind": "human",
+    "role": "user",
+    "level": "weekly user",
+    "goal": "Check this week’s results before the team meeting.",
+    "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Email report",
+   "situation": "Two ways to begin the weekly email.",
+   "prompt": "Which version works better for Noor?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "You get this email because you are on the list. To leave, see below.\nThis list is run by the data group. [...]\nAlert: two sensors failed on Tuesday.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "Alert: two sensors failed on Tuesday.\n[...]\nYou get this email because you are on the list.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Noor needs the most important thing first. Version A: The alert comes after everything else.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "What is heard first matters most.",
+   "level": 2,
+   "difficulty": 2,
+   "serial": 103,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0104",
+   "kind": "better",
+   "source": "status-words",
+   "label": "Pick one",
+   "concept": "agent",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Status page",
+   "situation": "Two ways to show which steps finished.",
+   "prompt": "Which version works better for Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "ingest: done   clean: done   fit: FAILED",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "ingest ●   clean ●   fit ●   (green is done, red is failed)",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Relay needs meaning in words, not color, symbols or layout. Version B: The answer is only in the colors of the dots.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Color can help; it can’t be the only one talking.",
+   "level": 2,
+   "difficulty": 2,
+   "serial": 104,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0105",
+   "kind": "serves",
+   "source": "ac-describe",
+   "label": "Who gains",
+   "concept": "agent",
+   "stage": "daily-use",
+   "change": "Write a description for every chart in the weekly report.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Noor, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 2,
+   "explanation": "It gives a text label on every control and picture (needed by Noor and Relay).",
+   "review": true,
+   "cast": [
+    "ana",
+    "leo",
+    "noor",
+    "sam",
+    "relay"
+   ],
+   "pool": "accessibility",
+   "moral": "If it can only be seen, some people can’t use it.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 105,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0106",
+   "kind": "serves",
+   "source": "ac-keys",
+   "label": "Who gains",
+   "concept": "agent",
+   "stage": "daily-use",
+   "change": "Make every menu item reachable with the Tab and Enter keys.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Noor, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 2,
+   "explanation": "It gives a way that does not need a mouse (needed by Noor and Relay).",
+   "review": true,
+   "cast": [
+    "ana",
+    "leo",
+    "noor",
+    "sam",
+    "relay"
+   ],
+   "pool": "accessibility",
+   "moral": "If it can only be seen, some people can’t use it.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 106,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0107",
+   "kind": "serves",
+   "source": "ac-fewer",
+   "label": "Who gains",
+   "concept": "accessibility",
+   "stage": "daily-use",
+   "change": "Show three choices first, and put the rest under “More”.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Noor, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 0,
+   "explanation": "It gives a few choices at a time (needed by Ana and Leo).",
+   "review": true,
+   "cast": [
+    "ana",
+    "leo",
+    "noor",
+    "sam",
+    "relay"
+   ],
+   "pool": "accessibility",
+   "moral": "If it can only be seen, some people can’t use it.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 107,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0108",
+   "kind": "serves",
+   "source": "ac-confetti",
+   "label": "Who gains",
+   "concept": "accessibility",
+   "stage": "daily-use",
+   "change": "Celebrate each finished run with falling confetti.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Noor, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 3,
+   "explanation": "It meets no one's need in the cast. It may be pleasant, but nobody here was stuck without it.",
+   "review": true,
+   "cast": [
+    "ana",
+    "leo",
+    "noor",
+    "sam",
+    "relay"
+   ],
+   "pool": "accessibility",
+   "moral": "If it can only be seen, some people can’t use it.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 108,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0109",
+   "kind": "serves",
+   "source": "ac-words",
+   "label": "Who gains",
+   "concept": "agent",
+   "stage": "daily-use",
+   "change": "Write “failed” beside every red dot.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Noor, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 2,
+   "explanation": "It gives meaning in words, not color, symbols or layout (needed by Noor and Relay).",
+   "review": true,
+   "cast": [
+    "ana",
+    "leo",
+    "noor",
+    "sam",
+    "relay"
+   ],
+   "pool": "accessibility",
+   "moral": "If it can only be seen, some people can’t use it.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 109,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0110",
+   "kind": "serves",
+   "source": "ac-unattended",
+   "label": "Who gains",
+   "concept": "agent",
+   "stage": "daily-use",
+   "change": "Let every window be skipped with a setting.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Noor, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 1,
+   "explanation": "It gives a way to run without answering questions (needed by Relay).",
+   "review": true,
+   "cast": [
+    "ana",
+    "leo",
+    "noor",
+    "sam",
+    "relay"
+   ],
+   "pool": "accessibility",
+   "moral": "If it can only be seen, some people can’t use it.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 110,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0111",
+   "kind": "failure",
+   "source": "plot-editor",
+   "label": "Tap it",
+   "concept": "accessibility",
+   "persona": {
+    "id": "noor",
+    "name": "Noor",
+    "who": "a data analyst who uses a screen reader",
+    "kind": "human",
+    "role": "user",
+    "level": "weekly user",
+    "goal": "Check this week’s results before the team meeting.",
+    "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Plot editor",
+   "prompt": "Tap the part that lets Noor down.",
+   "choices": [
+    {
+     "label": "Edit your plot"
+    },
+    {
+     "label": "To move a label, drag it with the mouse. There is no other way."
+    },
+    {
+     "label": "For the house style, set it up as you normally would."
+    },
+    {
+     "label": "The file format of a saved plot: see the code."
+    },
+    {
+     "label": "Saved plots are kept next to the data."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Noor needs a way that does not need a mouse. Without a mouse, a label cannot be moved at all. The part “For the house style, set it up as you normally would.” doesn't trouble Noor, though it would let Leo down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Not everyone holds a mouse.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 111,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0112",
+   "kind": "failure",
+   "source": "sensor-list",
+   "label": "Tap it",
+   "concept": "accessibility",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Sensor list",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "Sensors"
+    },
+    {
+     "label": "All 900 sensors are listed at once, with every reading from today."
+    },
+    {
+     "label": "Positions use the customary coordinates."
+    },
+    {
+     "label": "The list is sent to programs as loose prose."
+    },
+    {
+     "label": "Press R to refresh."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs a few choices at a time. Nine hundred lists of readings, when a reader wants one region. The part “Positions use the customary coordinates.” doesn't trouble Ana, though it would let Sam down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Start small, and let people ask for more.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 112,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0113",
+   "kind": "failure",
+   "source": "lesson-pages",
+   "label": "Tap it",
+   "concept": "agent",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "first-run",
+   "artifactKind": "Tutorial",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "Learn tidyrun in an hour"
+    },
+    {
+     "label": "Page 1 introduces all nine commands and their options together."
+    },
+    {
+     "label": "What each command returns is left as an exercise."
+    },
+    {
+     "label": "Each page waits for a quiz answer before the next one loads."
+    },
+    {
+     "label": "The whole text can be read from the keyboard."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Relay needs a way to run without answering questions. An agent reading the tutorial for its user stops at the first quiz. The part “Page 1 introduces all nine commands and their options together.” doesn't trouble Relay, though it would let Ana and Leo down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Teach one thing, then the next.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 113,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0114",
+   "kind": "failure",
+   "source": "recover-window",
+   "label": "Tap it",
+   "concept": "agent",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Error message",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "Saving failed: the disk is full. Free some space and save again."
+    },
+    {
+     "label": "Or choose one of the fourteen ways to recover listed here."
+    },
+    {
+     "label": "Recovered files use the usual naming."
+    },
+    {
+     "label": "Nothing else runs until someone answers this message."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Relay needs a way to run without answering questions. With nobody there, it waits forever. The part “Or choose one of the fourteen ways to recover listed here.” doesn't trouble Relay, though it would let Ana and Leo down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "When things go wrong, offer one good way out.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 114,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0115",
+   "kind": "failure",
+   "source": "help-booking",
+   "label": "Tap it",
+   "concept": "agent",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "get-help",
+   "artifactKind": "Booking page",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "Book a help session"
+    },
+    {
+     "label": "First choose a helper from 58, by reading their profiles."
+    },
+    {
+     "label": "To ask about an earlier analysis, name it as you did then."
+    },
+    {
+     "label": "Booking asks you to confirm twice."
+    },
+    {
+     "label": "Sessions last 20 minutes."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Relay needs a way to run without answering questions. An agent booking for its user can't confirm. The part “First choose a helper from 58, by reading their profiles.” doesn't trouble Relay, though it would let Ana and Leo down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Make the simple request simple.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 115,
    "maxAttempts": 2
   }
  ]

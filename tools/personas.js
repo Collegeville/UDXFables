@@ -25,6 +25,9 @@ const NEEDS = {
   machine: { label: 'output a program can read' },
   'no-prompt': { label: 'a way to run without answering questions' },
   'not-visual': { label: 'meaning in words, not color, symbols or layout' },
+  labels: { label: 'a text label on every control and picture' },
+  keyboard: { label: 'a way that does not need a mouse' },
+  'one-thing': { label: 'a few choices at a time' },
 };
 
 const PERSONAS = {
@@ -34,7 +37,7 @@ const PERSONAS = {
     kind: 'human', role: 'user', level: 'first-timer',
     goal: "Get the tool running today for her advisor's project.",
     constraints: "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet.",
-    needs: ['plain', 'prereq', 'copyable', 'first-success', 'next-step', 'upfront'],
+    needs: ['plain', 'prereq', 'copyable', 'first-success', 'next-step', 'upfront', 'one-thing'],
   },
   leo: {
     name: 'Leo',
@@ -42,7 +45,7 @@ const PERSONAS = {
     kind: 'human', role: 'user', level: 'occasional visitor',
     goal: "Rerun last spring's analysis on new data.",
     constraints: 'Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer.',
-    needs: ['example', 'stable', 'next-step', 'upfront'],
+    needs: ['example', 'stable', 'next-step', 'upfront', 'one-thing'],
   },
   sam: {
     name: 'Sam',
@@ -58,7 +61,15 @@ const PERSONAS = {
     kind: 'agent', role: 'user', level: 'daily power user',
     goal: 'Run the tool for its user and report what happened.',
     constraints: "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down.",
-    needs: ['machine', 'no-prompt', 'not-visual', 'next-step', 'cause', 'stable', 'version'],
+    needs: ['machine', 'no-prompt', 'not-visual', 'next-step', 'cause', 'stable', 'version', 'labels', 'keyboard'],
+  },
+  noor: {
+    name: 'Noor',
+    who: 'a data analyst who uses a screen reader',
+    kind: 'human', role: 'user', level: 'weekly user',
+    goal: 'Check this week’s results before the team meeting.',
+    constraints: 'Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too.',
+    needs: ['not-visual', 'labels', 'keyboard', 'upfront'],
   },
 };
 

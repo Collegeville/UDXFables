@@ -33,8 +33,10 @@
   }
 
   // The whole cast, folded away, for questions about more than one persona.
-  const castList = () => el('details', { class: 'ux-cast' }, el('summary', {}, 'The cast'),
-    el('ul', {}, BANK.cast.map((p) => el('li', {}, el('strong', {}, `${p.name}, ${p.who}. `), `${p.goal} ${p.constraints}`))));
+  // Questions made before Noor joined the cast are about the first four.
+  const FIRST_CAST = ['ana', 'leo', 'sam', 'relay'];
+  const castList = (q) => el('details', { class: 'ux-cast' }, el('summary', {}, 'The cast'),
+    el('ul', {}, BANK.cast.filter((p) => (q.cast ?? FIRST_CAST).includes(p.id)).map((p) => el('li', {}, el('strong', {}, `${p.name}, ${p.who}. `), `${p.goal} ${p.constraints}`))));
 
   const meta = (q) => el('p', { class: 'ux-meta' },
     el('span', { class: 'ux-stage' }, STAGES[q.stage] ?? q.stage), q.artifactKind ? ` · ${q.artifactKind}` : '');
@@ -69,7 +71,7 @@
           button(q, play, i, [el('span', { class: 'ux-name' }, `${c.persona.name}, ${c.persona.who}`), el('span', { class: 'ux-small' }, c.persona.constraints)], c.label))))];
     },
     serves(q, play) {
-      return [meta(q), el('p', { class: 'ux-change' }, q.change), el('p', { class: 'ux-prompt' }, q.prompt), castList(),
+      return [meta(q), el('p', { class: 'ux-change' }, q.change), el('p', { class: 'ux-prompt' }, q.prompt), castList(q),
         el('ul', { class: 'ux-options ux-grid' }, q.choices.map((c, i) => el('li', {}, button(q, play, i, el('span', {}, c.label), c.label))))];
     },
   };
@@ -95,6 +97,7 @@
         agent: 'Agent needs',
         transitions: 'Upgrades and transitions',
         community: 'Community and support',
+        accessibility: 'Access and attention',
       },
       help: `
         <h2>How to play</h2>

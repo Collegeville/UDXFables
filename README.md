@@ -19,7 +19,7 @@ Each puzzle shows a journey stage: Discover, Install, First run, Daily use, Get 
 
 ## The cast
 
-`tools/personas.js` holds the persona library: four fictional personas, each with a goal, constraints and a list of needs.
+`tools/personas.js` holds the persona library: fictional personas, each with a goal, constraints and a list of needs.
 
 - **Ana**, a first-year grad student: a person, a user, a first-timer.
 - **Leo**, a lab scientist: a person, a user, an occasional visitor.
@@ -38,10 +38,11 @@ So the answers are only as good as the persona model. Puzzles that involve the a
 
 `node tools/build-bank.js` (under a second) writes `puzzles/bank.js`. The first edition is four weeks of daily puzzles (28 days, 36 questions) from 2026-11-23, and 60 Unlimited questions across six concepts: know your persona, clarity and order, errors that help, first contact, consistency, and agent needs. No artifact appears twice in a week. Tool names (gridmerge, specfit, ...) are fictional.
 
-Later material comes in **pools**, one file each in `tools/pools/` and listed in `tools/pools/index.js`. A pool is drawn only from its own artifacts and adds four weeks of daily puzzles after the ones before it, plus Unlimited puzzles at the end of that list, so adding a pool never changes an earlier puzzle (`test/fixtures/bank-v1.json` pins the first edition). Within a pool no question is asked twice, and no two people are asked about the same flaw in an artifact. Pools so far:
+Later material comes in **pools**, one file each in `tools/pools/` and listed in `tools/pools/index.js`. A pool is drawn only from its own artifacts and adds four weeks of daily puzzles after the ones before it, plus Unlimited puzzles at the end of that list, so adding a pool never changes an earlier puzzle (`test/fixtures/bank-v1.json` pins the first edition). Within a pool no question is asked twice, and no flaw in an artifact is asked about twice. Pools so far:
 
 1. **Transitions:** upgrades, migrations and deprecations.
 2. **Community:** asking for help, answering, reporting a problem, contributing.
+3. **Accessibility:** pictures and controls without labels, mouse-only actions, meaning carried by color, and too many choices at once. Adds **Noor**, a data analyst who uses a screen reader, to the cast; earlier puzzles keep the cast they were made with. The whole pool is marked for review.
 
 ## Phases
 

@@ -34,10 +34,10 @@ test('every artifact has its own key', () => {
   assert.equal(new Set(keys).size, keys.length);
 });
 
-test('a pool asks each question once across its weeks, and no two people about the same flaw', () => {
+test('a pool asks each question once across its weeks, and no flaw twice', () => {
   for (const pool of POOLS) {
     const asked = [...committed.daily, ...committed.unlimited].flatMap((d) => d.parts ?? [d]).filter((q) => q.pool === pool.key && q.kind !== 'serves')
-      .map((q) => `${q.source}|${q.kind === 'failure' ? q.answer : q.persona?.id ?? ''}|${q.persona?.kind === 'agent'}`);
+      .map((q) => `${q.source}|${q.kind === 'failure' ? q.answer : q.persona?.id ?? ''}`);
     assert.equal(new Set(asked).size, asked.length, pool.key);
   }
 });
@@ -50,7 +50,7 @@ test('every pool contributes whole weeks', () => {
 });
 
 test('every need belongs to someone in the cast, and needs split people from the agent', () => {
-  for (const n of Object.keys(NEEDS)) assert.ok(sideOf(n), n);
+  for (const n of Object.keys(NEEDS)) assert.ok(sideOf(n, Object.keys(PERSONAS)), n);
   assert.equal(sideOf('machine'), 'agent');
   assert.equal(sideOf('plain'), 'human');
   assert.equal(sideOf('next-step'), 'both');
