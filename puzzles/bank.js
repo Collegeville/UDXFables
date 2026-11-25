@@ -3723,6 +3723,1899 @@ window.UDXFABLES_BANK = {
    "date": "2027-01-17",
    "level": "capstone",
    "serial": 56
+  },
+  {
+   "id": "ux-d-0057",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-01-18",
+   "level": 1,
+   "serial": 57,
+   "kind": "who",
+   "source": "issue-json",
+   "label": "Who",
+   "stage": "get-help",
+   "artifactKind": "Issue tracker output",
+   "text": "$ tracealign issue 214 --json\n{\"state\": \"closed\", \"fixed_in\": \"2.7\", \"priority\": \"high\",\n \"cause\": \"unnamed last column is dropped\",\n \"next\": \"upgrade to 2.7, or name the column\"}",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    },
+    {
+     "label": "Relay",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     }
+    }
+   ],
+   "answer": 2,
+   "explanation": "It fits Relay's needs. Leo gets no example of a file that works. Raw JSON gives Ana nothing she can read easily.",
+   "review": true,
+   "pool": "community",
+   "moral": "Structured answers are for structured readers.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0058",
+   "difficulty": 2.2,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-01-19",
+   "level": 2,
+   "serial": 58,
+   "kind": "better",
+   "source": "forum-top",
+   "label": "Pick one",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "get-help",
+   "artifactKind": "Forum post",
+   "situation": "Two ways a maintainer could announce a problem on the forum.",
+   "prompt": "Which version works better for Ana?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Do not use 2.8: it can overwrite results. Stay on 2.7 or get 2.8.1.\nOther news this month: two new maintainers. [...]",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "Hello everyone! It has been a busy month. We met in person, welcomed\ntwo new maintainers, and redesigned our stickers. [...]\nPlease do not use 2.8: it can overwrite results.",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Ana needs the most important thing first. Version B: The warning that matters comes last, after the news.",
+   "review": false,
+   "pool": "community",
+   "moral": "Lead with what people must do.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0059",
+   "difficulty": 3.2,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-01-20",
+   "level": 3,
+   "serial": 59,
+   "kind": "failure",
+   "source": "faq-empty",
+   "label": "Tap it",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "get-help",
+   "artifactKind": "Frequently asked question",
+   "prompt": "Tap the part that lets Leo down.",
+   "choices": [
+    {
+     "label": "Why is my plot empty?"
+    },
+    {
+     "label": "Usually because the mask is all-true."
+    },
+    {
+     "label": "Compare your settings with those of a run that worked."
+    },
+    {
+     "label": "Still stuck? The send-file tool asks six questions, then sends us your file."
+    },
+    {
+     "label": "Empty plots are never saved over good ones."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Leo needs a worked example. A returning user would need one such comparison shown. The part “Usually because the mask is all-true.” doesn't trouble Leo, though it would let Ana down.",
+   "review": false,
+   "pool": "community",
+   "moral": "A good FAQ answers the question in the asker’s words.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0060",
+   "difficulty": 4.2,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-01-21",
+   "level": 4,
+   "serial": 60,
+   "kind": "failure",
+   "source": "first-issue",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "contribute",
+   "artifactKind": "Good first issue",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Good first issue: make load faster for small files"
+    },
+    {
+     "label": "You’ll want the profiling extras installed."
+    },
+    {
+     "label": "It should keep doing what the old loader did."
+    },
+    {
+     "label": "To claim it, click the squares that show a telescope."
+    },
+    {
+     "label": "Ask anything in the issue itself."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. What exactly did it do? Without types and return values there is nothing to keep to. The part “You’ll want the profiling extras installed.” doesn't trouble Sam, though it would let Ana down.",
+   "review": false,
+   "pool": "community",
+   "moral": "A “good first issue” is one a first-timer can start.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0061",
+   "difficulty": 5.2,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-01-22",
+   "level": 5,
+   "serial": 61,
+   "kind": "failure",
+   "source": "review-bot",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "contribute",
+   "artifactKind": "Review comment",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "Automatic review of change 88"
+    },
+    {
+     "label": "Style: E501, W605"
+    },
+    {
+     "label": "Interface: a public function changed."
+    },
+    {
+     "label": "Overall: 🙂 🙂 🙁"
+    },
+    {
+     "label": "To run this again: datapack check 88"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained. Codes without words tell a first contributor nothing about what to change. The part “Interface: a public function changed.” doesn't trouble Ana, though it would let Sam down.",
+   "review": false,
+   "pool": "community",
+   "moral": "Feedback that cannot be acted on is only a verdict.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0062",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-01-23",
+   "level": 6,
+   "serial": 62,
+   "kind": "failure",
+   "source": "issue-form",
+   "label": "Tap it",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "get-help",
+   "artifactKind": "Problem report form",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "## Report a problem with tidyrun"
+    },
+    {
+     "label": "Attach a minimal reproducer and a backtrace."
+    },
+    {
+     "label": "Set the severity on our usual scale."
+    },
+    {
+     "label": "Drag a picture of your screen onto the dotted box."
+    },
+    {
+     "label": "A maintainer replies within a week."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Relay needs meaning in words, not color, symbols or layout. An agent has text to report, not a screen to photograph or a box to drag to. The part “Attach a minimal reproducer and a backtrace.” doesn't trouble Relay, though it would let Ana down.",
+   "review": true,
+   "pool": "community",
+   "moral": "Ask for what you need in words the reporter knows.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0063",
+   "parts": [
+    {
+     "id": "ux-d-0063a",
+     "kind": "failure",
+     "source": "issue-page",
+     "label": "Tap it",
+     "concept": "community",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     },
+     "stage": "get-help",
+     "artifactKind": "Issue page",
+     "prompt": "Tap the part that lets Ana down.",
+     "choices": [
+      {
+       "label": "Issue 214: fit gives different results each time"
+      },
+      {
+       "label": "State: triaged, won’t-fix, upstream"
+      },
+      {
+       "label": "Affects: fit, with some inputs"
+      },
+      {
+       "label": "Priority: see the color of the card"
+      },
+      {
+       "label": "Opened 12 May. Last reply 14 May."
+      }
+     ],
+     "answer": 1,
+     "explanation": "Ana needs plain words, with any jargon explained. The person who reported it can't tell whether anyone is going to fix it. The part “Affects: fit, with some inputs” doesn't trouble Ana, though it would let Sam down.",
+     "review": false,
+     "pool": "community",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0063b",
+     "kind": "failure",
+     "source": "issue-page",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "get-help",
+     "artifactKind": "Issue page",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "Issue 214: fit gives different results each time"
+      },
+      {
+       "label": "State: triaged, won’t-fix, upstream"
+      },
+      {
+       "label": "Affects: fit, with some inputs"
+      },
+      {
+       "label": "Priority: see the color of the card"
+      },
+      {
+       "label": "Opened 12 May. Last reply 14 May."
+      }
+     ],
+     "answer": 3,
+     "explanation": "Relay needs meaning in words, not color, symbols or layout. An agent sorting issues cannot see the color of a card. The part “State: triaged, won’t-fix, upstream” doesn't trouble Relay, though it would let Ana down.",
+     "review": true,
+     "pool": "community",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0063c",
+     "kind": "serves",
+     "source": "issue-page#fix3",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "get-help",
+     "change": "A fix for Relay's problem: Write it: priority: high.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 1,
+     "explanation": "It gives meaning in words, not color, symbols or layout (needed by Relay).",
+     "review": true,
+     "artifactKind": "Issue page",
+     "pool": "community",
+     "moral": "Status should say what it means for the person waiting.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "community",
+   "capstone": true,
+   "date": "2027-01-24",
+   "level": "capstone",
+   "serial": 63
+  },
+  {
+   "id": "ux-d-0064",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-01-25",
+   "level": 1,
+   "serial": 64,
+   "kind": "who",
+   "source": "reader-spec",
+   "label": "Who",
+   "stage": "contribute",
+   "artifactKind": "Contributing guide",
+   "text": "Readers (since 2.4)\n  read(path: str, strict: bool = True) -> Table\n  can_read(path: str) -> bool\n  Raise FormatError(line: int, reason: str) when a file is not recognized.\n  Names are stable until 4.0.",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Relay",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "It fits Relay's needs. No worked example for Leo to follow. Signatures and error types are jargon to Ana.",
+   "review": true,
+   "pool": "community",
+   "moral": "A specification speaks clearly to those who need one.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0065",
+   "difficulty": 2.2,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-01-26",
+   "level": 2,
+   "serial": 65,
+   "kind": "better",
+   "source": "known-problems",
+   "label": "Pick one",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "get-help",
+   "artifactKind": "Known problems",
+   "situation": "Two lists of known problems.",
+   "prompt": "Which version works better for Sam?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "- fit can be slow.\n- merge sometimes loses a column.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "- fit is slow in 2.5 and 2.6; fixed in 2.7.\n- merge loses unnamed columns up to 2.6; fixed in 2.7.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Sam needs which version does what. Version A: It doesn't say which releases have these problems, or whether any is fixed.",
+   "review": false,
+   "pool": "community",
+   "moral": "A known problem needs a known version.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0066",
+   "difficulty": 3.2,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-01-27",
+   "level": 3,
+   "serial": 66,
+   "kind": "failure",
+   "source": "where-to-ask",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "get-help",
+   "artifactKind": "Support page",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "# Where to ask"
+    },
+    {
+     "label": "Ping the on-call triager on the community bridge."
+    },
+    {
+     "label": "Questions about a past analysis: phrase them as others have."
+    },
+    {
+     "label": "For live help, click the blue bubble at the bottom right."
+    },
+    {
+     "label": "Most questions are answered within two days."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained. A newcomer knows neither who a “triager” is nor what a “bridge” is. The part “Questions about a past analysis: phrase them as others have.” doesn't trouble Ana, though it would let Leo down.",
+   "review": false,
+   "pool": "community",
+   "moral": "Help that needs insider words only helps insiders.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0067",
+   "difficulty": 4.2,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-01-28",
+   "level": 4,
+   "serial": 67,
+   "kind": "failure",
+   "source": "list-digest",
+   "label": "Tap it",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "get-help",
+   "artifactKind": "Mailing list digest",
+   "prompt": "Tap the part that lets Leo down.",
+   "choices": [
+    {
+     "label": "logsift users: this week on the list"
+    },
+    {
+     "label": "1. ABI bump lands in the spack recipe"
+    },
+    {
+     "label": "2. How do I rerun last year’s fit? (Solved, thanks!)"
+    },
+    {
+     "label": "3. Results of the poll: see the pie chart"
+    },
+    {
+     "label": "To leave the list, reply with the word STOP."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Leo needs a worked example. Exactly the question a returning user has, with the answer left out. The part “1. ABI bump lands in the spack recipe” doesn't trouble Leo, though it would let Ana down.",
+   "review": false,
+   "pool": "community",
+   "moral": "“Solved, thanks!” solves it for one person.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0068",
+   "difficulty": 5.2,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-01-29",
+   "level": 5,
+   "serial": 68,
+   "kind": "failure",
+   "source": "forum-answer",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "get-help",
+   "artifactKind": "Forum answer",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Question: merge drops my last column. What can I do?"
+    },
+    {
+     "label": "Answer: rebuild from HEAD with the trailing-delim patch."
+    },
+    {
+     "label": "Or use the option that changes how columns are read."
+    },
+    {
+     "label": "Then press OK in the window that asks if it is fixed."
+    },
+    {
+     "label": "The fix reached everyone in release 2.7."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. Which option, with what values and default? A developer needs its exact form. The part “Answer: rebuild from HEAD with the trailing-delim patch.” doesn't trouble Sam, though it would let Ana down.",
+   "review": false,
+   "pool": "community",
+   "moral": "An answer is written for the person who asked, and everyone after.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0069",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-01-30",
+   "level": 6,
+   "serial": 69,
+   "kind": "better",
+   "source": "report-command",
+   "label": "Pick one",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "get-help",
+   "artifactKind": "Problem report",
+   "situation": "Two ways to send a problem report.",
+   "prompt": "Which version works better for Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "$ gridmerge report\nWhat were you doing? >\nHow bad is it (1-5)? >",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "$ gridmerge report --about \"merge lost a column\" --severity 2\nSent as issue 231.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Relay needs a way to run without answering questions. Version A: It asks questions, so a report cannot be sent unattended.",
+   "review": true,
+   "pool": "community",
+   "moral": "Make reporting something a script can do.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0070",
+   "parts": [
+    {
+     "id": "ux-d-0070a",
+     "kind": "failure",
+     "source": "contribute-setup",
+     "label": "Tap it",
+     "concept": "community",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     },
+     "stage": "contribute",
+     "artifactKind": "Contributing guide",
+     "prompt": "Tap the part that lets Sam down.",
+     "choices": [
+      {
+       "label": "1. Make your own copy of the repository."
+      },
+      {
+       "label": "2. With the developer tools in place, run the tests."
+      },
+      {
+       "label": "3. New file formats must match the existing reader interface."
+      },
+      {
+       "label": "4. Pick a reviewer when the script asks."
+      },
+      {
+       "label": "5. Open a pull request against main."
+      }
+     ],
+     "answer": 2,
+     "explanation": "Sam needs exact details: types, defaults, return values. The interface is not given: no function names, types or return values to write against. The part “2. With the developer tools in place, run the tests.” doesn't trouble Sam, though it would let Ana down.",
+     "review": false,
+     "pool": "community",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0070b",
+     "kind": "failure",
+     "source": "contribute-setup",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "contribute",
+     "artifactKind": "Contributing guide",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "1. Make your own copy of the repository."
+      },
+      {
+       "label": "2. With the developer tools in place, run the tests."
+      },
+      {
+       "label": "3. New file formats must match the existing reader interface."
+      },
+      {
+       "label": "4. Pick a reviewer when the script asks."
+      },
+      {
+       "label": "5. Open a pull request against main."
+      }
+     ],
+     "answer": 3,
+     "explanation": "Relay needs a way to run without answering questions. An agent preparing the change cannot pick from a question. The part “2. With the developer tools in place, run the tests.” doesn't trouble Relay, though it would let Ana down.",
+     "review": true,
+     "pool": "community",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0070c",
+     "kind": "serves",
+     "source": "contribute-setup#fix3",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "contribute",
+     "change": "A fix for Relay's problem: Take the reviewer as --reviewer NAME, and choose one automatically without it.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 1,
+     "explanation": "It gives a way to run without answering questions (needed by Relay).",
+     "review": true,
+     "artifactKind": "Contributing guide",
+     "pool": "community",
+     "moral": "The first contribution is mostly setup; write for it.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "community",
+   "capstone": true,
+   "date": "2027-01-31",
+   "level": "capstone",
+   "serial": 70
+  },
+  {
+   "id": "ux-d-0071",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-02-01",
+   "level": 1,
+   "serial": 71,
+   "kind": "who",
+   "source": "recipes",
+   "label": "Who",
+   "stage": "get-help",
+   "artifactKind": "Frequently asked questions",
+   "text": "Common questions, one command each\n  Repeat an old run:      datapack run --from run-2026-03-14\n  See what changed:       datapack diff run-2026-03-14 run-2026-05-02\n  Find a lost result:     datapack runs --all",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Relay",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     }
+    },
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "It fits Relay's needs. Commands without the options, types or defaults Sam needs. Nothing on what must be installed first, so Ana would be stuck.",
+   "review": true,
+   "pool": "community",
+   "moral": "Recipes serve the cook who comes back twice a year.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0072",
+   "difficulty": 2.2,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-02-02",
+   "level": 2,
+   "serial": 72,
+   "kind": "better",
+   "source": "contribute-story",
+   "label": "Pick one",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "contribute",
+   "artifactKind": "Contributing guide",
+   "situation": "Two ways to explain how to add a file format.",
+   "prompt": "Which version works better for Sam?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "We love new formats! Look at how the others are done, use your\njudgment, and we’ll work out the details together in review.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "Add formats/NAME.py with:\n    read(path: str) -> Table\n    can_read(path: str) -> bool\nRaise FormatError if the file is not recognized.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Sam needs exact details: types, defaults, return values. Version A: No names, types or return values to write against.",
+   "review": false,
+   "pool": "community",
+   "moral": "Contributors build against an interface, not an attitude.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0073",
+   "difficulty": 3.2,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-02-03",
+   "level": 3,
+   "serial": 73,
+   "kind": "failure",
+   "source": "forum-answer",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "get-help",
+   "artifactKind": "Forum answer",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "Question: merge drops my last column. What can I do?"
+    },
+    {
+     "label": "Answer: rebuild from HEAD with the trailing-delim patch."
+    },
+    {
+     "label": "Or use the option that changes how columns are read."
+    },
+    {
+     "label": "Then press OK in the window that asks if it is fixed."
+    },
+    {
+     "label": "The fix reached everyone in release 2.7."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. The asker gets jargon and nothing to type. The part “Or use the option that changes how columns are read.” doesn't trouble Ana, though it would let Sam down.",
+   "review": false,
+   "pool": "community",
+   "moral": "An answer is written for the person who asked, and everyone after.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0074",
+   "difficulty": 4.2,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-02-04",
+   "level": 4,
+   "serial": 74,
+   "kind": "failure",
+   "source": "list-digest",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "get-help",
+   "artifactKind": "Mailing list digest",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "logsift users: this week on the list"
+    },
+    {
+     "label": "1. ABI bump lands in the spack recipe"
+    },
+    {
+     "label": "2. How do I rerun last year’s fit? (Solved, thanks!)"
+    },
+    {
+     "label": "3. Results of the poll: see the pie chart"
+    },
+    {
+     "label": "To leave the list, reply with the word STOP."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained. A newcomer can't tell whether this is about them. The part “2. How do I rerun last year’s fit? (Solved, thanks!)” doesn't trouble Ana, though it would let Leo down.",
+   "review": false,
+   "pool": "community",
+   "moral": "“Solved, thanks!” solves it for one person.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0075",
+   "difficulty": 5.2,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-02-05",
+   "level": 5,
+   "serial": 75,
+   "kind": "failure",
+   "source": "review-bot",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "contribute",
+   "artifactKind": "Review comment",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Automatic review of change 88"
+    },
+    {
+     "label": "Style: E501, W605"
+    },
+    {
+     "label": "Interface: a public function changed."
+    },
+    {
+     "label": "Overall: 🙂 🙂 🙁"
+    },
+    {
+     "label": "To run this again: tracealign check 88"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. Which function, from what to what? The developer has to go and find out. The part “Style: E501, W605” doesn't trouble Sam, though it would let Ana down.",
+   "review": false,
+   "pool": "community",
+   "moral": "Feedback that cannot be acted on is only a verdict.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0076",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-02-06",
+   "level": 6,
+   "serial": 76,
+   "kind": "better",
+   "source": "reply-three",
+   "label": "Pick one",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "get-help",
+   "artifactKind": "Support reply",
+   "situation": "Three replies to “merge dropped my last column”.",
+   "prompt": "Which version works better for Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Your file’s last column has no name, and 2.6 drops such columns.\nGive it a name and merge again, or upgrade to 2.7, which keeps it.",
+     "version": 2
+    },
+    {
+     "label": "Version B",
+     "text": "Works for me. Closing this.",
+     "version": 0
+    },
+    {
+     "label": "Version C",
+     "text": "Your file’s last column has no name, and 2.6 drops such columns.",
+     "version": 1
+    }
+   ],
+   "answer": 0,
+   "explanation": "Relay needs a next step after an error and the cause of an error. Version B: It gives no cause. It leaves the person with nothing to try. Version C: It explains the problem but not what to do about it.",
+   "review": true,
+   "pool": "community",
+   "moral": "A reply is finished when the person knows what to do.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0077",
+   "parts": [
+    {
+     "id": "ux-d-0077a",
+     "kind": "failure",
+     "source": "support-reply",
+     "label": "Tap it",
+     "concept": "community",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     },
+     "stage": "get-help",
+     "artifactKind": "Support reply",
+     "prompt": "Tap the part that lets Leo down.",
+     "choices": [
+      {
+       "label": "Thank you for writing. Your ticket number is 5521."
+      },
+      {
+       "label": "Kindly furnish the stderr stream and the lockfile."
+      },
+      {
+       "label": "Meanwhile, rerun it with the settings we use here."
+      },
+      {
+       "label": "To see the rest of this reply, first rate it from 1 to 5."
+      },
+      {
+       "label": "We answer on weekdays."
+      }
+     ],
+     "answer": 2,
+     "explanation": "Leo needs a worked example. The settings are not shown. One command would do for someone who is back after months. The part “Kindly furnish the stderr stream and the lockfile.” doesn't trouble Leo, though it would let Ana down.",
+     "review": false,
+     "pool": "community",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0077b",
+     "kind": "failure",
+     "source": "support-reply",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "get-help",
+     "artifactKind": "Support reply",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "Thank you for writing. Your ticket number is 5521."
+      },
+      {
+       "label": "Kindly furnish the stderr stream and the lockfile."
+      },
+      {
+       "label": "Meanwhile, rerun it with the settings we use here."
+      },
+      {
+       "label": "To see the rest of this reply, first rate it from 1 to 5."
+      },
+      {
+       "label": "We answer on weekdays."
+      }
+     ],
+     "answer": 3,
+     "explanation": "Relay needs a way to run without answering questions. An agent collecting the answer cannot get past the question. The part “Kindly furnish the stderr stream and the lockfile.” doesn't trouble Relay, though it would let Ana down.",
+     "review": true,
+     "pool": "community",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0077c",
+     "kind": "serves",
+     "source": "support-reply#fix3",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "get-help",
+     "change": "A fix for Relay's problem: Show the whole reply, and ask for a rating after it.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 1,
+     "explanation": "It gives a way to run without answering questions (needed by Relay).",
+     "review": true,
+     "artifactKind": "Support reply",
+     "pool": "community",
+     "moral": "Every reply should leave the person able to take the next step.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "community",
+   "capstone": true,
+   "date": "2027-02-07",
+   "level": "capstone",
+   "serial": 77
+  },
+  {
+   "id": "ux-d-0078",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-02-08",
+   "level": 1,
+   "serial": 78,
+   "kind": "who",
+   "source": "ask-steps",
+   "label": "Who",
+   "stage": "get-help",
+   "artifactKind": "Support page",
+   "text": "Getting help\n1. You need a free forum account: sign up at forum.example.org.\n2. Run this; it asks two questions and prints a short summary:\n    cellcount summary\n3. Paste the summary into a new post, and say what you expected.\nExample: “I expected 12 rows in all.csv and got 11.”",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Relay",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "It fits Leo's needs. None of the exact details, such as what the summary contains, that Sam would look for. The summary command asks questions, and Relay can't answer them.",
+   "review": true,
+   "pool": "community",
+   "moral": "Plain steps welcome the people who need help most.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0079",
+   "difficulty": 2.2,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-02-09",
+   "level": 2,
+   "serial": 79,
+   "kind": "better",
+   "source": "faq-answer",
+   "label": "Pick one",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "get-help",
+   "artifactKind": "Frequently asked question",
+   "situation": "Two answers to “How do I repeat an old analysis?”",
+   "prompt": "Which version works better for Leo?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Pass the identifier of the earlier run through the source option.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "List your runs, then repeat one:\n    meshprep runs\n    meshprep run --from run-2026-03-14",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Leo needs a worked example. Version A: It never shows the command.",
+   "review": false,
+   "pool": "community",
+   "moral": "Show it once, and nobody has to ask twice.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0080",
+   "difficulty": 3.2,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-02-10",
+   "level": 3,
+   "serial": 80,
+   "kind": "failure",
+   "source": "issue-page",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "get-help",
+   "artifactKind": "Issue page",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Issue 214: fit gives different results each time"
+    },
+    {
+     "label": "State: triaged, won’t-fix, upstream"
+    },
+    {
+     "label": "Affects: fit, with some inputs"
+    },
+    {
+     "label": "Priority: see the color of the card"
+    },
+    {
+     "label": "Opened 12 May. Last reply 14 May."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. Which inputs? A developer needs the exact condition to work around it. The part “State: triaged, won’t-fix, upstream” doesn't trouble Sam, though it would let Ana down.",
+   "review": false,
+   "pool": "community",
+   "moral": "Status should say what it means for the person waiting.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0081",
+   "difficulty": 4.2,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-02-11",
+   "level": 4,
+   "serial": 81,
+   "kind": "failure",
+   "source": "issue-form",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "get-help",
+   "artifactKind": "Problem report form",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "## Report a problem with cellcount"
+    },
+    {
+     "label": "Attach a minimal reproducer and a backtrace."
+    },
+    {
+     "label": "Set the severity on our usual scale."
+    },
+    {
+     "label": "Drag a picture of your screen onto the dotted box."
+    },
+    {
+     "label": "A maintainer replies within a week."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. The scale is never given. A developer filing this needs its values and what each one means. The part “Attach a minimal reproducer and a backtrace.” doesn't trouble Sam, though it would let Ana down.",
+   "review": false,
+   "pool": "community",
+   "moral": "Ask for what you need in words the reporter knows.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0082",
+   "difficulty": 5.2,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-02-12",
+   "level": 5,
+   "serial": 82,
+   "kind": "failure",
+   "source": "support-reply",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "get-help",
+   "artifactKind": "Support reply",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "Thank you for writing. Your ticket number is 5521."
+    },
+    {
+     "label": "Kindly furnish the stderr stream and the lockfile."
+    },
+    {
+     "label": "Meanwhile, rerun it with the settings we use here."
+    },
+    {
+     "label": "To see the rest of this reply, first rate it from 1 to 5."
+    },
+    {
+     "label": "We answer on weekdays."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained. A newcomer knows neither word, so the conversation stalls. The part “Meanwhile, rerun it with the settings we use here.” doesn't trouble Ana, though it would let Leo down.",
+   "review": false,
+   "pool": "community",
+   "moral": "Every reply should leave the person able to take the next step.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0083",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-02-13",
+   "level": 6,
+   "serial": 83,
+   "kind": "failure",
+   "source": "faq-empty",
+   "label": "Tap it",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "get-help",
+   "artifactKind": "Frequently asked question",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "Why is my plot empty?"
+    },
+    {
+     "label": "Usually because the mask is all-true."
+    },
+    {
+     "label": "Compare your settings with those of a run that worked."
+    },
+    {
+     "label": "Still stuck? The send-file tool asks six questions, then sends us your file."
+    },
+    {
+     "label": "Empty plots are never saved over good ones."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Relay needs a way to run without answering questions. Six questions an agent can't answer stand between it and help. The part “Usually because the mask is all-true.” doesn't trouble Relay, though it would let Ana down.",
+   "review": true,
+   "pool": "community",
+   "moral": "A good FAQ answers the question in the asker’s words.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0084",
+   "parts": [
+    {
+     "id": "ux-d-0084a",
+     "kind": "failure",
+     "source": "where-to-ask",
+     "label": "Tap it",
+     "concept": "community",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     },
+     "stage": "get-help",
+     "artifactKind": "Support page",
+     "prompt": "Tap the part that lets Leo down.",
+     "choices": [
+      {
+       "label": "# Where to ask"
+      },
+      {
+       "label": "Ping the on-call triager on the community bridge."
+      },
+      {
+       "label": "Questions about a past analysis: phrase them as others have."
+      },
+      {
+       "label": "For live help, click the blue bubble at the bottom right."
+      },
+      {
+       "label": "Most questions are answered within two days."
+      }
+     ],
+     "answer": 2,
+     "explanation": "Leo needs a worked example. No sample question is shown, and an occasional visitor has not seen how others ask. The part “Ping the on-call triager on the community bridge.” doesn't trouble Leo, though it would let Ana down.",
+     "review": false,
+     "pool": "community",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0084b",
+     "kind": "failure",
+     "source": "where-to-ask",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "get-help",
+     "artifactKind": "Support page",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "# Where to ask"
+      },
+      {
+       "label": "Ping the on-call triager on the community bridge."
+      },
+      {
+       "label": "Questions about a past analysis: phrase them as others have."
+      },
+      {
+       "label": "For live help, click the blue bubble at the bottom right."
+      },
+      {
+       "label": "Most questions are answered within two days."
+      }
+     ],
+     "answer": 3,
+     "explanation": "Relay needs meaning in words, not color, symbols or layout. A colored shape in a corner of the screen means nothing to an agent. The part “Ping the on-call triager on the community bridge.” doesn't trouble Relay, though it would let Ana down.",
+     "review": true,
+     "pool": "community",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0084c",
+     "kind": "serves",
+     "source": "where-to-ask#fix3",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "get-help",
+     "change": "A fix for Relay's problem: Give the address of the help service in text.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 1,
+     "explanation": "It gives meaning in words, not color, symbols or layout (needed by Relay).",
+     "review": true,
+     "artifactKind": "Support page",
+     "pool": "community",
+     "moral": "Help that needs insider words only helps insiders.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "community",
+   "capstone": true,
+   "date": "2027-02-14",
+   "level": "capstone",
+   "serial": 84
   }
  ],
  "unlimited": [
@@ -7044,6 +8937,792 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 78,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0079",
+   "kind": "better",
+   "source": "reply-three",
+   "label": "Pick one",
+   "concept": "community",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "get-help",
+   "artifactKind": "Support reply",
+   "situation": "Three replies to “merge dropped my last column”.",
+   "prompt": "Which version works better for Ana?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Your file’s last column has no name, and 2.6 drops such columns.",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "Your file’s last column has no name, and 2.6 drops such columns.\nGive it a name and merge again, or upgrade to 2.7, which keeps it.",
+     "version": 2
+    },
+    {
+     "label": "Version C",
+     "text": "Works for me. Closing this.",
+     "version": 0
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs a next step after an error. Version A: It explains the problem but not what to do about it. Version C: It leaves the person with nothing to try.",
+   "review": false,
+   "pool": "community",
+   "moral": "A reply is finished when the person knows what to do.",
+   "level": 2,
+   "difficulty": 2,
+   "serial": 79,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0080",
+   "kind": "better",
+   "source": "reply-three",
+   "label": "Pick one",
+   "concept": "community",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "get-help",
+   "artifactKind": "Support reply",
+   "situation": "Three replies to “merge dropped my last column”.",
+   "prompt": "Which version works better for Leo?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Your file’s last column has no name, and 2.6 drops such columns.\nGive it a name and merge again, or upgrade to 2.7, which keeps it.",
+     "version": 2
+    },
+    {
+     "label": "Version B",
+     "text": "Works for me. Closing this.",
+     "version": 0
+    },
+    {
+     "label": "Version C",
+     "text": "Your file’s last column has no name, and 2.6 drops such columns.",
+     "version": 1
+    }
+   ],
+   "answer": 0,
+   "explanation": "Leo needs a next step after an error. Version B: It leaves the person with nothing to try. Version C: It explains the problem but not what to do about it.",
+   "review": false,
+   "pool": "community",
+   "moral": "A reply is finished when the person knows what to do.",
+   "level": 2,
+   "difficulty": 2,
+   "serial": 80,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0081",
+   "kind": "better",
+   "source": "faq-answer",
+   "label": "Pick one",
+   "concept": "community",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "get-help",
+   "artifactKind": "Frequently asked question",
+   "situation": "Two answers to “How do I repeat an old analysis?”",
+   "prompt": "Which version works better for Ana?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Pass the identifier of the earlier run through the source option.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "List your runs, then repeat one:\n    specfit runs\n    specfit run --from run-2026-03-14",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs an exact command to copy. Version A: There is nothing to copy.",
+   "review": false,
+   "pool": "community",
+   "moral": "Show it once, and nobody has to ask twice.",
+   "level": 2,
+   "difficulty": 2,
+   "serial": 81,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0082",
+   "kind": "better",
+   "source": "forum-top",
+   "label": "Pick one",
+   "concept": "community",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "get-help",
+   "artifactKind": "Forum post",
+   "situation": "Two ways a maintainer could announce a problem on the forum.",
+   "prompt": "Which version works better for Leo?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Do not use 2.8: it can overwrite results. Stay on 2.7 or get 2.8.1.\nOther news this month: two new maintainers. [...]",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "Hello everyone! It has been a busy month. We met in person, welcomed\ntwo new maintainers, and redesigned our stickers. [...]\nPlease do not use 2.8: it can overwrite results.",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Leo needs the most important thing first. Version B: The warning that matters comes last, after the news.",
+   "review": false,
+   "pool": "community",
+   "moral": "Lead with what people must do.",
+   "level": 2,
+   "difficulty": 2,
+   "serial": 82,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0083",
+   "kind": "better",
+   "source": "known-problems",
+   "label": "Pick one",
+   "concept": "agent",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "get-help",
+   "artifactKind": "Known problems",
+   "situation": "Two lists of known problems.",
+   "prompt": "Which version works better for Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "- fit can be slow.\n- merge sometimes loses a column.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "- fit is slow in 2.5 and 2.6; fixed in 2.7.\n- merge loses unnamed columns up to 2.6; fixed in 2.7.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Relay needs which version does what. Version A: It doesn't say which releases have these problems, or whether any is fixed.",
+   "review": true,
+   "pool": "community",
+   "moral": "A known problem needs a known version.",
+   "level": 2,
+   "difficulty": 2,
+   "serial": 83,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0084",
+   "kind": "serves",
+   "source": "co-plainform",
+   "label": "Who gains",
+   "concept": "community",
+   "stage": "daily-use",
+   "change": "Rewrite the problem report form without any technical terms.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 0,
+   "explanation": "It gives plain words, with any jargon explained (needed by Ana).",
+   "review": false,
+   "pool": "community",
+   "moral": "A community is only as open as its first instructions.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 84,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0085",
+   "kind": "serves",
+   "source": "co-samplequestion",
+   "label": "Who gains",
+   "concept": "community",
+   "stage": "daily-use",
+   "change": "Show a sample question at the top of the forum.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 0,
+   "explanation": "It gives a worked example (needed by Leo).",
+   "review": false,
+   "pool": "community",
+   "moral": "A community is only as open as its first instructions.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 85,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0086",
+   "kind": "serves",
+   "source": "co-noask",
+   "label": "Who gains",
+   "concept": "agent",
+   "stage": "daily-use",
+   "change": "Let a problem report be sent without answering any questions.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 1,
+   "explanation": "It gives a way to run without answering questions (needed by Relay).",
+   "review": true,
+   "pool": "community",
+   "moral": "A community is only as open as its first instructions.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 86,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0087",
+   "kind": "serves",
+   "source": "co-stickers",
+   "label": "Who gains",
+   "concept": "community",
+   "stage": "daily-use",
+   "change": "Mail stickers to everyone who asks a question.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 3,
+   "explanation": "It meets no one's need in the cast. It may be pleasant, but nobody here was stuck without it.",
+   "review": false,
+   "pool": "community",
+   "moral": "A community is only as open as its first instructions.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 87,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0088",
+   "kind": "serves",
+   "source": "co-fixedin",
+   "label": "Who gains",
+   "concept": "agent",
+   "stage": "daily-use",
+   "change": "Mark every closed issue with the release that fixed it.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 2,
+   "explanation": "It gives which version does what (needed by Sam and Relay).",
+   "review": true,
+   "pool": "community",
+   "moral": "A community is only as open as its first instructions.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 88,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0089",
+   "kind": "serves",
+   "source": "co-steps",
+   "label": "Who gains",
+   "concept": "agent",
+   "stage": "daily-use",
+   "change": "End every support reply with what to try next.",
+   "prompt": "Who in the cast does this change serve?",
+   "choices": [
+    {
+     "label": "The people: Ana, Leo, Sam"
+    },
+    {
+     "label": "The agent: Relay"
+    },
+    {
+     "label": "Both"
+    },
+    {
+     "label": "Neither"
+    }
+   ],
+   "answer": 2,
+   "explanation": "It gives a next step after an error (needed by Ana and Leo and Relay).",
+   "review": true,
+   "pool": "community",
+   "moral": "A community is only as open as its first instructions.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 89,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0090",
+   "kind": "failure",
+   "source": "issue-form",
+   "label": "Tap it",
+   "concept": "community",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "get-help",
+   "artifactKind": "Problem report form",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "## Report a problem with tracealign"
+    },
+    {
+     "label": "Attach a minimal reproducer and a backtrace."
+    },
+    {
+     "label": "Set the severity on our usual scale."
+    },
+    {
+     "label": "Drag a picture of your screen onto the dotted box."
+    },
+    {
+     "label": "A maintainer replies within a week."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained. Two unexplained terms, so a newcomer with a real problem gives up here. The part “Set the severity on our usual scale.” doesn't trouble Ana, though it would let Sam down.",
+   "review": false,
+   "pool": "community",
+   "moral": "Ask for what you need in words the reporter knows.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 90,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0091",
+   "kind": "failure",
+   "source": "contribute-setup",
+   "label": "Tap it",
+   "concept": "community",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "contribute",
+   "artifactKind": "Contributing guide",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "1. Make your own copy of the repository."
+    },
+    {
+     "label": "2. With the developer tools in place, run the tests."
+    },
+    {
+     "label": "3. New file formats must match the existing reader interface."
+    },
+    {
+     "label": "4. Pick a reviewer when the script asks."
+    },
+    {
+     "label": "5. Open a pull request against main."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs what to have before starting and an exact command to copy. Which tools? A first contributor is stuck before writing a line. The part “3. New file formats must match the existing reader interface.” doesn't trouble Ana, though it would let Sam down.",
+   "review": false,
+   "pool": "community",
+   "moral": "The first contribution is mostly setup; write for it.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 91,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0092",
+   "kind": "failure",
+   "source": "faq-empty",
+   "label": "Tap it",
+   "concept": "community",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "get-help",
+   "artifactKind": "Frequently asked question",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "Why is my plot empty?"
+    },
+    {
+     "label": "Usually because the mask is all-true."
+    },
+    {
+     "label": "Compare your settings with those of a run that worked."
+    },
+    {
+     "label": "Still stuck? The send-file tool asks six questions, then sends us your file."
+    },
+    {
+     "label": "Empty plots are never saved over good ones."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained. “All-true mask” explains one puzzle with another. The part “Compare your settings with those of a run that worked.” doesn't trouble Ana, though it would let Leo down.",
+   "review": false,
+   "pool": "community",
+   "moral": "A good FAQ answers the question in the asker’s words.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 92,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0093",
+   "kind": "failure",
+   "source": "first-issue",
+   "label": "Tap it",
+   "concept": "community",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "contribute",
+   "artifactKind": "Good first issue",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "Good first issue: make load faster for small files"
+    },
+    {
+     "label": "You’ll want the profiling extras installed."
+    },
+    {
+     "label": "It should keep doing what the old loader did."
+    },
+    {
+     "label": "To claim it, click the squares that show a telescope."
+    },
+    {
+     "label": "Ask anything in the issue itself."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs what to have before starting and an exact command to copy. A first-timer has no idea what these are or how to install them. The part “It should keep doing what the old loader did.” doesn't trouble Ana, though it would let Sam down.",
+   "review": false,
+   "pool": "community",
+   "moral": "A “good first issue” is one a first-timer can start.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 93,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0094",
+   "kind": "failure",
+   "source": "forum-answer",
+   "label": "Tap it",
+   "concept": "agent",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "get-help",
+   "artifactKind": "Forum answer",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "Question: merge drops my last column. What can I do?"
+    },
+    {
+     "label": "Answer: rebuild from HEAD with the trailing-delim patch."
+    },
+    {
+     "label": "Or use the option that changes how columns are read."
+    },
+    {
+     "label": "Then press OK in the window that asks if it is fixed."
+    },
+    {
+     "label": "The fix reached everyone in release 2.7."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Relay needs a way to run without answering questions. An agent can't press OK, so the run never finishes. The part “Answer: rebuild from HEAD with the trailing-delim patch.” doesn't trouble Relay, though it would let Ana down.",
+   "review": true,
+   "pool": "community",
+   "moral": "An answer is written for the person who asked, and everyone after.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 94,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0095",
+   "kind": "failure",
+   "source": "review-bot",
+   "label": "Tap it",
+   "concept": "agent",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "contribute",
+   "artifactKind": "Review comment",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "Automatic review of change 88"
+    },
+    {
+     "label": "Style: E501, W605"
+    },
+    {
+     "label": "Interface: a public function changed."
+    },
+    {
+     "label": "Overall: 🙂 🙂 🙁"
+    },
+    {
+     "label": "To run this again: gridmerge check 88"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Relay needs meaning in words, not color, symbols or layout. Three faces do not tell an agent which check failed. The part “Style: E501, W605” doesn't trouble Relay, though it would let Ana down.",
+   "review": true,
+   "pool": "community",
+   "moral": "Feedback that cannot be acted on is only a verdict.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 95,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0096",
+   "kind": "failure",
+   "source": "first-issue",
+   "label": "Tap it",
+   "concept": "agent",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "contribute",
+   "artifactKind": "Good first issue",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "Good first issue: make load faster for small files"
+    },
+    {
+     "label": "You’ll want the profiling extras installed."
+    },
+    {
+     "label": "It should keep doing what the old loader did."
+    },
+    {
+     "label": "To claim it, click the squares that show a telescope."
+    },
+    {
+     "label": "Ask anything in the issue itself."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Relay needs meaning in words, not color, symbols or layout. A picture test shuts out an agent working for a contributor. The part “You’ll want the profiling extras installed.” doesn't trouble Relay, though it would let Ana down.",
+   "review": true,
+   "pool": "community",
+   "moral": "A “good first issue” is one a first-timer can start.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 96,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0097",
+   "kind": "failure",
+   "source": "list-digest",
+   "label": "Tap it",
+   "concept": "agent",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "get-help",
+   "artifactKind": "Mailing list digest",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "cellcount users: this week on the list"
+    },
+    {
+     "label": "1. ABI bump lands in the spack recipe"
+    },
+    {
+     "label": "2. How do I rerun last year’s fit? (Solved, thanks!)"
+    },
+    {
+     "label": "3. Results of the poll: see the pie chart"
+    },
+    {
+     "label": "To leave the list, reply with the word STOP."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Relay needs meaning in words, not color, symbols or layout. A chart with no numbers in text gives an agent nothing to report. The part “1. ABI bump lands in the spack recipe” doesn't trouble Relay, though it would let Ana down.",
+   "review": true,
+   "pool": "community",
+   "moral": "“Solved, thanks!” solves it for one person.",
+   "level": 4,
+   "difficulty": 4,
+   "serial": 97,
    "maxAttempts": 2
   }
  ]

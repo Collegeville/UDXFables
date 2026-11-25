@@ -94,6 +94,7 @@
         consistency: 'Consistency',
         agent: 'Agent needs',
         transitions: 'Upgrades and transitions',
+        community: 'Community and support',
       },
       help: `
         <h2>How to play</h2>

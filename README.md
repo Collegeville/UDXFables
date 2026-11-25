@@ -41,6 +41,7 @@ So the answers are only as good as the persona model. Puzzles that involve the a
 Later material comes in **pools**, one file each in `tools/pools/` and listed in `tools/pools/index.js`. A pool is drawn only from its own artifacts and adds four weeks of daily puzzles after the ones before it, plus Unlimited puzzles at the end of that list, so adding a pool never changes an earlier puzzle (`test/fixtures/bank-v1.json` pins the first edition). Within a pool no question is asked twice, and no two people are asked about the same flaw in an artifact. Pools so far:
 
 1. **Transitions:** upgrades, migrations and deprecations.
+2. **Community:** asking for help, answering, reporting a problem, contributing.
 
 ## Phases
 

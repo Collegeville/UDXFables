@@ -3,5 +3,6 @@
 'use strict';
 const POOLS = [
   require('./transitions.js'),
+  require('./community.js'),
 ];
 module.exports = { POOLS };
