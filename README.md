@@ -1,6 +1,6 @@
 # UDXFables
 
-Who is it for, and what do they need right now? A daily puzzle about user and developer experience (UDX), for people and for agents. AI can produce a polished README, error message or API in seconds, but it does not know whether a particular person, or agent, can succeed with it. Part of the Fables family, built on [FablesCore](https://github.com/Collegeville/FablesCore).
+Who is it for, and what do they need right now? A daily puzzle about user and developer experience (UDX). AI is not taking this work over. As AI automates more of the mechanics of building software, UDX becomes a larger part of what people do, working with AI: deciding who a product is for and what they need. Those builders and users now include AI agents as well as people. AI can produce a polished README, error message or API in seconds, but it does not know whether a particular person, or agent, can succeed with it. Part of the Fables family, built on [FablesCore](https://github.com/Collegeville/FablesCore).
 
 ## How it plays
 

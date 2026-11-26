@@ -165,7 +165,7 @@
         <ul>${BANK.cast.map((p) => `<li><strong>${p.name}</strong>, ${p.who}. ${p.goal} ${p.constraints}</li>`).join('')}</ul>
         <p>Monday is the gentlest; the week climbs to a Sunday capstone: one artifact, a person and the agent who each trip on a different part, and a fix to weigh.</p>
         <p>Every answer follows from what the named person needs, and is checked when the puzzles are built: each question has exactly one choice that fits. The people and the agent are fictional.</p>
-        <p>UDXFables is part of the Fables family of games, which keep people sharp at the skills AI now does quickly, so they can still judge its work.</p>`,
+        <p>UDXFables is part of the Fables family. Most Fables games keep people sharp at work AI now does quickly. This one trains a skill that grows in importance as AI automates the mechanics of building software: working with AI to decide what the people and agents who build and use a product need.</p>`,
     },
 
     bank: BANK,
