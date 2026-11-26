@@ -167,6 +167,22 @@
         <p>Monday is the gentlest; the week climbs to a Sunday capstone: one artifact, a person and the agent who each trip on a different part, and a fix to weigh.</p>
         <p>Every answer follows from what the named person needs, and is checked when the puzzles are built: each question has exactly one choice that fits. The people and the agent are fictional.</p>
         <p>UDXFables is part of the Fables family. Most Fables games keep people sharp at work AI now does quickly. This one trains a skill that grows in importance as AI automates the mechanics of building software: working with AI to decide what the people and agents who build and use a product need.</p>`,
+      about: `
+        <h2>Why these puzzles</h2>
+        <p>UDXFables is a daily puzzle about user and developer experience (UDX). Each puzzle shows a small piece of a product, such as a README, an error message, a screen or a ticket, and asks who it serves and what they need right now.</p>
+        <h2>Why now</h2>
+        <p>UDX is not a skill AI is taking over. As AI automates the mechanics of building software, deciding who a product is for and what they need becomes more of the human work, done together with AI. And the people who build and use software now include AI agents: agents that use tools on someone's behalf, and agents that build software on development teams.</p>
+        <p>Good depends on who it is for.</p>
+        <h2>What you'll learn</h2>
+        <ol>
+          <li><strong>Personas:</strong> the same page can serve one reader well and let another down.</li>
+          <li><strong>Clarity and order:</strong> the most important thing first, in words the reader knows.</li>
+          <li><strong>Errors that help:</strong> a cause and a next step, at the moment they are needed.</li>
+          <li><strong>First contact and transitions:</strong> installing, upgrading, and coming back after months away.</li>
+          <li><strong>Access and attention:</strong> text labels, ways that don't need a mouse, and a few choices at a time.</li>
+          <li><strong>Agents as users and builders:</strong> output and documentation a program can read, written specifications, tests an agent can run, and instructions written for agents.</li>
+          <li><strong>Stakeholders and tradeoffs:</strong> reports for the people a project answers to, and versions that serve two readers at once.</li>
+        </ol>`,
     },
 
     bank: BANK,
