@@ -75,13 +75,13 @@ const Q = {
       .map((x) => ({ x, who: cast.filter((q) => hits(x.fails, q).length) }))
       .filter((o) => o.who.length);
     const aside = others.length ? ` The part ${quote(fill(others[0].x.text, tool))} doesn't trouble ${p.name}, though it would let ${others[0].who.map((q) => PERSONAS[q].name).join(' and ')} down.` : '';
-    const concept = persona === 'relay' ? 'agent' : needs.includes('stable') ? 'consistency' : a.concept;
+    const concept = PERSONAS[persona].kind === 'agent' && persona === 'relay' ? 'agent' : needs.includes('stable') ? 'consistency' : a.concept;
     return {
       kind: 'failure', source: a.key, label: 'Tap it', concept, persona: personaCard(persona), stage: a.stage, artifactKind: a.kind,
       prompt: `Tap the part that lets ${p.name} down.`,
       choices: a.parts.map((x) => ({ label: fill(x.text, tool), ...(x.look && { look: x.look }) })), answer,
       explanation: `${p.name} needs ${needList(needs)}. ${fill(a.parts[answer].note, tool)}${aside}`,
-      review: persona === 'relay', failsNeeds: needs,
+      review: PERSONAS[persona].kind === 'agent', failsNeeds: needs,
     };
   },
 
@@ -99,7 +99,7 @@ const Q = {
       prompt: `Which version works better for ${p.name}?`,
       choices: order.map((v, k) => ({ label: `Version ${LETTERS[k]}`, text: fill(b.versions[v].text, tool), version: v })), answer,
       explanation: `${p.name} needs ${needList(p.needs.filter((n) => order.some((v) => b.versions[v].fails[n])))}. ${why.join(' ')}`,
-      review: persona === 'relay',
+      review: PERSONAS[persona].kind === 'agent',
     };
   },
 
@@ -117,7 +117,7 @@ const Q = {
       prompt: 'It serves one of these people well. Which one?',
       choices: order.map((q) => ({ label: PERSONAS[q].name, persona: personaCard(q) })), answer: order.indexOf(target),
       explanation: `It fits ${PERSONAS[target].name}'s needs. ${why.join(' ')}`,
-      review: order.includes('relay'),
+      review: order.some((q) => PERSONAS[q].kind === 'agent'),
     };
   },
 
@@ -186,7 +186,7 @@ Object.assign(Q, {
       kind: 'both', source: b.key, label: 'For both', concept: 'tradeoffs', personas: pair.map(personaCard), stage: b.stage, artifactKind: b.kind,
       situation: fill(b.situation, tool), prompt: `Which version works for both ${names.join(' and ')}?`,
       choices: order.map((v, k) => ({ label: `Version ${LETTERS[k]}`, text: fill(b.versions[v].text, tool), version: v })), answer: order.indexOf(ok[0][0]),
-      explanation: why.join(' '), review: pair.includes('relay'),
+      explanation: why.join(' '), review: pair.some((q) => PERSONAS[q].kind === 'agent'),
     };
   },
   // One version: who of these does it let down?
@@ -199,7 +199,7 @@ Object.assign(Q, {
       kind: 'loses', source: b.key, label: 'Who loses', concept: 'tradeoffs', stage: b.stage, artifactKind: b.kind, version: v,
       situation: fill(b.situation, tool), text: fill(b.versions[v].text, tool), prompt: 'Suppose this version is chosen. Who loses out?',
       choices: order.map((p) => ({ label: PERSONAS[p].name, persona: personaCard(p) })), answer: order.indexOf(down[0]),
-      explanation: `${PERSONAS[down[0]].name} needs ${NEEDS[need].label}. ${fill(b.versions[v].fails[need], tool)} The others get what they need from it.`, review: people.includes('relay'),
+      explanation: `${PERSONAS[down[0]].name} needs ${NEEDS[need].label}. ${fill(b.versions[v].fails[need], tool)} The others get what they need from it.`, review: people.some((q) => PERSONAS[q].kind === 'agent'),
     };
   },
   // A change, and several people: whose need does it meet?
@@ -211,7 +211,7 @@ Object.assign(Q, {
     return {
       kind: 'gains', source: c.key, label: 'Who gains', concept: 'stakeholders', stage: 'daily-use', change: fill(c.text, tool), prompt: 'Who does this change help most?',
       choices: order.map((p) => ({ label: PERSONAS[p].name, persona: personaCard(p) })), answer: order.indexOf(up[0]),
-      explanation: `${PERSONAS[up[0]].name} needs ${NEEDS[need].label}. No one else here was missing that.`, review: people.includes('relay'), ...extra,
+      explanation: `${PERSONAS[up[0]].name} needs ${NEEDS[need].label}. No one else here was missing that.`, review: people.some((q) => PERSONAS[q].kind === 'agent'), ...extra,
     };
   },
 });
@@ -471,6 +471,53 @@ function poolUnlimited(pool, asked) {
   return out.map((q) => ({ ...q, level: level[q.kind], difficulty: level[q.kind] })).sort((a, b) => a.level - b.level);
 }
 
+// The pools' days, interleaved: each week takes one day per weekday level, so every week still
+// climbs to a Sunday capstone, from whichever pool has used the smallest share of its days so far,
+// so every pool is spread over the whole span in proportion to its size. A second day from a pool in
+// the same week counts as a few weeks' lag, so it happens only when that pool has fallen behind; two
+// days from the same artifact never happen. Each
+// pool's days keep their order, so the questions a pool asks are unchanged.
+function interleave(poolDays, firstWeek) {
+  const levels = [1, 2, 3, 4, 5, 6, 'capstone'];
+  const queues = Object.fromEntries(levels.map((l) => [l, []]));
+  const total = {};
+  for (const d of poolDays) {
+    queues[d.level].push(d);
+    total[d.pool] = (total[d.pool] ?? 0) + 1;
+  }
+  const taken = Object.fromEntries(Object.keys(total).map((p) => [p, 0]));
+  // On a tie, the newest pool first, so new material reaches daily play soonest.
+  const order = Object.keys(total).reverse();
+  const weeks = poolDays.length / 7;
+  const out = [];
+  for (let w = 0; w < weeks; w++) {
+    const pools = new Set();
+    const sources = new Set();
+    const week = {};
+    // The capstone first: it uses an artifact twice over, so it has the fewest choices.
+    for (const level of ['capstone', 6, 5, 4, 3, 2, 1]) {
+      const share = (d) => taken[d.pool] / total[d.pool];
+      // The next day of each pool at this level (a pool's days keep their order).
+      const lag = (d) => share(d) + (pools.has(d.pool) ? 3 / weeks : 0);
+      const heads = order.map((p) => queues[level].find((d) => d.pool === p)).filter(Boolean)
+        .sort((a, b) => lag(a) - lag(b) || order.indexOf(a.pool) - order.indexOf(b.pool));
+      const pick = heads.find((d) => !sources.has(d.parts[0].source));
+      if (!pick) throw new Error(`interleave: nothing for level ${level} in week ${w + 1}`);
+      queues[level].splice(queues[level].indexOf(pick), 1);
+      pools.add(pick.pool);
+      sources.add(pick.parts[0].source);
+      taken[pick.pool]++;
+      week[level] = pick;
+    }
+    const days = levels.map((l) => {
+      const { date, level, pool, ...day } = week[l];
+      return day;
+    });
+    out.push(...Fables.planWeek(days, Fables.addDays(FIRST_MONDAY, 7 * (firstWeek + w))).map((day, i) => ({ ...day, level: i === 6 ? 'capstone' : i + 1 })));
+  }
+  return out;
+}
+
 function withCast(ids, make) {
   cast = ids;
   try {
@@ -496,21 +543,23 @@ function build() {
     for (const [i, day] of Fables.planWeek(days, Fables.addDays(FIRST_MONDAY, 7 * w)).entries()) daily.push({ ...day, level: i === 6 ? 'capstone' : i + 1 });
   }
   const poolUnlimiteds = [];
+  const poolDays = [];
   let week = WEEKS;
   for (const pool of POOLS) {
     withCast(pool.cast ?? FIRST_CAST, () => {
       if (pool.WEEKS) {
         const { daily: days, unlimited: more } = poolOwnWeeks(pool, week);
-        daily.push(...days);
+        poolDays.push(...days.map((d) => ({ ...d, pool: pool.key })));
         poolUnlimiteds.push(...more);
         return;
       }
       const { daily: days, asked } = poolWeeks(pool, week);
-      daily.push(...days);
+      poolDays.push(...days.map((d) => ({ ...d, pool: pool.key })));
       poolUnlimiteds.push(...poolUnlimited(pool, asked));
     });
     week += pool.weeks;
   }
+  daily.push(...interleave(poolDays, WEEKS));
   const numberedDaily = Fables.assignSerials(daily).map((d) => {
     const id = `ux-d-${String(d.serial).padStart(4, '0')}`;
     const attempts = (p) => Math.max(1, Math.min(2, p.choices.length - 2));

@@ -26,7 +26,7 @@ Each puzzle shows a journey stage: Discover, Install, First run, Daily use, Get 
 - **Sam**, a research software engineer: a person, a developer, a daily power user.
 - **Relay**, an AI coding agent working for a user: an agent, a user, a daily power user.
 
-Pools add **Noor**, a data analyst who uses a screen reader, and five stakeholders: a sponsor, a line manager, a project manager, a developer on a neighboring team and a teacher from outside.
+Pools add **Noor**, a data analyst who uses a screen reader, **Forge**, an AI coding agent on the development team, and five stakeholders: a sponsor, a line manager, a project manager, a developer on a neighboring team and a teacher from outside.
 
 ## Nothing is a matter of taste: every answer follows from the cast
 
@@ -38,7 +38,7 @@ So the answers are only as good as the persona model. Puzzles that involve the a
 
 `node tools/build-bank.js` (under a second) writes `puzzles/bank.js`. The first edition is four weeks of daily puzzles (28 days, 36 questions) from 2026-11-23, and 60 Unlimited questions across six concepts: know your persona, clarity and order, errors that help, first contact, consistency, and agent needs. No artifact appears twice in a week. Tool names (gridmerge, specfit, ...) are fictional.
 
-Later material comes in **pools**, one file each in `tools/pools/` and listed in `tools/pools/index.js`. A pool is drawn only from its own artifacts and adds four weeks of daily puzzles after the ones before it, plus Unlimited puzzles at the end of that list, so adding a pool never changes an earlier puzzle (`test/fixtures/bank-v1.json` pins the first edition). Within a pool no question is asked twice, and no flaw in an artifact is asked about twice. Pools so far:
+Later material comes in **pools**, one file each in `tools/pools/` and listed in `tools/pools/index.js`. A pool is drawn only from its own artifacts and adds weeks of daily puzzles, plus Unlimited puzzles at the end of that list. The pools' days are interleaved from 2026-12-21: each week takes one day for each weekday level, from whichever pool has used the smallest share of its days, so every week climbs to a Sunday capstone, mixes several pools (the agents' among them), and never repeats an artifact, so adding a pool never changes an earlier puzzle (`test/fixtures/bank-v1.json` pins the first edition). Within a pool no question is asked twice, and no flaw in an artifact is asked about twice. Pools so far:
 
 1. **Transitions:** upgrades, migrations and deprecations.
 2. **Community:** asking for help, answering, reporting a problem, contributing.
@@ -47,6 +47,7 @@ Later material comes in **pools**, one file each in `tools/pools/` and listed in
 5. **Journey:** what someone needs at this moment, and the order of the steps. Two weeks.
 6. **Stakeholders:** status reports, roadmaps, funding updates and announcements, read by a sponsor, a line manager, a project manager, and people on neighboring teams and outside. Adds five people to the cast. Two weeks, marked for review.
 7. **Tradeoffs:** versions that serve one person at another’s cost, and the one that serves both. Two weeks, marked for review.
+8. **Agents that build:** **Forge**, an AI coding agent on the development team, needs a written specification with what “done” means, tests it can run and read, documentation a program can read (a JSON schema, an OpenAPI file) and instructions written for agents (an AGENTS.md file, an agent skill). The last two also help Relay find and use a tool. Two weeks, marked for review.
 
 ## Phases
 

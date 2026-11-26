@@ -9,5 +9,6 @@ const POOLS = [
   require('./journey.js'),
   require('./stakeholders.js'),
   require('./tradeoffs.js'),
+  require('./agent-builders.js'),
 ];
 module.exports = { POOLS };

@@ -56,6 +56,16 @@ window.UDXFABLES_BANK = {
    "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
   },
   {
+   "id": "forge",
+   "name": "Forge",
+   "who": "an AI coding agent on the development team",
+   "kind": "agent",
+   "role": "developer",
+   "level": "daily contributor",
+   "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+   "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+  },
+  {
    "id": "imani",
    "name": "Imani",
    "who": "the project’s sponsor",
@@ -1916,1913 +1926,11 @@ window.UDXFABLES_BANK = {
     "stages": 1,
     "agent": 1
    },
-   "concept": "transitions",
+   "concept": "agent",
    "capstone": false,
    "date": "2026-12-21",
    "level": 1,
    "serial": 29,
-   "kind": "who",
-   "source": "upgrade-short",
-   "label": "Who",
-   "stage": "upgrade",
-   "artifactKind": "Upgrade steps",
-   "text": "You need Python 3.11 or later. Check with:\n    python3 --version\nUpgrade:\n    pip install --upgrade cellcount\nTry it, and answer the two questions it asks:\n    cellcount demo",
-   "prompt": "It serves one of these people well. Which one?",
-   "choices": [
-    {
-     "label": "Relay",
-     "persona": {
-      "id": "relay",
-      "name": "Relay",
-      "who": "an AI coding agent working for a user",
-      "kind": "agent",
-      "role": "user",
-      "level": "daily power user",
-      "goal": "Run the tool for its user and report what happened.",
-      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-     }
-    },
-    {
-     "label": "Leo",
-     "persona": {
-      "id": "leo",
-      "name": "Leo",
-      "who": "a lab scientist",
-      "kind": "human",
-      "role": "user",
-      "level": "occasional visitor",
-      "goal": "Rerun last spring's analysis on new data.",
-      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-     }
-    },
-    {
-     "label": "Sam",
-     "persona": {
-      "id": "sam",
-      "name": "Sam",
-      "who": "a research software engineer",
-      "kind": "human",
-      "role": "developer",
-      "level": "daily power user",
-      "goal": "Add support for a new file format to the tool.",
-      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-     }
-    }
-   ],
-   "answer": 1,
-   "explanation": "It fits Leo's needs. The demo asks questions, and Relay can't answer them. Nothing about what changed in the interface, which Sam has to code against.",
-   "review": true,
-   "pool": "transitions",
-   "moral": "Short steps serve the person who only wants to get back to work.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0030",
-   "difficulty": 2.2,
-   "difficultyInputs": {
-    "level": 2,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "transitions",
-   "capstone": false,
-   "date": "2026-12-22",
-   "level": 2,
-   "serial": 30,
-   "kind": "better",
-   "source": "migrate-show",
-   "label": "Pick one",
-   "persona": {
-    "id": "leo",
-    "name": "Leo",
-    "who": "a lab scientist",
-    "kind": "human",
-    "role": "user",
-    "level": "occasional visitor",
-    "goal": "Rerun last spring's analysis on new data.",
-    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-   },
-   "stage": "upgrade",
-   "artifactKind": "Migration guide",
-   "situation": "Two ways to explain the renamed replay command.",
-   "prompt": "Which version works better for Leo?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "Before:  meshprep replay run-2025-06-10\nNow:     meshprep run --from run-2025-06-10",
-     "version": 1
-    },
-    {
-     "label": "Version B",
-     "text": "replay has been folded into run, which accepts the identifier of an\nearlier run through its source option.",
-     "version": 0
-    }
-   ],
-   "answer": 0,
-   "explanation": "Leo needs a worked example. Version B: It describes the new form without ever showing it.",
-   "review": false,
-   "pool": "transitions",
-   "moral": "One line before and one line after beats a paragraph.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0031",
-   "difficulty": 3.2,
-   "difficultyInputs": {
-    "level": 3,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "transitions",
-   "capstone": false,
-   "date": "2026-12-23",
-   "level": 3,
-   "serial": 31,
-   "kind": "failure",
-   "source": "breaking-notes",
-   "label": "Tap it",
-   "persona": {
-    "id": "sam",
-    "name": "Sam",
-    "who": "a research software engineer",
-    "kind": "human",
-    "role": "developer",
-    "level": "daily power user",
-    "goal": "Add support for a new file format to the tool.",
-    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-   },
-   "stage": "upgrade",
-   "artifactKind": "Release note",
-   "prompt": "Tap the part that lets Sam down.",
-   "choices": [
-    {
-     "label": "# logsift 3.0"
-    },
-    {
-     "label": "We modernized the I/O stack and dropped the legacy shims."
-    },
-    {
-     "label": "load() now returns something more convenient."
-    },
-    {
-     "label": "Removed commands are shown crossed out in the picture on our website."
-    },
-    {
-     "label": "Upgrade with: pip install --upgrade logsift"
-    }
-   ],
-   "answer": 2,
-   "explanation": "Sam needs exact details: types, defaults, return values. A developer needs the new return type, not a promise that it is nicer. The part “We modernized the I/O stack and dropped the legacy shims.” doesn't trouble Sam, though it would let Ana down.",
-   "review": false,
-   "pool": "transitions",
-   "moral": "“Modernized” is what it meant to the author, not to the reader.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0032",
-   "difficulty": 4.2,
-   "difficultyInputs": {
-    "level": 4,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "transitions",
-   "capstone": false,
-   "date": "2026-12-24",
-   "level": 4,
-   "serial": 32,
-   "kind": "failure",
-   "source": "migrate-config",
-   "label": "Tap it",
-   "persona": {
-    "id": "ana",
-    "name": "Ana",
-    "who": "a first-year grad student",
-    "kind": "human",
-    "role": "user",
-    "level": "first-timer",
-    "goal": "Get the tool running today for her advisor's project.",
-    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-   },
-   "stage": "upgrade",
-   "artifactKind": "Migration guide",
-   "prompt": "Tap the part that lets Ana down.",
-   "choices": [
-    {
-     "label": "# Moving your settings from tracealign 1 to tracealign 2"
-    },
-    {
-     "label": "Port your settings to the new TOML schema."
-    },
-    {
-     "label": "Old keys map to new keys in the obvious way."
-    },
-    {
-     "label": "The tool asks you to confirm each key it moves."
-    },
-    {
-     "label": "Your old file is kept as ~/.tracealignrc.bak."
-    }
-   ],
-   "answer": 1,
-   "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. “TOML schema” is never explained, and there is no command to run. The part “Old keys map to new keys in the obvious way.” doesn't trouble Ana, though it would let Sam down.",
-   "review": false,
-   "pool": "transitions",
-   "moral": "A migration guide that skips the mapping is only an announcement.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0033",
-   "difficulty": 5.2,
-   "difficultyInputs": {
-    "level": 5,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "transitions",
-   "capstone": false,
-   "date": "2026-12-25",
-   "level": 5,
-   "serial": 33,
-   "kind": "failure",
-   "source": "retire-notice",
-   "label": "Tap it",
-   "persona": {
-    "id": "ana",
-    "name": "Ana",
-    "who": "a first-year grad student",
-    "kind": "human",
-    "role": "user",
-    "level": "first-timer",
-    "goal": "Get the tool running today for her advisor's project.",
-    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-   },
-   "stage": "upgrade",
-   "artifactKind": "Deprecation notice",
-   "prompt": "Tap the part that lets Ana down.",
-   "choices": [
-    {
-     "label": "The report command is being retired. Its last release is 2.9, in June."
-    },
-    {
-     "label": "It is superseded by the declarative templating layer."
-    },
-    {
-     "label": "The new output has roughly the same fields."
-    },
-    {
-     "label": "Until June, report prints a decorative banner around the table."
-    }
-   ],
-   "answer": 1,
-   "explanation": "Ana needs plain words, with any jargon explained. A newcomer can't tell from this which command to use now. The part “The new output has roughly the same fields.” doesn't trouble Ana, though it would let Sam down.",
-   "review": false,
-   "pool": "transitions",
-   "moral": "Retiring something is a promise to say what comes next.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0034",
-   "difficulty": 6.3,
-   "difficultyInputs": {
-    "level": 6,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "agent",
-   "capstone": false,
-   "date": "2026-12-26",
-   "level": 6,
-   "serial": 34,
-   "kind": "failure",
-   "source": "old-results",
-   "label": "Tap it",
-   "persona": {
-    "id": "relay",
-    "name": "Relay",
-    "who": "an AI coding agent working for a user",
-    "kind": "agent",
-    "role": "user",
-    "level": "daily power user",
-    "goal": "Run the tool for its user and report what happened.",
-    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-   },
-   "stage": "upgrade",
-   "artifactKind": "Upgrade guide",
-   "prompt": "Tap the part that lets Relay down.",
-   "choices": [
-    {
-     "label": "## Result files made before 2.0"
-    },
-    {
-     "label": "Re-encode old files before use."
-    },
-    {
-     "label": "To compare an old run with a new one, adapt your usual steps."
-    },
-    {
-     "label": "A wizard then asks about each file in turn."
-    },
-    {
-     "label": "Files made with 2.0 or later open as they are."
-    }
-   ],
-   "answer": 3,
-   "explanation": "Relay needs a way to run without answering questions. Questions file by file stop an unattended run. The part “Re-encode old files before use.” doesn't trouble Relay, though it would let Ana down.",
-   "review": true,
-   "pool": "transitions",
-   "moral": "Old data is part of the product.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0035",
-   "parts": [
-    {
-     "id": "ux-d-0035a",
-     "kind": "failure",
-     "source": "upgrade-steps",
-     "label": "Tap it",
-     "concept": "transitions",
-     "persona": {
-      "id": "ana",
-      "name": "Ana",
-      "who": "a first-year grad student",
-      "kind": "human",
-      "role": "user",
-      "level": "first-timer",
-      "goal": "Get the tool running today for her advisor's project.",
-      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-     },
-     "stage": "upgrade",
-     "artifactKind": "Upgrade steps",
-     "prompt": "Tap the part that lets Ana down.",
-     "choices": [
-      {
-       "label": "1. Close any open projects."
-      },
-      {
-       "label": "2. Update the rest of your toolchain as needed."
-      },
-      {
-       "label": "3. Upgrade:\n    pip install --upgrade tidyrun"
-      },
-      {
-       "label": "4. Redo last season’s analysis the new way."
-      },
-      {
-       "label": "5. Press any key to finish."
-      }
-     ],
-     "answer": 1,
-     "explanation": "Ana needs what to have before starting. It doesn't say what has to be updated, or to which version, before step 3 can work. The part “4. Redo last season’s analysis the new way.” doesn't trouble Ana, though it would let Leo down.",
-     "review": false,
-     "pool": "transitions",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0035b",
-     "kind": "failure",
-     "source": "upgrade-steps",
-     "label": "Tap it",
-     "concept": "agent",
-     "persona": {
-      "id": "relay",
-      "name": "Relay",
-      "who": "an AI coding agent working for a user",
-      "kind": "agent",
-      "role": "user",
-      "level": "daily power user",
-      "goal": "Run the tool for its user and report what happened.",
-      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-     },
-     "stage": "upgrade",
-     "artifactKind": "Upgrade steps",
-     "prompt": "Tap the part that lets Relay down.",
-     "choices": [
-      {
-       "label": "1. Close any open projects."
-      },
-      {
-       "label": "2. Update the rest of your toolchain as needed."
-      },
-      {
-       "label": "3. Upgrade:\n    pip install --upgrade tidyrun"
-      },
-      {
-       "label": "4. Redo last season’s analysis the new way."
-      },
-      {
-       "label": "5. Press any key to finish."
-      }
-     ],
-     "answer": 4,
-     "explanation": "Relay needs a way to run without answering questions. There is no one at the keyboard when an agent runs this. The part “2. Update the rest of your toolchain as needed.” doesn't trouble Relay, though it would let Ana down.",
-     "review": true,
-     "pool": "transitions",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0035c",
-     "kind": "serves",
-     "source": "upgrade-steps#fix4",
-     "label": "Who gains",
-     "concept": "agent",
-     "stage": "upgrade",
-     "change": "A fix for Relay's problem: Finish without waiting for a key.",
-     "prompt": "Who in the cast does this change serve?",
-     "choices": [
-      {
-       "label": "The people: Ana, Leo, Sam"
-      },
-      {
-       "label": "The agent: Relay"
-      },
-      {
-       "label": "Both"
-      },
-      {
-       "label": "Neither"
-      }
-     ],
-     "answer": 1,
-     "explanation": "It gives a way to run without answering questions (needed by Relay).",
-     "review": true,
-     "artifactKind": "Upgrade steps",
-     "cast": [
-      "ana",
-      "leo",
-      "sam",
-      "relay"
-     ],
-     "pool": "transitions",
-     "moral": "The step that says “as needed” is the step nobody can follow.",
-     "maxAttempts": 2
-    }
-   ],
-   "difficulty": 8.5,
-   "difficultyInputs": {
-    "level": 8,
-    "personas": 2,
-    "problems": 3,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "transitions",
-   "capstone": true,
-   "date": "2026-12-27",
-   "level": "capstone",
-   "serial": 35
-  },
-  {
-   "id": "ux-d-0036",
-   "difficulty": 1.2,
-   "difficultyInputs": {
-    "level": 1,
-    "personas": 0,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "agent",
-   "capstone": false,
-   "date": "2026-12-28",
-   "level": 1,
-   "serial": 36,
-   "kind": "who",
-   "source": "migrate-json",
-   "label": "Who",
-   "stage": "upgrade",
-   "artifactKind": "Command output",
-   "text": "$ specfit migrate-settings --yes --json\n{\"from\": \"1.8\", \"to\": \"2.0\", \"moved\": 11, \"failed\": 1,\n \"error\": \"threads: expected a whole number, found many\",\n \"next\": \"set threads to a number, then run this again\"}\nexit status 3",
-   "prompt": "It serves one of these people well. Which one?",
-   "choices": [
-    {
-     "label": "Ana",
-     "persona": {
-      "id": "ana",
-      "name": "Ana",
-      "who": "a first-year grad student",
-      "kind": "human",
-      "role": "user",
-      "level": "first-timer",
-      "goal": "Get the tool running today for her advisor's project.",
-      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-     }
-    },
-    {
-     "label": "Leo",
-     "persona": {
-      "id": "leo",
-      "name": "Leo",
-      "who": "a lab scientist",
-      "kind": "human",
-      "role": "user",
-      "level": "occasional visitor",
-      "goal": "Rerun last spring's analysis on new data.",
-      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-     }
-    },
-    {
-     "label": "Relay",
-     "persona": {
-      "id": "relay",
-      "name": "Relay",
-      "who": "an AI coding agent working for a user",
-      "kind": "agent",
-      "role": "user",
-      "level": "daily power user",
-      "goal": "Run the tool for its user and report what happened.",
-      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-     }
-    }
-   ],
-   "answer": 2,
-   "explanation": "It fits Relay's needs. Raw JSON and an exit status are hard going for Ana. Leo gets no example of a settings line that would work.",
-   "review": true,
-   "pool": "transitions",
-   "moral": "Output made for programs should say everything, and need no explaining to them.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0037",
-   "difficulty": 2.2,
-   "difficultyInputs": {
-    "level": 2,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "transitions",
-   "capstone": false,
-   "date": "2026-12-29",
-   "level": 2,
-   "serial": 37,
-   "kind": "better",
-   "source": "deprecate-line",
-   "label": "Pick one",
-   "persona": {
-    "id": "sam",
-    "name": "Sam",
-    "who": "a research software engineer",
-    "kind": "human",
-    "role": "developer",
-    "level": "daily power user",
-    "goal": "Add support for a new file format to the tool.",
-    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-   },
-   "stage": "upgrade",
-   "artifactKind": "Command output",
-   "situation": "Three ways logsift could warn about an option that is going away.",
-   "prompt": "Which version works better for Sam?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "warning: --fast is deprecated",
-     "version": 0
-    },
-    {
-     "label": "Version B",
-     "text": "warning: --fast stops working in 3.0; use --quick (added in 2.4)",
-     "version": 2
-    },
-    {
-     "label": "Version C",
-     "text": "warning: --fast is deprecated; use --quick",
-     "version": 1
-    }
-   ],
-   "answer": 1,
-   "explanation": "Sam needs which version does what. Version A: It doesn't say when --fast stops working. Version C: It doesn't say when --fast stops working.",
-   "review": false,
-   "pool": "transitions",
-   "moral": "A deprecation needs a date and a destination.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0038",
-   "difficulty": 3.2,
-   "difficultyInputs": {
-    "level": 3,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "transitions",
-   "capstone": false,
-   "date": "2026-12-30",
-   "level": 3,
-   "serial": 38,
-   "kind": "failure",
-   "source": "plugin-check",
-   "label": "Tap it",
-   "persona": {
-    "id": "ana",
-    "name": "Ana",
-    "who": "a first-year grad student",
-    "kind": "human",
-    "role": "user",
-    "level": "first-timer",
-    "goal": "Get the tool running today for her advisor's project.",
-    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-   },
-   "stage": "upgrade",
-   "artifactKind": "Command output",
-   "prompt": "Tap the part that lets Ana down.",
-   "choices": [
-    {
-     "label": "$ datapack plugins check"
-    },
-    {
-     "label": "spectra 1.2: ABI mismatch"
-    },
-    {
-     "label": "plot 0.9: hook signature differs"
-    },
-    {
-     "label": "Disable both and continue? [Y/n]"
-    },
-    {
-     "label": "maps 3.0: ok"
-    }
-   ],
-   "answer": 1,
-   "explanation": "Ana needs plain words, with any jargon explained. “ABI mismatch” tells a newcomer nothing about what is wrong or which plugin version to get. The part “plot 0.9: hook signature differs” doesn't trouble Ana, though it would let Sam down.",
-   "review": false,
-   "pool": "transitions",
-   "moral": "A compatibility check should end with something to do.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0039",
-   "difficulty": 4.2,
-   "difficultyInputs": {
-    "level": 4,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "transitions",
-   "capstone": false,
-   "date": "2026-12-31",
-   "level": 4,
-   "serial": 39,
-   "kind": "failure",
-   "source": "two-versions",
-   "label": "Tap it",
-   "persona": {
-    "id": "ana",
-    "name": "Ana",
-    "who": "a first-year grad student",
-    "kind": "human",
-    "role": "user",
-    "level": "first-timer",
-    "goal": "Get the tool running today for her advisor's project.",
-    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-   },
-   "stage": "upgrade",
-   "artifactKind": "Upgrade guide",
-   "prompt": "Tap the part that lets Ana down.",
-   "choices": [
-    {
-     "label": "## If two versions are installed"
-    },
-    {
-     "label": "Purge the stale egg-link from site-packages."
-    },
-    {
-     "label": "Plugins are looked up in the usual order."
-    },
-    {
-     "label": "The version in use has a star beside it in the launcher window."
-    },
-    {
-     "label": "Your projects are not touched by any of this."
-    }
-   ],
-   "answer": 1,
-   "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. Three unexplained terms and no command. A newcomer could delete the wrong thing. The part “Plugins are looked up in the usual order.” doesn't trouble Ana, though it would let Sam down.",
-   "review": false,
-   "pool": "transitions",
-   "moral": "Help for a tangled setup has to untangle it, not name the knots.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0040",
-   "difficulty": 5.2,
-   "difficultyInputs": {
-    "level": 5,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "transitions",
-   "capstone": false,
-   "date": "2027-01-01",
-   "level": 5,
-   "serial": 40,
-   "kind": "failure",
-   "source": "roll-back",
-   "label": "Tap it",
-   "persona": {
-    "id": "leo",
-    "name": "Leo",
-    "who": "a lab scientist",
-    "kind": "human",
-    "role": "user",
-    "level": "occasional visitor",
-    "goal": "Rerun last spring's analysis on new data.",
-    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-   },
-   "stage": "upgrade",
-   "artifactKind": "Upgrade guide",
-   "prompt": "Tap the part that lets Leo down.",
-   "choices": [
-    {
-     "label": "## Going back to 1.x"
-    },
-    {
-     "label": "Roll back the environment in the normal way."
-    },
-    {
-     "label": "Runs made with 2.x can be opened in 1.x with a little work."
-    },
-    {
-     "label": "When the light on the status page turns green, the rollback is complete."
-    },
-    {
-     "label": "Rolling back never deletes results."
-    }
-   ],
-   "answer": 2,
-   "explanation": "Leo needs a worked example. What work? One example would spare a returning user an afternoon. The part “Roll back the environment in the normal way.” doesn't trouble Leo, though it would let Ana down.",
-   "review": false,
-   "pool": "transitions",
-   "moral": "An upgrade you can’t undo is one people will put off.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0041",
-   "difficulty": 6.3,
-   "difficultyInputs": {
-    "level": 6,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "agent",
-   "capstone": false,
-   "date": "2027-01-02",
-   "level": 6,
-   "serial": 41,
-   "kind": "failure",
-   "source": "deprecation-output",
-   "label": "Tap it",
-   "persona": {
-    "id": "relay",
-    "name": "Relay",
-    "who": "an AI coding agent working for a user",
-    "kind": "agent",
-    "role": "user",
-    "level": "daily power user",
-    "goal": "Run the tool for its user and report what happened.",
-    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-   },
-   "stage": "upgrade",
-   "artifactKind": "Command output",
-   "prompt": "Tap the part that lets Relay down.",
-   "choices": [
-    {
-     "label": "$ tracealign convert run1.raw --fast"
-    },
-    {
-     "label": "DeprecationWarning: legacy kwarg shim invoked"
-    },
-    {
-     "label": "The replacement takes different arguments."
-    },
-    {
-     "label": "(Lines in orange need your attention.)"
-    },
-    {
-     "label": "wrote run1.csv (1,204 rows)"
-    }
-   ],
-   "answer": 3,
-   "explanation": "Relay needs meaning in words, not color, symbols or layout. An agent reads text, not orange. The lines that matter need a word in front of them. The part “DeprecationWarning: legacy kwarg shim invoked” doesn't trouble Relay, though it would let Ana down.",
-   "review": true,
-   "pool": "transitions",
-   "moral": "A warning is only useful to someone who can tell what it warns about.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0042",
-   "parts": [
-    {
-     "id": "ux-d-0042a",
-     "kind": "failure",
-     "source": "api-rename",
-     "label": "Tap it",
-     "concept": "transitions",
-     "persona": {
-      "id": "sam",
-      "name": "Sam",
-      "who": "a research software engineer",
-      "kind": "human",
-      "role": "developer",
-      "level": "daily power user",
-      "goal": "Add support for a new file format to the tool.",
-      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-     },
-     "stage": "upgrade",
-     "artifactKind": "Upgrade guide",
-     "prompt": "Tap the part that lets Sam down.",
-     "choices": [
-      {
-       "label": "fit_model() is now fit(). Added in 2.4; fit_model() stops working in 3.0."
-      },
-      {
-       "label": "The arguments have been tidied up."
-      },
-      {
-       "label": "In your notebooks, change the calls to match."
-      },
-      {
-       "label": "After 3.0, the old name does nothing and exits with status 0."
-      }
-     ],
-     "answer": 1,
-     "explanation": "Sam needs exact details: types, defaults, return values. A developer needs each argument, its type and its default, old and new. The part “In your notebooks, change the calls to match.” doesn't trouble Sam, though it would let Leo down.",
-     "review": false,
-     "pool": "transitions",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0042b",
-     "kind": "failure",
-     "source": "api-rename",
-     "label": "Tap it",
-     "concept": "agent",
-     "persona": {
-      "id": "relay",
-      "name": "Relay",
-      "who": "an AI coding agent working for a user",
-      "kind": "agent",
-      "role": "user",
-      "level": "daily power user",
-      "goal": "Run the tool for its user and report what happened.",
-      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-     },
-     "stage": "upgrade",
-     "artifactKind": "Upgrade guide",
-     "prompt": "Tap the part that lets Relay down.",
-     "choices": [
-      {
-       "label": "fit_model() is now fit(). Added in 2.4; fit_model() stops working in 3.0."
-      },
-      {
-       "label": "The arguments have been tidied up."
-      },
-      {
-       "label": "In your notebooks, change the calls to match."
-      },
-      {
-       "label": "After 3.0, the old name does nothing and exits with status 0."
-      }
-     ],
-     "answer": 3,
-     "explanation": "Relay needs output a program can read. Status 0 tells a program that the fit ran. Nothing ran. The part “The arguments have been tidied up.” doesn't trouble Relay, though it would let Sam down.",
-     "review": true,
-     "pool": "transitions",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0042c",
-     "kind": "serves",
-     "source": "api-rename#fix3",
-     "label": "Who gains",
-     "concept": "agent",
-     "stage": "upgrade",
-     "change": "A fix for Relay's problem: Exit with status 2, and say to call fit() instead.",
-     "prompt": "Who in the cast does this change serve?",
-     "choices": [
-      {
-       "label": "The people: Ana, Leo, Sam"
-      },
-      {
-       "label": "The agent: Relay"
-      },
-      {
-       "label": "Both"
-      },
-      {
-       "label": "Neither"
-      }
-     ],
-     "answer": 2,
-     "explanation": "It gives output a program can read (needed by Relay), and a next step after an error (needed by Ana and Leo and Relay).",
-     "review": true,
-     "artifactKind": "Upgrade guide",
-     "cast": [
-      "ana",
-      "leo",
-      "sam",
-      "relay"
-     ],
-     "pool": "transitions",
-     "moral": "Silence that looks like success is the costliest kind of change.",
-     "maxAttempts": 2
-    }
-   ],
-   "difficulty": 8.5,
-   "difficultyInputs": {
-    "level": 8,
-    "personas": 2,
-    "problems": 3,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "transitions",
-   "capstone": true,
-   "date": "2027-01-03",
-   "level": "capstone",
-   "serial": 42
-  },
-  {
-   "id": "ux-d-0043",
-   "difficulty": 1.2,
-   "difficultyInputs": {
-    "level": 1,
-    "personas": 0,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "agent",
-   "capstone": false,
-   "date": "2027-01-04",
-   "level": 1,
-   "serial": 43,
-   "kind": "who",
-   "source": "removal-table",
-   "label": "Who",
-   "stage": "upgrade",
-   "artifactKind": "Upgrade guide",
-   "text": "Removed in 3.0         Since  Use instead\nfit_model(data, k: int) 2.4   fit(data, degree: int = 1) -> Fit\nread_raw(path: str)     2.6   load(path: str, strict: bool = True) -> Table\nCalls to a removed name exit with status 2 and name the replacement.",
-   "prompt": "It serves one of these people well. Which one?",
-   "choices": [
-    {
-     "label": "Relay",
-     "persona": {
-      "id": "relay",
-      "name": "Relay",
-      "who": "an AI coding agent working for a user",
-      "kind": "agent",
-      "role": "user",
-      "level": "daily power user",
-      "goal": "Run the tool for its user and report what happened.",
-      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-     }
-    },
-    {
-     "label": "Ana",
-     "persona": {
-      "id": "ana",
-      "name": "Ana",
-      "who": "a first-year grad student",
-      "kind": "human",
-      "role": "user",
-      "level": "first-timer",
-      "goal": "Get the tool running today for her advisor's project.",
-      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-     }
-    },
-    {
-     "label": "Leo",
-     "persona": {
-      "id": "leo",
-      "name": "Leo",
-      "who": "a lab scientist",
-      "kind": "human",
-      "role": "user",
-      "level": "occasional visitor",
-      "goal": "Rerun last spring's analysis on new data.",
-      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-     }
-    }
-   ],
-   "answer": 0,
-   "explanation": "It fits Relay's needs. Signatures and exit statuses mean nothing to a newcomer like Ana. No worked call for Leo to copy.",
-   "review": true,
-   "pool": "transitions",
-   "moral": "A precise table is a gift to some readers and a wall to others.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0044",
-   "difficulty": 2.2,
-   "difficultyInputs": {
-    "level": 2,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "transitions",
-   "capstone": false,
-   "date": "2027-01-05",
-   "level": 2,
-   "serial": 44,
-   "kind": "better",
-   "source": "upgrade-order",
-   "label": "Pick one",
-   "persona": {
-    "id": "ana",
-    "name": "Ana",
-    "who": "a first-year grad student",
-    "kind": "human",
-    "role": "user",
-    "level": "first-timer",
-    "goal": "Get the tool running today for her advisor's project.",
-    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-   },
-   "stage": "upgrade",
-   "artifactKind": "Release note",
-   "situation": "The top of a release announcement, written two ways.",
-   "prompt": "Which version works better for Ana?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "gridmerge 3.0 has a new logo, a faster parser and a tidier website!\nMany thanks to everyone who helped.\n[...]\nOld project files must be converted before you open them.",
-     "version": 0
-    },
-    {
-     "label": "Version B",
-     "text": "Before you open old projects in gridmerge 3.0, convert them:\n    gridmerge convert-old my-project\nAlso new: a faster parser.",
-     "version": 1
-    }
-   ],
-   "answer": 1,
-   "explanation": "Ana needs the most important thing first. Version A: The one thing every user must do comes last, after the celebration.",
-   "review": false,
-   "pool": "transitions",
-   "moral": "Put what breaks before what shines.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0045",
-   "difficulty": 3.2,
-   "difficultyInputs": {
-    "level": 3,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "transitions",
-   "capstone": false,
-   "date": "2027-01-06",
-   "level": 3,
-   "serial": 45,
-   "kind": "failure",
-   "source": "retire-notice",
-   "label": "Tap it",
-   "persona": {
-    "id": "sam",
-    "name": "Sam",
-    "who": "a research software engineer",
-    "kind": "human",
-    "role": "developer",
-    "level": "daily power user",
-    "goal": "Add support for a new file format to the tool.",
-    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-   },
-   "stage": "upgrade",
-   "artifactKind": "Deprecation notice",
-   "prompt": "Tap the part that lets Sam down.",
-   "choices": [
-    {
-     "label": "The report command is being retired. Its last release is 2.9, in June."
-    },
-    {
-     "label": "It is superseded by the declarative templating layer."
-    },
-    {
-     "label": "The new output has roughly the same fields."
-    },
-    {
-     "label": "Until June, report prints a decorative banner around the table."
-    }
-   ],
-   "answer": 2,
-   "explanation": "Sam needs exact details: types, defaults, return values. “Roughly” is no use to someone whose code reads those fields. The part “It is superseded by the declarative templating layer.” doesn't trouble Sam, though it would let Ana down.",
-   "review": false,
-   "pool": "transitions",
-   "moral": "Retiring something is a promise to say what comes next.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0046",
-   "difficulty": 4.2,
-   "difficultyInputs": {
-    "level": 4,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "transitions",
-   "capstone": false,
-   "date": "2027-01-07",
-   "level": 4,
-   "serial": 46,
-   "kind": "failure",
-   "source": "upgrade-steps",
-   "label": "Tap it",
-   "persona": {
-    "id": "leo",
-    "name": "Leo",
-    "who": "a lab scientist",
-    "kind": "human",
-    "role": "user",
-    "level": "occasional visitor",
-    "goal": "Rerun last spring's analysis on new data.",
-    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-   },
-   "stage": "upgrade",
-   "artifactKind": "Upgrade steps",
-   "prompt": "Tap the part that lets Leo down.",
-   "choices": [
-    {
-     "label": "1. Close any open projects."
-    },
-    {
-     "label": "2. Update the rest of your toolchain as needed."
-    },
-    {
-     "label": "3. Upgrade:\n    pip install --upgrade specfit"
-    },
-    {
-     "label": "4. Redo last season’s analysis the new way."
-    },
-    {
-     "label": "5. Press any key to finish."
-    }
-   ],
-   "answer": 3,
-   "explanation": "Leo needs a worked example. The new way is not shown. A returning user needs one example of it. The part “2. Update the rest of your toolchain as needed.” doesn't trouble Leo, though it would let Ana down.",
-   "review": false,
-   "pool": "transitions",
-   "moral": "The step that says “as needed” is the step nobody can follow.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0047",
-   "difficulty": 5.2,
-   "difficultyInputs": {
-    "level": 5,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "transitions",
-   "capstone": false,
-   "date": "2027-01-08",
-   "level": 5,
-   "serial": 47,
-   "kind": "failure",
-   "source": "api-rename",
-   "label": "Tap it",
-   "persona": {
-    "id": "leo",
-    "name": "Leo",
-    "who": "a lab scientist",
-    "kind": "human",
-    "role": "user",
-    "level": "occasional visitor",
-    "goal": "Rerun last spring's analysis on new data.",
-    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-   },
-   "stage": "upgrade",
-   "artifactKind": "Upgrade guide",
-   "prompt": "Tap the part that lets Leo down.",
-   "choices": [
-    {
-     "label": "fit_model() is now fit(). Added in 2.4; fit_model() stops working in 3.0."
-    },
-    {
-     "label": "The arguments have been tidied up."
-    },
-    {
-     "label": "In your notebooks, change the calls to match."
-    },
-    {
-     "label": "After 3.0, the old name does nothing and exits with status 0."
-    }
-   ],
-   "answer": 2,
-   "explanation": "Leo needs a worked example. No before-and-after example for someone who writes these calls twice a year. The part “The arguments have been tidied up.” doesn't trouble Leo, though it would let Sam down.",
-   "review": false,
-   "pool": "transitions",
-   "moral": "Silence that looks like success is the costliest kind of change.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0048",
-   "difficulty": 6.3,
-   "difficultyInputs": {
-    "level": 6,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "agent",
-   "capstone": false,
-   "date": "2027-01-09",
-   "level": 6,
-   "serial": 48,
-   "kind": "better",
-   "source": "support-dates",
-   "label": "Pick one",
-   "persona": {
-    "id": "relay",
-    "name": "Relay",
-    "who": "an AI coding agent working for a user",
-    "kind": "agent",
-    "role": "user",
-    "level": "daily power user",
-    "goal": "Run the tool for its user and report what happened.",
-    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-   },
-   "stage": "upgrade",
-   "artifactKind": "Support policy",
-   "situation": "Two ways to say which releases are still supported.",
-   "prompt": "Which version works better for Relay?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "We support recent releases for a reasonable time.",
-     "version": 0
-    },
-    {
-     "label": "Version B",
-     "text": "3.x: supported. 2.9: fixes until June 2027. 2.8 and earlier: not supported.",
-     "version": 1
-    }
-   ],
-   "answer": 1,
-   "explanation": "Relay needs which version does what. Version A: Neither “recent” nor “reasonable” says whether a given version is covered.",
-   "review": true,
-   "pool": "transitions",
-   "moral": "“Recent” is not a version number.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0049",
-   "parts": [
-    {
-     "id": "ux-d-0049a",
-     "kind": "failure",
-     "source": "two-versions",
-     "label": "Tap it",
-     "concept": "transitions",
-     "persona": {
-      "id": "sam",
-      "name": "Sam",
-      "who": "a research software engineer",
-      "kind": "human",
-      "role": "developer",
-      "level": "daily power user",
-      "goal": "Add support for a new file format to the tool.",
-      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-     },
-     "stage": "upgrade",
-     "artifactKind": "Upgrade guide",
-     "prompt": "Tap the part that lets Sam down.",
-     "choices": [
-      {
-       "label": "## If two versions are installed"
-      },
-      {
-       "label": "Purge the stale egg-link from site-packages."
-      },
-      {
-       "label": "Plugins are looked up in the usual order."
-      },
-      {
-       "label": "The version in use has a star beside it in the launcher window."
-      },
-      {
-       "label": "Your projects are not touched by any of this."
-      }
-     ],
-     "answer": 2,
-     "explanation": "Sam needs exact details: types, defaults, return values. A developer debugging this needs the actual order, folder by folder. The part “Purge the stale egg-link from site-packages.” doesn't trouble Sam, though it would let Ana down.",
-     "review": false,
-     "pool": "transitions",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0049b",
-     "kind": "failure",
-     "source": "two-versions",
-     "label": "Tap it",
-     "concept": "agent",
-     "persona": {
-      "id": "relay",
-      "name": "Relay",
-      "who": "an AI coding agent working for a user",
-      "kind": "agent",
-      "role": "user",
-      "level": "daily power user",
-      "goal": "Run the tool for its user and report what happened.",
-      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-     },
-     "stage": "upgrade",
-     "artifactKind": "Upgrade guide",
-     "prompt": "Tap the part that lets Relay down.",
-     "choices": [
-      {
-       "label": "## If two versions are installed"
-      },
-      {
-       "label": "Purge the stale egg-link from site-packages."
-      },
-      {
-       "label": "Plugins are looked up in the usual order."
-      },
-      {
-       "label": "The version in use has a star beside it in the launcher window."
-      },
-      {
-       "label": "Your projects are not touched by any of this."
-      }
-     ],
-     "answer": 3,
-     "explanation": "Relay needs meaning in words, not color, symbols or layout. A star in a window isn't text an agent can read. The part “Purge the stale egg-link from site-packages.” doesn't trouble Relay, though it would let Ana down.",
-     "review": true,
-     "pool": "transitions",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0049c",
-     "kind": "serves",
-     "source": "two-versions#fix3",
-     "label": "Who gains",
-     "concept": "agent",
-     "stage": "upgrade",
-     "change": "A fix for Relay's problem: Give a command that prints it: tracealign --version.",
-     "prompt": "Who in the cast does this change serve?",
-     "choices": [
-      {
-       "label": "The people: Ana, Leo, Sam"
-      },
-      {
-       "label": "The agent: Relay"
-      },
-      {
-       "label": "Both"
-      },
-      {
-       "label": "Neither"
-      }
-     ],
-     "answer": 2,
-     "explanation": "It gives meaning in words, not color, symbols or layout (needed by Relay), and an exact command to copy (needed by Ana).",
-     "review": true,
-     "artifactKind": "Upgrade guide",
-     "cast": [
-      "ana",
-      "leo",
-      "sam",
-      "relay"
-     ],
-     "pool": "transitions",
-     "moral": "Help for a tangled setup has to untangle it, not name the knots.",
-     "maxAttempts": 2
-    }
-   ],
-   "difficulty": 8.5,
-   "difficultyInputs": {
-    "level": 8,
-    "personas": 2,
-    "problems": 3,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "transitions",
-   "capstone": true,
-   "date": "2027-01-10",
-   "level": "capstone",
-   "serial": 49
-  },
-  {
-   "id": "ux-d-0050",
-   "difficulty": 1.1,
-   "difficultyInputs": {
-    "level": 1,
-    "personas": 0,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "transitions",
-   "capstone": false,
-   "date": "2027-01-11",
-   "level": 1,
-   "serial": 50,
-   "kind": "who",
-   "source": "before-now",
-   "label": "Who",
-   "stage": "upgrade",
-   "artifactKind": "Upgrade guide",
-   "text": "If you last used logsift a year ago:\n    before:  logsift replay run-2025-06-10\n    now:     logsift run --from run-2025-06-10\n    before:  logsift report\n    now:     logsift page",
-   "prompt": "It serves one of these people well. Which one?",
-   "choices": [
-    {
-     "label": "Sam",
-     "persona": {
-      "id": "sam",
-      "name": "Sam",
-      "who": "a research software engineer",
-      "kind": "human",
-      "role": "developer",
-      "level": "daily power user",
-      "goal": "Add support for a new file format to the tool.",
-      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-     }
-    },
-    {
-     "label": "Leo",
-     "persona": {
-      "id": "leo",
-      "name": "Leo",
-      "who": "a lab scientist",
-      "kind": "human",
-      "role": "user",
-      "level": "occasional visitor",
-      "goal": "Rerun last spring's analysis on new data.",
-      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-     }
-    },
-    {
-     "label": "Ana",
-     "persona": {
-      "id": "ana",
-      "name": "Ana",
-      "who": "a first-year grad student",
-      "kind": "human",
-      "role": "user",
-      "level": "first-timer",
-      "goal": "Get the tool running today for her advisor's project.",
-      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-     }
-    }
-   ],
-   "answer": 1,
-   "explanation": "It fits Leo's needs. Commands only: none of the types or return values Sam needs. It assumes the new version is installed and working, so Ana would be stuck at the start.",
-   "review": false,
-   "pool": "transitions",
-   "moral": "Returning users need a bridge from what they remember.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0051",
-   "difficulty": 2.2,
-   "difficultyInputs": {
-    "level": 2,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "transitions",
-   "capstone": false,
-   "date": "2027-01-12",
-   "level": 2,
-   "serial": 51,
-   "kind": "better",
-   "source": "changes-table",
-   "label": "Pick one",
-   "persona": {
-    "id": "sam",
-    "name": "Sam",
-    "who": "a research software engineer",
-    "kind": "human",
-    "role": "developer",
-    "level": "daily power user",
-    "goal": "Add support for a new file format to the tool.",
-    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-   },
-   "stage": "upgrade",
-   "artifactKind": "Upgrade guide",
-   "situation": "Two ways to list what changed in the programming interface.",
-   "prompt": "Which version works better for Sam?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "load(path) -> list            becomes  load(path, strict=True) -> Table\nsave(rows, path, mode=\"w\")    becomes  save(table, path)",
-     "version": 1
-    },
-    {
-     "label": "Version B",
-     "text": "We rethought how loading works. It is now simpler and more flexible,\nand most code will need only small changes.",
-     "version": 0
-    }
-   ],
-   "answer": 0,
-   "explanation": "Sam needs exact details: types, defaults, return values. Version B: No names, types or defaults to change code against.",
-   "review": false,
-   "pool": "transitions",
-   "moral": "Developers upgrade from a list, not a story.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0052",
-   "difficulty": 3.2,
-   "difficultyInputs": {
-    "level": 3,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "transitions",
-   "capstone": false,
-   "date": "2027-01-13",
-   "level": 3,
-   "serial": 52,
-   "kind": "failure",
-   "source": "plugin-check",
-   "label": "Tap it",
-   "persona": {
-    "id": "sam",
-    "name": "Sam",
-    "who": "a research software engineer",
-    "kind": "human",
-    "role": "developer",
-    "level": "daily power user",
-    "goal": "Add support for a new file format to the tool.",
-    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-   },
-   "stage": "upgrade",
-   "artifactKind": "Command output",
-   "prompt": "Tap the part that lets Sam down.",
-   "choices": [
-    {
-     "label": "$ cellcount plugins check"
-    },
-    {
-     "label": "spectra 1.2: ABI mismatch"
-    },
-    {
-     "label": "plot 0.9: hook signature differs"
-    },
-    {
-     "label": "Disable both and continue? [Y/n]"
-    },
-    {
-     "label": "maps 3.0: ok"
-    }
-   ],
-   "answer": 2,
-   "explanation": "Sam needs exact details: types, defaults, return values. Differs how? The plugin’s developer needs the expected signature and the one found. The part “spectra 1.2: ABI mismatch” doesn't trouble Sam, though it would let Ana down.",
-   "review": false,
-   "pool": "transitions",
-   "moral": "A compatibility check should end with something to do.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0053",
-   "difficulty": 4.2,
-   "difficultyInputs": {
-    "level": 4,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "transitions",
-   "capstone": false,
-   "date": "2027-01-14",
-   "level": 4,
-   "serial": 53,
-   "kind": "failure",
-   "source": "roll-back",
-   "label": "Tap it",
-   "persona": {
-    "id": "ana",
-    "name": "Ana",
-    "who": "a first-year grad student",
-    "kind": "human",
-    "role": "user",
-    "level": "first-timer",
-    "goal": "Get the tool running today for her advisor's project.",
-    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-   },
-   "stage": "upgrade",
-   "artifactKind": "Upgrade guide",
-   "prompt": "Tap the part that lets Ana down.",
-   "choices": [
-    {
-     "label": "## Going back to 1.x"
-    },
-    {
-     "label": "Roll back the environment in the normal way."
-    },
-    {
-     "label": "Runs made with 2.x can be opened in 1.x with a little work."
-    },
-    {
-     "label": "When the light on the status page turns green, the rollback is complete."
-    },
-    {
-     "label": "Rolling back never deletes results."
-    }
-   ],
-   "answer": 1,
-   "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. For someone who has never rolled anything back there is no normal way, and nothing to copy. The part “Runs made with 2.x can be opened in 1.x with a little work.” doesn't trouble Ana, though it would let Leo down.",
-   "review": false,
-   "pool": "transitions",
-   "moral": "An upgrade you can’t undo is one people will put off.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0054",
-   "difficulty": 5.2,
-   "difficultyInputs": {
-    "level": 5,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "transitions",
-   "capstone": false,
-   "date": "2027-01-15",
-   "level": 5,
-   "serial": 54,
-   "kind": "failure",
-   "source": "deprecation-output",
-   "label": "Tap it",
-   "persona": {
-    "id": "ana",
-    "name": "Ana",
-    "who": "a first-year grad student",
-    "kind": "human",
-    "role": "user",
-    "level": "first-timer",
-    "goal": "Get the tool running today for her advisor's project.",
-    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-   },
-   "stage": "upgrade",
-   "artifactKind": "Command output",
-   "prompt": "Tap the part that lets Ana down.",
-   "choices": [
-    {
-     "label": "$ cellcount convert run1.raw --fast"
-    },
-    {
-     "label": "DeprecationWarning: legacy kwarg shim invoked"
-    },
-    {
-     "label": "The replacement takes different arguments."
-    },
-    {
-     "label": "(Lines in orange need your attention.)"
-    },
-    {
-     "label": "wrote run1.csv (1,204 rows)"
-    }
-   ],
-   "answer": 1,
-   "explanation": "Ana needs plain words, with any jargon explained. Nothing a newcomer typed is called a “kwarg” or a “shim”; the warning never mentions --fast. The part “The replacement takes different arguments.” doesn't trouble Ana, though it would let Sam down.",
-   "review": false,
-   "pool": "transitions",
-   "moral": "A warning is only useful to someone who can tell what it warns about.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0055",
-   "difficulty": 6.3,
-   "difficultyInputs": {
-    "level": 6,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "agent",
-   "capstone": false,
-   "date": "2027-01-16",
-   "level": 6,
-   "serial": 55,
-   "kind": "better",
-   "source": "upgrade-run",
-   "label": "Pick one",
-   "persona": {
-    "id": "relay",
-    "name": "Relay",
-    "who": "an AI coding agent working for a user",
-    "kind": "agent",
-    "role": "user",
-    "level": "daily power user",
-    "goal": "Run the tool for its user and report what happened.",
-    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-   },
-   "stage": "upgrade",
-   "artifactKind": "Command output",
-   "situation": "Two ways the upgrade command could run.",
-   "prompt": "Which version works better for Relay?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "$ tracealign upgrade\nThis will convert 14 projects. Continue? [y/N]",
-     "version": 0
-    },
-    {
-     "label": "Version B",
-     "text": "$ tracealign upgrade --yes\nConverted 14 projects. Backups are in backups/.",
-     "version": 1
-    }
-   ],
-   "answer": 1,
-   "explanation": "Relay needs a way to run without answering questions. Version A: It waits for an answer that an unattended run can never give.",
-   "review": true,
-   "pool": "transitions",
-   "moral": "Unattended means nobody is there to say yes.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0056",
-   "parts": [
-    {
-     "id": "ux-d-0056a",
-     "kind": "failure",
-     "source": "breaking-notes",
-     "label": "Tap it",
-     "concept": "transitions",
-     "persona": {
-      "id": "ana",
-      "name": "Ana",
-      "who": "a first-year grad student",
-      "kind": "human",
-      "role": "user",
-      "level": "first-timer",
-      "goal": "Get the tool running today for her advisor's project.",
-      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-     },
-     "stage": "upgrade",
-     "artifactKind": "Release note",
-     "prompt": "Tap the part that lets Ana down.",
-     "choices": [
-      {
-       "label": "# meshprep 3.0"
-      },
-      {
-       "label": "We modernized the I/O stack and dropped the legacy shims."
-      },
-      {
-       "label": "load() now returns something more convenient."
-      },
-      {
-       "label": "Removed commands are shown crossed out in the picture on our website."
-      },
-      {
-       "label": "Upgrade with: pip install --upgrade meshprep"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Ana needs plain words, with any jargon explained. A newcomer can't tell whether anything they do is affected. The part “load() now returns something more convenient.” doesn't trouble Ana, though it would let Sam down.",
-     "review": false,
-     "pool": "transitions",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0056b",
-     "kind": "failure",
-     "source": "breaking-notes",
-     "label": "Tap it",
-     "concept": "agent",
-     "persona": {
-      "id": "relay",
-      "name": "Relay",
-      "who": "an AI coding agent working for a user",
-      "kind": "agent",
-      "role": "user",
-      "level": "daily power user",
-      "goal": "Run the tool for its user and report what happened.",
-      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-     },
-     "stage": "upgrade",
-     "artifactKind": "Release note",
-     "prompt": "Tap the part that lets Relay down.",
-     "choices": [
-      {
-       "label": "# meshprep 3.0"
-      },
-      {
-       "label": "We modernized the I/O stack and dropped the legacy shims."
-      },
-      {
-       "label": "load() now returns something more convenient."
-      },
-      {
-       "label": "Removed commands are shown crossed out in the picture on our website."
-      },
-      {
-       "label": "Upgrade with: pip install --upgrade meshprep"
-      }
-     ],
-     "answer": 3,
-     "explanation": "Relay needs meaning in words, not color, symbols or layout. A picture of crossed-out names tells an agent nothing. The part “We modernized the I/O stack and dropped the legacy shims.” doesn't trouble Relay, though it would let Ana down.",
-     "review": true,
-     "pool": "transitions",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0056c",
-     "kind": "serves",
-     "source": "breaking-notes#fix3",
-     "label": "Who gains",
-     "concept": "agent",
-     "stage": "upgrade",
-     "change": "A fix for Relay's problem: List the removed commands as text.",
-     "prompt": "Who in the cast does this change serve?",
-     "choices": [
-      {
-       "label": "The people: Ana, Leo, Sam"
-      },
-      {
-       "label": "The agent: Relay"
-      },
-      {
-       "label": "Both"
-      },
-      {
-       "label": "Neither"
-      }
-     ],
-     "answer": 1,
-     "explanation": "It gives meaning in words, not color, symbols or layout (needed by Relay).",
-     "review": true,
-     "artifactKind": "Release note",
-     "cast": [
-      "ana",
-      "leo",
-      "sam",
-      "relay"
-     ],
-     "pool": "transitions",
-     "moral": "“Modernized” is what it meant to the author, not to the reader.",
-     "maxAttempts": 2
-    }
-   ],
-   "difficulty": 8.5,
-   "difficultyInputs": {
-    "level": 8,
-    "personas": 2,
-    "problems": 3,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "transitions",
-   "capstone": true,
-   "date": "2027-01-17",
-   "level": "capstone",
-   "serial": 56
-  },
-  {
-   "id": "ux-d-0057",
-   "difficulty": 1.2,
-   "difficultyInputs": {
-    "level": 1,
-    "personas": 0,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "agent",
-   "capstone": false,
-   "date": "2027-01-18",
-   "level": 1,
-   "serial": 57,
    "kind": "who",
    "source": "issue-json",
    "label": "Who",
@@ -3879,22 +1987,22 @@ window.UDXFABLES_BANK = {
    "maxAttempts": 1
   },
   {
-   "id": "ux-d-0058",
-   "difficulty": 2.2,
+   "id": "ux-d-0030",
+   "difficulty": 2.3,
    "difficultyInputs": {
     "level": 2,
     "personas": 1,
     "problems": 1,
     "stages": 1,
-    "agent": 0
+    "agent": 1
    },
-   "concept": "community",
+   "concept": "accessibility",
    "capstone": false,
-   "date": "2027-01-19",
+   "date": "2026-12-22",
    "level": 2,
-   "serial": 58,
+   "serial": 30,
    "kind": "better",
-   "source": "forum-top",
+   "source": "menu-size",
    "label": "Pick one",
    "persona": {
     "id": "ana",
@@ -3906,86 +2014,91 @@ window.UDXFABLES_BANK = {
     "goal": "Get the tool running today for her advisor's project.",
     "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
    },
-   "stage": "get-help",
-   "artifactKind": "Forum post",
-   "situation": "Two ways a maintainer could announce a problem on the forum.",
+   "stage": "daily-use",
+   "artifactKind": "Menu",
+   "situation": "Two versions of the main menu.",
    "prompt": "Which version works better for Ana?",
    "choices": [
     {
      "label": "Version A",
-     "text": "Do not use 2.8: it can overwrite results. Stay on 2.7 or get 2.8.1.\nOther news this month: two new maintainers. [...]",
+     "text": "Open, Fit, Plot, More…",
      "version": 1
     },
     {
      "label": "Version B",
-     "text": "Hello everyone! It has been a busy month. We met in person, welcomed\ntwo new maintainers, and redesigned our stickers. [...]\nPlease do not use 2.8: it can overwrite results.",
+     "text": "New, Open, Convert, Merge, Fit, Plot, Export, Import, Sync, Clean,\nReplay, Diff, Share, Lock, Tag, Split, Audit, Report",
      "version": 0
     }
    ],
    "answer": 0,
-   "explanation": "Ana needs the most important thing first. Version B: The warning that matters comes last, after the news.",
-   "review": false,
-   "pool": "community",
-   "moral": "Lead with what people must do.",
+   "explanation": "Ana needs a few choices at a time. Version B: Eighteen choices at once, with nothing to say which matter.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Choices cost attention.",
    "maxAttempts": 1
   },
   {
-   "id": "ux-d-0059",
-   "difficulty": 3.2,
+   "id": "ux-d-0031",
+   "difficulty": 3.3,
    "difficultyInputs": {
     "level": 3,
     "personas": 1,
     "problems": 1,
     "stages": 1,
-    "agent": 0
+    "agent": 1
    },
-   "concept": "community",
+   "concept": "screens",
    "capstone": false,
-   "date": "2027-01-20",
+   "date": "2026-12-23",
    "level": 3,
-   "serial": 59,
+   "serial": 31,
    "kind": "failure",
-   "source": "faq-empty",
+   "source": "screen-upload",
    "label": "Tap it",
    "persona": {
-    "id": "leo",
-    "name": "Leo",
-    "who": "a lab scientist",
+    "id": "noor",
+    "name": "Noor",
+    "who": "a data analyst who uses a screen reader",
     "kind": "human",
     "role": "user",
-    "level": "occasional visitor",
-    "goal": "Rerun last spring's analysis on new data.",
-    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+    "level": "weekly user",
+    "goal": "Check this week’s results before the team meeting.",
+    "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
    },
-   "stage": "get-help",
-   "artifactKind": "Frequently asked question",
-   "prompt": "Tap the part that lets Leo down.",
+   "stage": "first-run",
+   "artifactKind": "Screen",
+   "prompt": "Tap the part that lets Noor down.",
    "choices": [
     {
-     "label": "Why is my plot empty?"
+     "label": "Upload your data",
+     "look": "title"
     },
     {
-     "label": "Usually because the mask is all-true."
+     "label": "Drop files onto this picture of a cloud (there is no other way)",
+     "look": "picture"
     },
     {
-     "label": "Compare your settings with those of a run that worked."
+     "label": "Only HDF5 stacks with a valid manifest",
+     "look": "text"
     },
     {
-     "label": "Still stuck? The send-file tool asks six questions, then sends us your file."
+     "label": "Upload limits: ask around",
+     "look": "link"
     },
     {
-     "label": "Empty plots are never saved over good ones."
+     "label": "Cancel",
+     "look": "button"
     }
    ],
-   "answer": 2,
-   "explanation": "Leo needs a worked example. A returning user would need one such comparison shown. The part “Usually because the mask is all-true.” doesn't trouble Leo, though it would let Ana down.",
-   "review": false,
-   "pool": "community",
-   "moral": "A good FAQ answers the question in the asker’s words.",
+   "answer": 1,
+   "explanation": "Noor needs a way that does not need a mouse. Without a mouse nothing can be dropped, so nothing can be uploaded. The part “Only HDF5 stacks with a valid manifest” doesn't trouble Noor, though it would let Ana down.",
+   "review": true,
+   "pool": "screens",
+   "moral": "If the only way in is a drag, some people stay outside.",
    "maxAttempts": 2
   },
   {
-   "id": "ux-d-0060",
+   "id": "ux-d-0032",
    "difficulty": 4.2,
    "difficultyInputs": {
     "level": 4,
@@ -3994,14 +2107,14 @@ window.UDXFABLES_BANK = {
     "stages": 1,
     "agent": 0
    },
-   "concept": "community",
+   "concept": "journey",
    "capstone": false,
-   "date": "2027-01-21",
+   "date": "2026-12-24",
    "level": 4,
-   "serial": 60,
-   "kind": "failure",
-   "source": "first-issue",
-   "label": "Tap it",
+   "serial": 32,
+   "kind": "now",
+   "source": "now-why-failed",
+   "label": "What now",
    "persona": {
     "id": "sam",
     "name": "Sam",
@@ -4012,35 +2125,543 @@ window.UDXFABLES_BANK = {
     "goal": "Add support for a new file format to the tool.",
     "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
    },
-   "stage": "contribute",
-   "artifactKind": "Good first issue",
-   "prompt": "Tap the part that lets Sam down.",
+   "stage": "daily-use",
+   "artifactKind": "Situation",
+   "situation": "Sam’s nightly run failed. The log says “failed, try again later”.",
+   "prompt": "What would help Sam most right now?",
    "choices": [
     {
-     "label": "Good first issue: make load faster for small files"
+     "label": "An animated progress bar"
     },
     {
-     "label": "You’ll want the profiling extras installed."
+     "label": "A worked example of a run"
     },
     {
-     "label": "It should keep doing what the old loader did."
+     "label": "A shorter log with fewer choices"
     },
     {
-     "label": "To claim it, click the squares that show a telescope."
-    },
-    {
-     "label": "Ask anything in the issue itself."
+     "label": "The cause of the failure, in the log"
     }
    ],
-   "answer": 2,
-   "explanation": "Sam needs exact details: types, defaults, return values. What exactly did it do? Without types and return values there is nothing to keep to. The part “You’ll want the profiling extras installed.” doesn't trouble Sam, though it would let Ana down.",
+   "answer": 3,
+   "explanation": "Sam needs the cause of an error. Trying again will not help until it is clear what went wrong.",
    "review": false,
-   "pool": "community",
-   "moral": "A “good first issue” is one a first-timer can start.",
+   "pool": "journey",
+   "moral": "“Try again” is not a reason.",
    "maxAttempts": 2
   },
   {
-   "id": "ux-d-0061",
+   "id": "ux-d-0033",
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": false,
+   "date": "2026-12-25",
+   "level": 5,
+   "serial": 33,
+   "kind": "failure",
+   "source": "st-launch",
+   "label": "Tap it",
+   "persona": {
+    "id": "tomas",
+    "name": "Tomas",
+    "who": "a developer on a neighboring team",
+    "kind": "human",
+    "role": "internal community",
+    "level": "builds on it daily",
+    "goal": "Keep their own software working as this one changes.",
+    "constraints": "Finds out about changes when something breaks, unless told."
+   },
+   "stage": "discover",
+   "artifactKind": "Announcement",
+   "prompt": "Tap the part that lets Tomas down.",
+   "choices": [
+    {
+     "label": "gridmerge 3 is here"
+    },
+    {
+     "label": "It leverages a paradigm-shifting substrate."
+    },
+    {
+     "label": "Colleagues: adjust your pipelines as appropriate."
+    },
+    {
+     "label": "A follow-up release comes after the summer, or so."
+    },
+    {
+     "label": "Next steps from leadership would be appreciated."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Tomas needs what changes for other teams. A neighboring team needs to know exactly what to adjust. The part “It leverages a paradigm-shifting substrate.” doesn't trouble Tomas, though it would let Grace down.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "Announce it for the people who were not in the room.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0034",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2026-12-26",
+   "level": 6,
+   "serial": 34,
+   "kind": "both",
+   "source": "tr-confirm",
+   "label": "For both",
+   "personas": [
+    {
+     "id": "ana",
+     "name": "Ana",
+     "who": "a first-year grad student",
+     "kind": "human",
+     "role": "user",
+     "level": "first-timer",
+     "goal": "Get the tool running today for her advisor's project.",
+     "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+    },
+    {
+     "id": "relay",
+     "name": "Relay",
+     "who": "an AI coding agent working for a user",
+     "kind": "agent",
+     "role": "user",
+     "level": "daily power user",
+     "goal": "Run the tool for its user and report what happened.",
+     "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+    }
+   ],
+   "stage": "daily-use",
+   "artifactKind": "Command output",
+   "situation": "Three ways meshprep could delete old results.",
+   "prompt": "Which version works for both Ana and Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "$ meshprep clean\nReally delete 52 files? Type the project name: ",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "$ meshprep clean\n(done)",
+     "version": 1
+    },
+    {
+     "label": "Version C",
+     "text": "$ meshprep clean\nMoved 52 old results to trash/. To bring them back: meshprep restore",
+     "version": 2
+    }
+   ],
+   "answer": 2,
+   "explanation": "Version A lets Relay down: An agent can’t answer, so it can’t clean up. Version B lets Ana and Relay down: It doesn’t say first what was deleted. Nothing says how to get the files back.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "Guard the person without locking out the program.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0035",
+   "parts": [
+    {
+     "id": "ux-d-0035a",
+     "kind": "failure",
+     "source": "ab-contributing",
+     "label": "Tap it",
+     "concept": "builders",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     },
+     "stage": "contribute",
+     "artifactKind": "Contributing guide",
+     "prompt": "Tap the part that lets Ana down.",
+     "choices": [
+      {
+       "label": "# Contributing to cellcount"
+      },
+      {
+       "label": "Architecture: an idempotent DAG of stages behind a thin shim."
+      },
+      {
+       "label": "Coding agents: there are no instructions for you. Do what the people do."
+      },
+      {
+       "label": "To see how a past fix was done, search the history yourself."
+      },
+      {
+       "label": "Pull requests need one approving review."
+      }
+     ],
+     "answer": 1,
+     "explanation": "Ana needs plain words, with any jargon explained. Four unexplained terms in one line: a newcomer can’t tell how the parts fit. The part “Coding agents: there are no instructions for you. Do what the people do.” doesn't trouble Ana, though it would let Forge and Relay down.",
+     "review": true,
+     "pool": "agent-builders",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0035b",
+     "kind": "failure",
+     "source": "ab-contributing",
+     "label": "Tap it",
+     "concept": "builders",
+     "persona": {
+      "id": "forge",
+      "name": "Forge",
+      "who": "an AI coding agent on the development team",
+      "kind": "agent",
+      "role": "developer",
+      "level": "daily contributor",
+      "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+      "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+     },
+     "stage": "contribute",
+     "artifactKind": "Contributing guide",
+     "prompt": "Tap the part that lets Forge down.",
+     "choices": [
+      {
+       "label": "# Contributing to cellcount"
+      },
+      {
+       "label": "Architecture: an idempotent DAG of stages behind a thin shim."
+      },
+      {
+       "label": "Coding agents: there are no instructions for you. Do what the people do."
+      },
+      {
+       "label": "To see how a past fix was done, search the history yourself."
+      },
+      {
+       "label": "Pull requests need one approving review."
+      }
+     ],
+     "answer": 2,
+     "explanation": "Forge needs written instructions for agents, such as an AGENTS.md file or an agent skill. An agent can’t watch the people. Setup, tests and conventions have to be written where agents look. The part “Architecture: an idempotent DAG of stages behind a thin shim.” doesn't trouble Forge, though it would let Ana down.",
+     "review": true,
+     "pool": "agent-builders",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0035c",
+     "kind": "gains",
+     "source": "ab-contributing#fix2",
+     "label": "Who gains",
+     "concept": "builders",
+     "stage": "contribute",
+     "change": "A fix: Add an AGENTS.md file: the setup command, the test command, the style check, and what never to edit by hand.",
+     "prompt": "Who does this change help most?",
+     "choices": [
+      {
+       "label": "Leo",
+       "persona": {
+        "id": "leo",
+        "name": "Leo",
+        "who": "a lab scientist",
+        "kind": "human",
+        "role": "user",
+        "level": "occasional visitor",
+        "goal": "Rerun last spring's analysis on new data.",
+        "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+       }
+      },
+      {
+       "label": "Forge",
+       "persona": {
+        "id": "forge",
+        "name": "Forge",
+        "who": "an AI coding agent on the development team",
+        "kind": "agent",
+        "role": "developer",
+        "level": "daily contributor",
+        "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+        "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+       }
+      },
+      {
+       "label": "Sam",
+       "persona": {
+        "id": "sam",
+        "name": "Sam",
+        "who": "a research software engineer",
+        "kind": "human",
+        "role": "developer",
+        "level": "daily power user",
+        "goal": "Add support for a new file format to the tool.",
+        "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+       }
+      }
+     ],
+     "answer": 1,
+     "explanation": "Forge needs written instructions for agents, such as an AGENTS.md file or an agent skill. No one else here was missing that.",
+     "review": true,
+     "pool": "agent-builders",
+     "moral": "Write the house rules where every new contributor will look, agents included.",
+     "maxAttempts": 1
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 1,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "builders",
+   "capstone": true,
+   "date": "2026-12-27",
+   "level": "capstone",
+   "serial": 35
+  },
+  {
+   "id": "ux-d-0036",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "journey",
+   "capstone": false,
+   "date": "2026-12-28",
+   "level": 1,
+   "serial": 36,
+   "kind": "now",
+   "source": "now-jargon",
+   "label": "What now",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "discover",
+   "artifactKind": "Situation",
+   "situation": "Ana is deciding whether gridmerge is for her. The page opens with “a declarative orchestration layer for heterogeneous tensors”.",
+   "prompt": "What would help Ana most right now?",
+   "choices": [
+    {
+     "label": "One sentence saying what it does, in everyday words"
+    },
+    {
+     "label": "Results as JSON"
+    },
+    {
+     "label": "Each function’s signature"
+    },
+    {
+     "label": "A list of changes by version"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Ana needs plain words, with any jargon explained. She can’t tell what it does, so she can’t tell whether she needs it.",
+   "review": false,
+   "pool": "journey",
+   "moral": "If they can’t tell what it is, they can’t tell it is for them.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0037",
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": false,
+   "date": "2026-12-29",
+   "level": 2,
+   "serial": 37,
+   "kind": "better",
+   "source": "st-ask",
+   "label": "Pick one",
+   "persona": {
+    "id": "imani",
+    "name": "Imani",
+    "who": "the project’s sponsor",
+    "kind": "human",
+    "role": "sponsor",
+    "level": "reads twice a year",
+    "goal": "Decide whether to keep funding the work, and explain why.",
+    "constraints": "Has ten minutes. Must be able to tell others what the money changed."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Funding update",
+   "situation": "Two ways to end a funding update.",
+   "prompt": "Which version works better for Imani?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Please decide by June 1: fund a third year at the same level, or\nclose the project in December.",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "We hope this conveys the value of the work, and look forward to a\nfruitful dialogue.",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Imani needs the decision that is wanted, and by when. Version B: It asks for nothing that can be decided.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "A decision needs a question and a date.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0038",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2026-12-30",
+   "level": 3,
+   "serial": 38,
+   "kind": "loses",
+   "source": "tr-install",
+   "label": "Who loses",
+   "stage": "install",
+   "artifactKind": "Install steps",
+   "version": 1,
+   "situation": "Three install sections.",
+   "text": "Just run the magic installer! It picks everything for you.",
+   "prompt": "Suppose this version is chosen. Who loses out?",
+   "choices": [
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "Sam needs which version does what. It doesn’t say which versions it installs. The others get what they need from it.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "Lead with the common case; link the rest.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0039",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "builders",
+   "capstone": false,
+   "date": "2026-12-31",
+   "level": 4,
+   "serial": 39,
+   "kind": "failure",
+   "source": "ab-tests",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "contribute",
+   "artifactKind": "Test guide",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "## Running the tests"
+    },
+    {
+     "label": "Open the test dashboard and check that every bar is green."
+    },
+    {
+     "label": "The suite is hermetic and runs under the fixture harness."
+    },
+    {
+     "label": "Write new tests the way the old ones are written."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Ana needs plain words, with any jargon explained. A newcomer can’t tell what that means for them. The part “Open the test dashboard and check that every bar is green.” doesn't trouble Ana, though it would let Forge and Relay down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "A test result has to reach whoever made the change, in a form they can read.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0040",
    "difficulty": 5.2,
    "difficultyInputs": {
     "level": 5,
@@ -4051,9 +2672,9 @@ window.UDXFABLES_BANK = {
    },
    "concept": "community",
    "capstone": false,
-   "date": "2027-01-22",
+   "date": "2027-01-01",
    "level": 5,
-   "serial": 61,
+   "serial": 40,
    "kind": "failure",
    "source": "review-bot",
    "label": "Tap it",
@@ -4095,6 +2716,1467 @@ window.UDXFABLES_BANK = {
    "maxAttempts": 2
   },
   {
+   "id": "ux-d-0041",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-01-02",
+   "level": 6,
+   "serial": 41,
+   "kind": "failure",
+   "source": "first-form",
+   "label": "Tap it",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "first-run",
+   "artifactKind": "Sign-up form",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "Create your tracealign project"
+    },
+    {
+     "label": "Fill in all 31 labeled fields, required or not, before the first run."
+    },
+    {
+     "label": "To copy an earlier project, follow the same steps as for that one."
+    },
+    {
+     "label": "A program that creates a project gets a styled web page as its answer."
+    },
+    {
+     "label": "You can rename the project at any time."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Relay needs output a program can read. A program needs the new project’s identifier as data, not decoration. The part “Fill in all 31 labeled fields, required or not, before the first run.” doesn't trouble Relay, though it would let Ana and Leo down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Every field is a reason to stop.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0042",
+   "parts": [
+    {
+     "id": "ux-d-0042a",
+     "kind": "failure",
+     "source": "upgrade-steps",
+     "label": "Tap it",
+     "concept": "transitions",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     },
+     "stage": "upgrade",
+     "artifactKind": "Upgrade steps",
+     "prompt": "Tap the part that lets Ana down.",
+     "choices": [
+      {
+       "label": "1. Close any open projects."
+      },
+      {
+       "label": "2. Update the rest of your toolchain as needed."
+      },
+      {
+       "label": "3. Upgrade:\n    pip install --upgrade tidyrun"
+      },
+      {
+       "label": "4. Redo last season’s analysis the new way."
+      },
+      {
+       "label": "5. Press any key to finish."
+      }
+     ],
+     "answer": 1,
+     "explanation": "Ana needs what to have before starting. It doesn't say what has to be updated, or to which version, before step 3 can work. The part “4. Redo last season’s analysis the new way.” doesn't trouble Ana, though it would let Leo down.",
+     "review": false,
+     "pool": "transitions",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0042b",
+     "kind": "failure",
+     "source": "upgrade-steps",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "upgrade",
+     "artifactKind": "Upgrade steps",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "1. Close any open projects."
+      },
+      {
+       "label": "2. Update the rest of your toolchain as needed."
+      },
+      {
+       "label": "3. Upgrade:\n    pip install --upgrade tidyrun"
+      },
+      {
+       "label": "4. Redo last season’s analysis the new way."
+      },
+      {
+       "label": "5. Press any key to finish."
+      }
+     ],
+     "answer": 4,
+     "explanation": "Relay needs a way to run without answering questions. There is no one at the keyboard when an agent runs this. The part “2. Update the rest of your toolchain as needed.” doesn't trouble Relay, though it would let Ana down.",
+     "review": true,
+     "pool": "transitions",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0042c",
+     "kind": "serves",
+     "source": "upgrade-steps#fix4",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "upgrade",
+     "change": "A fix for Relay's problem: Finish without waiting for a key.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 1,
+     "explanation": "It gives a way to run without answering questions (needed by Relay).",
+     "review": true,
+     "artifactKind": "Upgrade steps",
+     "cast": [
+      "ana",
+      "leo",
+      "sam",
+      "relay"
+     ],
+     "pool": "transitions",
+     "moral": "The step that says “as needed” is the step nobody can follow.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "transitions",
+   "capstone": true,
+   "date": "2027-01-03",
+   "level": "capstone",
+   "serial": 42
+  },
+  {
+   "id": "ux-d-0043",
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": false,
+   "date": "2027-01-04",
+   "level": 1,
+   "serial": 43,
+   "kind": "who",
+   "source": "st-who-sponsor",
+   "label": "Who",
+   "stage": "discover",
+   "artifactKind": "One-page summary",
+   "text": "What changed: two labs finish in a day what took a week.\nIn everyday words: it finds faults in sensor data early.\nWhat we ask: approve year three by June 1.",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Victor",
+     "persona": {
+      "id": "victor",
+      "name": "Victor",
+      "who": "the team’s line manager",
+      "kind": "human",
+      "role": "line manager",
+      "level": "reads every month",
+      "goal": "Keep the team healthy, and find help where it is missing.",
+      "constraints": "Looks after people on several projects. Doesn’t use the tool."
+     }
+    },
+    {
+     "label": "Imani",
+     "persona": {
+      "id": "imani",
+      "name": "Imani",
+      "who": "the project’s sponsor",
+      "kind": "human",
+      "role": "sponsor",
+      "level": "reads twice a year",
+      "goal": "Decide whether to keep funding the work, and explain why.",
+      "constraints": "Has ten minutes. Must be able to tell others what the money changed."
+     }
+    },
+    {
+     "label": "Mei",
+     "persona": {
+      "id": "mei",
+      "name": "Mei",
+      "who": "the project manager",
+      "kind": "human",
+      "role": "project manager",
+      "level": "reads every week",
+      "goal": "Know whether the next date will be met, and what could stop it.",
+      "constraints": "Plans several projects that depend on each other."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "It fits Imani's needs. Nothing on who has too much to do, which a line manager looks for. No schedule for a project manager.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "A sponsor reads for the difference and the decision.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0044",
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2027-01-05",
+   "level": 2,
+   "serial": 44,
+   "kind": "both",
+   "source": "tr-rename",
+   "label": "For both",
+   "personas": [
+    {
+     "id": "leo",
+     "name": "Leo",
+     "who": "a lab scientist",
+     "kind": "human",
+     "role": "user",
+     "level": "occasional visitor",
+     "goal": "Rerun last spring's analysis on new data.",
+     "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+    },
+    {
+     "id": "sam",
+     "name": "Sam",
+     "who": "a research software engineer",
+     "kind": "human",
+     "role": "developer",
+     "level": "daily power user",
+     "goal": "Add support for a new file format to the tool.",
+     "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+    }
+   ],
+   "stage": "upgrade",
+   "artifactKind": "Release note",
+   "situation": "Three ways to rename an option.",
+   "prompt": "Which version works for both Leo and Sam?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Since 3.0, --out FILE replaces --output. The old name works until 4.0.",
+     "version": 2
+    },
+    {
+     "label": "Version B",
+     "text": "--output is now --out. The old name stops working today.",
+     "version": 0
+    },
+    {
+     "label": "Version C",
+     "text": "--output stays. We will not say what --out is for.",
+     "version": 1
+    }
+   ],
+   "answer": 0,
+   "explanation": "Version B lets Leo and Sam down: Everything that uses the old name breaks today. Version C lets Sam down: A developer can’t tell what the new option does.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "Move forward and leave a bridge.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0045",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "builders",
+   "capstone": false,
+   "date": "2027-01-06",
+   "level": 3,
+   "serial": 45,
+   "kind": "failure",
+   "source": "ab-ticket",
+   "label": "Tap it",
+   "persona": {
+    "id": "forge",
+    "name": "Forge",
+    "who": "an AI coding agent on the development team",
+    "kind": "agent",
+    "role": "developer",
+    "level": "daily contributor",
+    "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+    "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+   },
+   "stage": "contribute",
+   "artifactKind": "Ticket",
+   "prompt": "Tap the part that lets Forge down.",
+   "choices": [
+    {
+     "label": "Ticket 412: export is slow"
+    },
+    {
+     "label": "Make it faster, as we discussed in the meeting."
+    },
+    {
+     "label": "Background: the exporter flushes through the buffered sink of the IO layer."
+    },
+    {
+     "label": "Last time this happened, someone fixed it somehow."
+    },
+    {
+     "label": "Assigned to: the export team."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Forge needs a written specification, with what “done” means. The meeting isn’t in the ticket. Nothing says how fast is fast enough, or how anyone would check. The part “Background: the exporter flushes through the buffered sink of the IO layer.” doesn't trouble Forge, though it would let Ana down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "A ticket says what to build only when it says what done means.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0046",
+   "difficulty": 4.2,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-01-07",
+   "level": 4,
+   "serial": 46,
+   "kind": "failure",
+   "source": "first-issue",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "contribute",
+   "artifactKind": "Good first issue",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Good first issue: make load faster for small files"
+    },
+    {
+     "label": "You’ll want the profiling extras installed."
+    },
+    {
+     "label": "It should keep doing what the old loader did."
+    },
+    {
+     "label": "To claim it, click the squares that show a telescope."
+    },
+    {
+     "label": "Ask anything in the issue itself."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. What exactly did it do? Without types and return values there is nothing to keep to. The part “You’ll want the profiling extras installed.” doesn't trouble Sam, though it would let Ana down.",
+   "review": false,
+   "pool": "community",
+   "moral": "A “good first issue” is one a first-timer can start.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0047",
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-01-08",
+   "level": 5,
+   "serial": 47,
+   "kind": "failure",
+   "source": "recover-window",
+   "label": "Tap it",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Error message",
+   "prompt": "Tap the part that lets Leo down.",
+   "choices": [
+    {
+     "label": "Saving failed: the disk is full. Free some space and save again."
+    },
+    {
+     "label": "Or choose one of the fourteen ways to recover listed here."
+    },
+    {
+     "label": "Recovered files use the usual naming."
+    },
+    {
+     "label": "Nothing else runs until someone answers this message."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Leo needs a few choices at a time. Fourteen ways out, at a bad moment, is as good as none. The part “Recovered files use the usual naming.” doesn't trouble Leo, though it would let Sam down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "When things go wrong, offer one good way out.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0048",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-01-09",
+   "level": 6,
+   "serial": 48,
+   "kind": "failure",
+   "source": "screen-update",
+   "label": "Tap it",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Screen",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "Update available",
+     "look": "title"
+    },
+    {
+     "label": "Migrates your schema to the new ORM layer",
+     "look": "text"
+    },
+    {
+     "label": "What changed: the interface",
+     "look": "link"
+    },
+    {
+     "label": "The program waits here until someone answers",
+     "look": "text"
+    },
+    {
+     "label": "Update",
+     "look": "button"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Relay needs a way to run without answering questions. With nobody there it waits forever. The part “Migrates your schema to the new ORM layer” doesn't trouble Relay, though it would let Ana down.",
+   "review": true,
+   "pool": "screens",
+   "moral": "An update screen has one question to answer: what now?",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0049",
+   "parts": [
+    {
+     "id": "ux-d-0049a",
+     "kind": "failure",
+     "source": "api-rename",
+     "label": "Tap it",
+     "concept": "transitions",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     },
+     "stage": "upgrade",
+     "artifactKind": "Upgrade guide",
+     "prompt": "Tap the part that lets Sam down.",
+     "choices": [
+      {
+       "label": "fit_model() is now fit(). Added in 2.4; fit_model() stops working in 3.0."
+      },
+      {
+       "label": "The arguments have been tidied up."
+      },
+      {
+       "label": "In your notebooks, change the calls to match."
+      },
+      {
+       "label": "After 3.0, the old name does nothing and exits with status 0."
+      }
+     ],
+     "answer": 1,
+     "explanation": "Sam needs exact details: types, defaults, return values. A developer needs each argument, its type and its default, old and new. The part “In your notebooks, change the calls to match.” doesn't trouble Sam, though it would let Leo down.",
+     "review": false,
+     "pool": "transitions",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0049b",
+     "kind": "failure",
+     "source": "api-rename",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "upgrade",
+     "artifactKind": "Upgrade guide",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "fit_model() is now fit(). Added in 2.4; fit_model() stops working in 3.0."
+      },
+      {
+       "label": "The arguments have been tidied up."
+      },
+      {
+       "label": "In your notebooks, change the calls to match."
+      },
+      {
+       "label": "After 3.0, the old name does nothing and exits with status 0."
+      }
+     ],
+     "answer": 3,
+     "explanation": "Relay needs output a program can read. Status 0 tells a program that the fit ran. Nothing ran. The part “The arguments have been tidied up.” doesn't trouble Relay, though it would let Sam down.",
+     "review": true,
+     "pool": "transitions",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0049c",
+     "kind": "serves",
+     "source": "api-rename#fix3",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "upgrade",
+     "change": "A fix for Relay's problem: Exit with status 2, and say to call fit() instead.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 2,
+     "explanation": "It gives output a program can read (needed by Relay), and a next step after an error (needed by Ana and Leo and Relay).",
+     "review": true,
+     "artifactKind": "Upgrade guide",
+     "cast": [
+      "ana",
+      "leo",
+      "sam",
+      "relay"
+     ],
+     "pool": "transitions",
+     "moral": "Silence that looks like success is the costliest kind of change.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "transitions",
+   "capstone": true,
+   "date": "2027-01-10",
+   "level": "capstone",
+   "serial": 49
+  },
+  {
+   "id": "ux-d-0050",
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2027-01-11",
+   "level": 1,
+   "serial": 50,
+   "kind": "loses",
+   "source": "tr-docs",
+   "label": "Who loses",
+   "stage": "daily-use",
+   "artifactKind": "Documentation",
+   "version": 1,
+   "situation": "Three ways to document replay.",
+   "text": "Try it:\n    cellcount replay run-2026-03-14",
+   "prompt": "Suppose this version is chosen. Who loses out?",
+   "choices": [
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. No types, defaults or return value. The others get what they need from it.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "One example and one signature: room for both.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0051",
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "builders",
+   "capstone": false,
+   "date": "2027-01-12",
+   "level": 2,
+   "serial": 51,
+   "kind": "better",
+   "source": "ab-b-ticket",
+   "label": "Pick one",
+   "persona": {
+    "id": "forge",
+    "name": "Forge",
+    "who": "an AI coding agent on the development team",
+    "kind": "agent",
+    "role": "developer",
+    "level": "daily contributor",
+    "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+    "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+   },
+   "stage": "contribute",
+   "artifactKind": "Ticket",
+   "situation": "Two tickets for the same work.",
+   "prompt": "Which version works better for Forge?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Import: accept .tsv files as well as .csv.\nDone when tests/test_import_tsv.py passes and the docs list .tsv.",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "Improve the import.",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Forge needs a written specification, with what “done” means and a test command whose result it can read. Version B: Improve how, and when is it finished? Nothing says how the work would be checked.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Done is a test, not a feeling.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0052",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "screens",
+   "capstone": false,
+   "date": "2027-01-13",
+   "level": 3,
+   "serial": 52,
+   "kind": "failure",
+   "source": "screen-update",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Screen",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Update available",
+     "look": "title"
+    },
+    {
+     "label": "Migrates your schema to the new ORM layer",
+     "look": "text"
+    },
+    {
+     "label": "What changed: the interface",
+     "look": "link"
+    },
+    {
+     "label": "The program waits here until someone answers",
+     "look": "text"
+    },
+    {
+     "label": "Update",
+     "look": "button"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. A developer needs the names and types that changed. The part “Migrates your schema to the new ORM layer” doesn't trouble Sam, though it would let Ana down.",
+   "review": true,
+   "pool": "screens",
+   "moral": "An update screen has one question to answer: what now?",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0053",
+   "difficulty": 4.2,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "journey",
+   "capstone": false,
+   "date": "2027-01-14",
+   "level": 4,
+   "serial": 53,
+   "kind": "now",
+   "source": "now-build-on",
+   "label": "What now",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "contribute",
+   "artifactKind": "Situation",
+   "situation": "Sam is writing a plugin and has the tutorial open. It shows three nice examples of calls.",
+   "prompt": "What would help Sam most right now?",
+   "choices": [
+    {
+     "label": "A shorter page"
+    },
+    {
+     "label": "Plainer wording in the tutorial"
+    },
+    {
+     "label": "A fourth worked example"
+    },
+    {
+     "label": "Each function’s types, defaults and return values"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Sam needs exact details: types, defaults, return values. Examples show some calls; a plugin has to handle all of them.",
+   "review": false,
+   "pool": "journey",
+   "moral": "Examples start a plugin; a reference finishes it.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0054",
+   "difficulty": 5.2,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-01-15",
+   "level": 5,
+   "serial": 54,
+   "kind": "failure",
+   "source": "forum-answer",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "get-help",
+   "artifactKind": "Forum answer",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Question: merge drops my last column. What can I do?"
+    },
+    {
+     "label": "Answer: rebuild from HEAD with the trailing-delim patch."
+    },
+    {
+     "label": "Or use the option that changes how columns are read."
+    },
+    {
+     "label": "Then press OK in the window that asks if it is fixed."
+    },
+    {
+     "label": "The fix reached everyone in release 2.7."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. Which option, with what values and default? A developer needs its exact form. The part “Answer: rebuild from HEAD with the trailing-delim patch.” doesn't trouble Sam, though it would let Ana down.",
+   "review": false,
+   "pool": "community",
+   "moral": "An answer is written for the person who asked, and everyone after.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0055",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-01-16",
+   "level": 6,
+   "serial": 55,
+   "kind": "failure",
+   "source": "sensor-list",
+   "label": "Tap it",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Sensor list",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "Sensors"
+    },
+    {
+     "label": "All 900 sensors are listed at once, with every reading from today."
+    },
+    {
+     "label": "Positions use the customary coordinates."
+    },
+    {
+     "label": "The list is sent to programs as loose prose."
+    },
+    {
+     "label": "Press R to refresh."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Relay needs output a program can read. A program would have to guess where each reading begins and ends. The part “All 900 sensors are listed at once, with every reading from today.” doesn't trouble Relay, though it would let Ana and Leo down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Start small, and let people ask for more.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0056",
+   "parts": [
+    {
+     "id": "ux-d-0056a",
+     "kind": "failure",
+     "source": "two-versions",
+     "label": "Tap it",
+     "concept": "transitions",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     },
+     "stage": "upgrade",
+     "artifactKind": "Upgrade guide",
+     "prompt": "Tap the part that lets Sam down.",
+     "choices": [
+      {
+       "label": "## If two versions are installed"
+      },
+      {
+       "label": "Purge the stale egg-link from site-packages."
+      },
+      {
+       "label": "Plugins are looked up in the usual order."
+      },
+      {
+       "label": "The version in use has a star beside it in the launcher window."
+      },
+      {
+       "label": "Your projects are not touched by any of this."
+      }
+     ],
+     "answer": 2,
+     "explanation": "Sam needs exact details: types, defaults, return values. A developer debugging this needs the actual order, folder by folder. The part “Purge the stale egg-link from site-packages.” doesn't trouble Sam, though it would let Ana down.",
+     "review": false,
+     "pool": "transitions",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0056b",
+     "kind": "failure",
+     "source": "two-versions",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "upgrade",
+     "artifactKind": "Upgrade guide",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "## If two versions are installed"
+      },
+      {
+       "label": "Purge the stale egg-link from site-packages."
+      },
+      {
+       "label": "Plugins are looked up in the usual order."
+      },
+      {
+       "label": "The version in use has a star beside it in the launcher window."
+      },
+      {
+       "label": "Your projects are not touched by any of this."
+      }
+     ],
+     "answer": 3,
+     "explanation": "Relay needs meaning in words, not color, symbols or layout. A star in a window isn't text an agent can read. The part “Purge the stale egg-link from site-packages.” doesn't trouble Relay, though it would let Ana down.",
+     "review": true,
+     "pool": "transitions",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0056c",
+     "kind": "serves",
+     "source": "two-versions#fix3",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "upgrade",
+     "change": "A fix for Relay's problem: Give a command that prints it: tracealign --version.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 2,
+     "explanation": "It gives meaning in words, not color, symbols or layout (needed by Relay), and an exact command to copy (needed by Ana).",
+     "review": true,
+     "artifactKind": "Upgrade guide",
+     "cast": [
+      "ana",
+      "leo",
+      "sam",
+      "relay"
+     ],
+     "pool": "transitions",
+     "moral": "Help for a tangled setup has to untangle it, not name the knots.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "transitions",
+   "capstone": true,
+   "date": "2027-01-17",
+   "level": "capstone",
+   "serial": 56
+  },
+  {
+   "id": "ux-d-0057",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-01-18",
+   "level": 1,
+   "serial": 57,
+   "kind": "who",
+   "source": "upgrade-short",
+   "label": "Who",
+   "stage": "upgrade",
+   "artifactKind": "Upgrade steps",
+   "text": "You need Python 3.11 or later. Check with:\n    python3 --version\nUpgrade:\n    pip install --upgrade cellcount\nTry it, and answer the two questions it asks:\n    cellcount demo",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Relay",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "It fits Leo's needs. The demo asks questions, and Relay can't answer them. Nothing about what changed in the interface, which Sam has to code against.",
+   "review": true,
+   "pool": "transitions",
+   "moral": "Short steps serve the person who only wants to get back to work.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0058",
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "screens",
+   "capstone": false,
+   "date": "2027-01-19",
+   "level": 2,
+   "serial": 58,
+   "kind": "better",
+   "source": "screen-icons",
+   "label": "Pick one",
+   "persona": {
+    "id": "noor",
+    "name": "Noor",
+    "who": "a data analyst who uses a screen reader",
+    "kind": "human",
+    "role": "user",
+    "level": "weekly user",
+    "goal": "Check this week’s results before the team meeting.",
+    "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Screen",
+   "situation": "Two toolbars for the same screen.",
+   "prompt": "Which version works better for Noor?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "[ ⟳ ] [ ⤓ ] [ ⌗ ] [ ◐ ]",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "[ ⟳ Refresh ] [ ⤓ Download ] [ ⌗ Grid ] [ ◐ Dark ]",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Noor needs a text label on every control and picture. Version A: None of the four buttons has a name.",
+   "review": true,
+   "pool": "screens",
+   "moral": "A picture of a thing is not its name.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0059",
+   "difficulty": 3.2,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "journey",
+   "capstone": false,
+   "date": "2027-01-20",
+   "level": 3,
+   "serial": 59,
+   "kind": "order",
+   "source": "order-first-day",
+   "label": "Journey",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "discover",
+   "artifactKind": "Journey",
+   "situation": "Ana’s first day with tidyrun.",
+   "prompt": "Tap the steps in the order they happen.",
+   "choices": [
+    {
+     "label": "Runs it on the sample data"
+    },
+    {
+     "label": "Installs it"
+    },
+    {
+     "label": "Checks that she has what it needs"
+    },
+    {
+     "label": "Reads one sentence saying what it does"
+    }
+   ],
+   "answer": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "explanation": "Each step needs the one before it: Reads one sentence saying what it does; then Checks that she has what it needs; then Installs it; then Runs it on the sample data.",
+   "review": false,
+   "pool": "journey",
+   "moral": "People arrive one step at a time.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0060",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": false,
+   "date": "2027-01-21",
+   "level": 4,
+   "serial": 60,
+   "kind": "failure",
+   "source": "st-roadmap",
+   "label": "Tap it",
+   "persona": {
+    "id": "grace",
+    "name": "Grace",
+    "who": "a teacher who found the project online",
+    "kind": "human",
+    "role": "external community",
+    "level": "new to it",
+    "goal": "See whether the class could use it, and lend a hand.",
+    "constraints": "Outside the field and the organization. Knows nobody on the team."
+   },
+   "stage": "discover",
+   "artifactKind": "Roadmap",
+   "prompt": "Tap the part that lets Grace down.",
+   "choices": [
+    {
+     "label": "cellcount: where we are going"
+    },
+    {
+     "label": "Next: a new engine, when it is ready."
+    },
+    {
+     "label": "Teams that build on us should keep an eye out."
+    },
+    {
+     "label": "Want to shape this? You know where to find us."
+    },
+    {
+     "label": "Why this engine: the benefits are clear."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Grace needs how to take part. Someone outside does not know where to find you. The part “Next: a new engine, when it is ready.” doesn't trouble Grace, though it would let Mei down.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "A roadmap without dates or doors is a wish list.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0061",
+   "difficulty": 5.2,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-01-22",
+   "level": 5,
+   "serial": 61,
+   "kind": "failure",
+   "source": "review-bot",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "contribute",
+   "artifactKind": "Review comment",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Automatic review of change 88"
+    },
+    {
+     "label": "Style: E501, W605"
+    },
+    {
+     "label": "Interface: a public function changed."
+    },
+    {
+     "label": "Overall: 🙂 🙂 🙁"
+    },
+    {
+     "label": "To run this again: tracealign check 88"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. Which function, from what to what? The developer has to go and find out. The part “Style: E501, W605” doesn't trouble Sam, though it would let Ana down.",
+   "review": false,
+   "pool": "community",
+   "moral": "Feedback that cannot be acted on is only a verdict.",
+   "maxAttempts": 2
+  },
+  {
    "id": "ux-d-0062",
    "difficulty": 6.3,
    "difficultyInputs": {
@@ -4109,6 +4191,476 @@ window.UDXFABLES_BANK = {
    "date": "2027-01-23",
    "level": 6,
    "serial": 62,
+   "kind": "better",
+   "source": "shortcut-keys",
+   "label": "Pick one",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Documentation",
+   "situation": "Two ways to let people mark a row to skip.",
+   "prompt": "Which version works better for Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Right-click the row with the mouse, then click Skip.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "Move to the row and press S. (Or right-click it and choose Skip.)",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Relay needs a way that does not need a mouse. Version A: It can only be done with a mouse.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Give every action a key.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0063",
+   "parts": [
+    {
+     "id": "ux-d-0063a",
+     "kind": "failure",
+     "source": "breaking-notes",
+     "label": "Tap it",
+     "concept": "transitions",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     },
+     "stage": "upgrade",
+     "artifactKind": "Release note",
+     "prompt": "Tap the part that lets Ana down.",
+     "choices": [
+      {
+       "label": "# meshprep 3.0"
+      },
+      {
+       "label": "We modernized the I/O stack and dropped the legacy shims."
+      },
+      {
+       "label": "load() now returns something more convenient."
+      },
+      {
+       "label": "Removed commands are shown crossed out in the picture on our website."
+      },
+      {
+       "label": "Upgrade with: pip install --upgrade meshprep"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Ana needs plain words, with any jargon explained. A newcomer can't tell whether anything they do is affected. The part “load() now returns something more convenient.” doesn't trouble Ana, though it would let Sam down.",
+     "review": false,
+     "pool": "transitions",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0063b",
+     "kind": "failure",
+     "source": "breaking-notes",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "upgrade",
+     "artifactKind": "Release note",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "# meshprep 3.0"
+      },
+      {
+       "label": "We modernized the I/O stack and dropped the legacy shims."
+      },
+      {
+       "label": "load() now returns something more convenient."
+      },
+      {
+       "label": "Removed commands are shown crossed out in the picture on our website."
+      },
+      {
+       "label": "Upgrade with: pip install --upgrade meshprep"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Relay needs meaning in words, not color, symbols or layout. A picture of crossed-out names tells an agent nothing. The part “We modernized the I/O stack and dropped the legacy shims.” doesn't trouble Relay, though it would let Ana down.",
+     "review": true,
+     "pool": "transitions",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0063c",
+     "kind": "serves",
+     "source": "breaking-notes#fix3",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "upgrade",
+     "change": "A fix for Relay's problem: List the removed commands as text.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 1,
+     "explanation": "It gives meaning in words, not color, symbols or layout (needed by Relay).",
+     "review": true,
+     "artifactKind": "Release note",
+     "cast": [
+      "ana",
+      "leo",
+      "sam",
+      "relay"
+     ],
+     "pool": "transitions",
+     "moral": "“Modernized” is what it meant to the author, not to the reader.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "transitions",
+   "capstone": true,
+   "date": "2027-01-24",
+   "level": "capstone",
+   "serial": 63
+  },
+  {
+   "id": "ux-d-0064",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "journey",
+   "capstone": false,
+   "date": "2027-01-25",
+   "level": 1,
+   "serial": 64,
+   "kind": "now",
+   "source": "now-stuck-install",
+   "label": "What now",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "install",
+   "artifactKind": "Situation",
+   "situation": "Ana typed the install command and got “command not found”. The page says nothing about what must be there first.",
+   "prompt": "What would help Ana most right now?",
+   "choices": [
+    {
+     "label": "An option that prints results as JSON"
+    },
+    {
+     "label": "The full list of options, with types and defaults"
+    },
+    {
+     "label": "The history of releases and what each changed"
+    },
+    {
+     "label": "A list of what to install first, with a command to check each"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Ana needs what to have before starting. The command failed because something it depends on is missing.",
+   "review": false,
+   "pool": "journey",
+   "moral": "Before the first step comes step zero.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0065",
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": false,
+   "date": "2027-01-26",
+   "level": 2,
+   "serial": 65,
+   "kind": "better",
+   "source": "st-neighbors",
+   "label": "Pick one",
+   "persona": {
+    "id": "tomas",
+    "name": "Tomas",
+    "who": "a developer on a neighboring team",
+    "kind": "human",
+    "role": "internal community",
+    "level": "builds on it daily",
+    "goal": "Keep their own software working as this one changes.",
+    "constraints": "Finds out about changes when something breaks, unless told."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Message to other teams",
+   "situation": "Two messages to the teams that build on tracealign.",
+   "prompt": "Which version works better for Tomas?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Exciting changes are coming to our internals!",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "On July 1 load() needs a second argument. Until then both forms work.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Tomas needs what changes for other teams. Version A: It doesn’t say what the other teams will have to do.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "Tell your neighbors before you move the fence.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0066",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2027-01-27",
+   "level": 3,
+   "serial": 66,
+   "kind": "loses",
+   "source": "tr-rename",
+   "label": "Who loses",
+   "stage": "upgrade",
+   "artifactKind": "Release note",
+   "version": 1,
+   "situation": "Three ways to rename an option.",
+   "text": "--output stays. We will not say what --out is for.",
+   "prompt": "Suppose this version is chosen. Who loses out?",
+   "choices": [
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "Sam needs exact details: types, defaults, return values. A developer can’t tell what the new option does. The others get what they need from it.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "Move forward and leave a bridge.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0067",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-01-28",
+   "level": 4,
+   "serial": 67,
+   "kind": "failure",
+   "source": "ab-help",
+   "label": "Tap it",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Command-line help",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "$ gridmerge --help"
+    },
+    {
+     "label": "All 40 commands, in one long list, in no particular order."
+    },
+    {
+     "label": "There is no help a program can read: no JSON, no list of commands and options."
+    },
+    {
+     "label": "Run gridmerge help COMMAND for the details of one command."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Relay needs documentation a program can read, such as a JSON schema or an OpenAPI file. An agent using the tool has to parse prose meant for people. The part “All 40 commands, in one long list, in no particular order.” doesn't trouble Relay, though it would let Ana and Leo down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Let a program ask a tool what it can do.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0068",
+   "difficulty": 5.2,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-01-29",
+   "level": 5,
+   "serial": 68,
+   "kind": "failure",
+   "source": "retire-notice",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Deprecation notice",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "The report command is being retired. Its last release is 2.9, in June."
+    },
+    {
+     "label": "It is superseded by the declarative templating layer."
+    },
+    {
+     "label": "The new output has roughly the same fields."
+    },
+    {
+     "label": "Until June, report prints a decorative banner around the table."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained. A newcomer can't tell from this which command to use now. The part “The new output has roughly the same fields.” doesn't trouble Ana, though it would let Sam down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "Retiring something is a promise to say what comes next.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0069",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-01-30",
+   "level": 6,
+   "serial": 69,
    "kind": "failure",
    "source": "issue-form",
    "label": "Tap it",
@@ -4150,14 +4702,14 @@ window.UDXFABLES_BANK = {
    "maxAttempts": 2
   },
   {
-   "id": "ux-d-0063",
+   "id": "ux-d-0070",
    "parts": [
     {
-     "id": "ux-d-0063a",
+     "id": "ux-d-0070a",
      "kind": "failure",
-     "source": "issue-page",
+     "source": "file-picker",
      "label": "Tap it",
-     "concept": "community",
+     "concept": "accessibility",
      "persona": {
       "id": "ana",
       "name": "Ana",
@@ -4168,36 +4720,36 @@ window.UDXFABLES_BANK = {
       "goal": "Get the tool running today for her advisor's project.",
       "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
      },
-     "stage": "get-help",
-     "artifactKind": "Issue page",
+     "stage": "daily-use",
+     "artifactKind": "File window",
      "prompt": "Tap the part that lets Ana down.",
      "choices": [
       {
-       "label": "Issue 214: fit gives different results each time"
+       "label": "Choose a file to open"
       },
       {
-       "label": "State: triaged, won’t-fix, upstream"
+       "label": "Files open only with a double click."
       },
       {
-       "label": "Affects: fit, with some inputs"
+       "label": "Every file on the computer is listed, newest to oldest, 4,812 in all."
       },
       {
-       "label": "Priority: see the color of the card"
+       "label": "Hidden kinds of file follow the standard pattern."
       },
       {
-       "label": "Opened 12 May. Last reply 14 May."
+       "label": "Files in use by someone else say so."
       }
      ],
-     "answer": 1,
-     "explanation": "Ana needs plain words, with any jargon explained. The person who reported it can't tell whether anyone is going to fix it. The part “Affects: fit, with some inputs” doesn't trouble Ana, though it would let Sam down.",
-     "review": false,
-     "pool": "community",
+     "answer": 2,
+     "explanation": "Ana needs a few choices at a time. Thousands of files to face when the one wanted is in the project folder. The part “Files open only with a double click.” doesn't trouble Ana, though it would let Noor and Relay down.",
+     "review": true,
+     "pool": "accessibility",
      "maxAttempts": 2
     },
     {
-     "id": "ux-d-0063b",
+     "id": "ux-d-0070b",
      "kind": "failure",
-     "source": "issue-page",
+     "source": "file-picker",
      "label": "Tap it",
      "concept": "agent",
      "persona": {
@@ -4210,44 +4762,44 @@ window.UDXFABLES_BANK = {
       "goal": "Run the tool for its user and report what happened.",
       "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
      },
-     "stage": "get-help",
-     "artifactKind": "Issue page",
+     "stage": "daily-use",
+     "artifactKind": "File window",
      "prompt": "Tap the part that lets Relay down.",
      "choices": [
       {
-       "label": "Issue 214: fit gives different results each time"
+       "label": "Choose a file to open"
       },
       {
-       "label": "State: triaged, won’t-fix, upstream"
+       "label": "Files open only with a double click."
       },
       {
-       "label": "Affects: fit, with some inputs"
+       "label": "Every file on the computer is listed, newest to oldest, 4,812 in all."
       },
       {
-       "label": "Priority: see the color of the card"
+       "label": "Hidden kinds of file follow the standard pattern."
       },
       {
-       "label": "Opened 12 May. Last reply 14 May."
+       "label": "Files in use by someone else say so."
       }
      ],
-     "answer": 3,
-     "explanation": "Relay needs meaning in words, not color, symbols or layout. An agent sorting issues cannot see the color of a card. The part “State: triaged, won’t-fix, upstream” doesn't trouble Relay, though it would let Ana down.",
+     "answer": 1,
+     "explanation": "Relay needs a way that does not need a mouse. Without a mouse there is no double click, and the file stays closed. The part “Every file on the computer is listed, newest to oldest, 4,812 in all.” doesn't trouble Relay, though it would let Ana and Leo down.",
      "review": true,
-     "pool": "community",
+     "pool": "accessibility",
      "maxAttempts": 2
     },
     {
-     "id": "ux-d-0063c",
+     "id": "ux-d-0070c",
      "kind": "serves",
-     "source": "issue-page#fix3",
+     "source": "file-picker#fix1",
      "label": "Who gains",
      "concept": "agent",
-     "stage": "get-help",
-     "change": "A fix for Relay's problem: Write it: priority: high.",
+     "stage": "daily-use",
+     "change": "A fix for Relay's problem: Let Enter open the selected file, and add cellcount open FILE.",
      "prompt": "Who in the cast does this change serve?",
      "choices": [
       {
-       "label": "The people: Ana, Leo, Sam"
+       "label": "The people: Ana, Leo, Noor, Sam"
       },
       {
        "label": "The agent: Relay"
@@ -4259,18 +4811,19 @@ window.UDXFABLES_BANK = {
        "label": "Neither"
       }
      ],
-     "answer": 1,
-     "explanation": "It gives meaning in words, not color, symbols or layout (needed by Relay).",
+     "answer": 2,
+     "explanation": "It gives a way that does not need a mouse (needed by Noor and Relay).",
      "review": true,
-     "artifactKind": "Issue page",
+     "artifactKind": "File window",
      "cast": [
       "ana",
       "leo",
+      "noor",
       "sam",
       "relay"
      ],
-     "pool": "community",
-     "moral": "Status should say what it means for the person waiting.",
+     "pool": "accessibility",
+     "moral": "The fastest path should not be the only path.",
      "maxAttempts": 2
     }
    ],
@@ -4282,14 +4835,510 @@ window.UDXFABLES_BANK = {
     "stages": 1,
     "agent": 1
    },
-   "concept": "community",
+   "concept": "accessibility",
    "capstone": true,
-   "date": "2027-01-24",
+   "date": "2027-01-31",
    "level": "capstone",
-   "serial": 63
+   "serial": 70
   },
   {
-   "id": "ux-d-0064",
+   "id": "ux-d-0071",
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": false,
+   "date": "2027-02-01",
+   "level": 1,
+   "serial": 71,
+   "kind": "who",
+   "source": "st-who-plan",
+   "label": "Who",
+   "stage": "daily-use",
+   "artifactKind": "Plan",
+   "text": "May 12  freeze      at risk: the solver expert is away May 4-11\nMay 26  release\nJun 9   follow-up   fallback: ship without the plot tool",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Mei",
+     "persona": {
+      "id": "mei",
+      "name": "Mei",
+      "who": "the project manager",
+      "kind": "human",
+      "role": "project manager",
+      "level": "reads every week",
+      "goal": "Know whether the next date will be met, and what could stop it.",
+      "constraints": "Plans several projects that depend on each other."
+     }
+    },
+    {
+     "label": "Imani",
+     "persona": {
+      "id": "imani",
+      "name": "Imani",
+      "who": "the project’s sponsor",
+      "kind": "human",
+      "role": "sponsor",
+      "level": "reads twice a year",
+      "goal": "Decide whether to keep funding the work, and explain why.",
+      "constraints": "Has ten minutes. Must be able to tell others what the money changed."
+     }
+    },
+    {
+     "label": "Victor",
+     "persona": {
+      "id": "victor",
+      "name": "Victor",
+      "who": "the team’s line manager",
+      "kind": "human",
+      "role": "line manager",
+      "level": "reads every month",
+      "goal": "Keep the team healthy, and find help where it is missing.",
+      "constraints": "Looks after people on several projects. Doesn’t use the tool."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "It fits Mei's needs. A sponsor can’t tell what difference the release makes. It doesn’t show who is overloaded.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "A plan is for the person who has to keep it.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0072",
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2027-02-02",
+   "level": 2,
+   "serial": 72,
+   "kind": "both",
+   "source": "tr-install",
+   "label": "For both",
+   "personas": [
+    {
+     "id": "ana",
+     "name": "Ana",
+     "who": "a first-year grad student",
+     "kind": "human",
+     "role": "user",
+     "level": "first-timer",
+     "goal": "Get the tool running today for her advisor's project.",
+     "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+    },
+    {
+     "id": "sam",
+     "name": "Sam",
+     "who": "a research software engineer",
+     "kind": "human",
+     "role": "developer",
+     "level": "daily power user",
+     "goal": "Add support for a new file format to the tool.",
+     "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+    }
+   ],
+   "stage": "install",
+   "artifactKind": "Install steps",
+   "situation": "Three install sections.",
+   "prompt": "Which version works for both Ana and Sam?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Just run the magic installer! It picks everything for you.",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "Needs Python 3.10 or later. Then:\n    pip install meshprep\nExact versions of every dependency: versions.txt",
+     "version": 2
+    },
+    {
+     "label": "Version C",
+     "text": "See the 40-page guide for your platform, compiler and library versions.",
+     "version": 0
+    }
+   ],
+   "answer": 1,
+   "explanation": "Version A lets Sam down: It doesn’t say which versions it installs. Version C lets Ana down: A newcomer is far from a first result.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "Lead with the common case; link the rest.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0073",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "builders",
+   "capstone": false,
+   "date": "2027-02-03",
+   "level": 3,
+   "serial": 73,
+   "kind": "failure",
+   "source": "ab-design",
+   "label": "Tap it",
+   "persona": {
+    "id": "forge",
+    "name": "Forge",
+    "who": "an AI coding agent on the development team",
+    "kind": "agent",
+    "role": "developer",
+    "level": "daily contributor",
+    "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+    "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+   },
+   "stage": "contribute",
+   "artifactKind": "Design document",
+   "prompt": "Tap the part that lets Forge down.",
+   "choices": [
+    {
+     "label": "# Design: a cache for repeat queries"
+    },
+    {
+     "label": "Goal: make things better for users."
+    },
+    {
+     "label": "It uses LRU eviction with write-through."
+    },
+    {
+     "label": "How much faster a typical query gets is left for you to try."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Forge needs a written specification, with what “done” means. Nothing in it could be built to, or checked. The part “It uses LRU eviction with write-through.” doesn't trouble Forge, though it would let Ana down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "A goal you can’t test is a wish.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0074",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "screens",
+   "capstone": false,
+   "date": "2027-02-04",
+   "level": 4,
+   "serial": 74,
+   "kind": "failure",
+   "source": "screen-signin",
+   "label": "Tap it",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "first-run",
+   "artifactKind": "Web page",
+   "prompt": "Tap the part that lets Leo down.",
+   "choices": [
+    {
+     "label": "Sign in to datapack",
+     "look": "title"
+    },
+    {
+     "label": "Email",
+     "look": "field"
+    },
+    {
+     "label": "Sign in with: 9 services, 4 institutions, a card, a code, a key or a phone",
+     "look": "menu"
+    },
+    {
+     "label": "Session length: the standard one",
+     "look": "text"
+    },
+    {
+     "label": "To continue, answer the puzzle in the picture",
+     "look": "picture"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Leo needs a few choices at a time. Sixteen ways to sign in, all at once, when most people use one. The part “Session length: the standard one” doesn't trouble Leo, though it would let Sam down.",
+   "review": true,
+   "pool": "screens",
+   "moral": "Ask for one thing, then the next.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0075",
+   "difficulty": 5.2,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-02-05",
+   "level": 5,
+   "serial": 75,
+   "kind": "failure",
+   "source": "roll-back",
+   "label": "Tap it",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Upgrade guide",
+   "prompt": "Tap the part that lets Leo down.",
+   "choices": [
+    {
+     "label": "## Going back to 1.x"
+    },
+    {
+     "label": "Roll back the environment in the normal way."
+    },
+    {
+     "label": "Runs made with 2.x can be opened in 1.x with a little work."
+    },
+    {
+     "label": "When the light on the status page turns green, the rollback is complete."
+    },
+    {
+     "label": "Rolling back never deletes results."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Leo needs a worked example. What work? One example would spare a returning user an afternoon. The part “Roll back the environment in the normal way.” doesn't trouble Leo, though it would let Ana down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "An upgrade you can’t undo is one people will put off.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0076",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-02-06",
+   "level": 6,
+   "serial": 76,
+   "kind": "better",
+   "source": "report-command",
+   "label": "Pick one",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "get-help",
+   "artifactKind": "Problem report",
+   "situation": "Two ways to send a problem report.",
+   "prompt": "Which version works better for Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "$ gridmerge report\nWhat were you doing? >\nHow bad is it (1-5)? >",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "$ gridmerge report --about \"merge lost a column\" --severity 2\nSent as issue 231.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Relay needs a way to run without answering questions. Version A: It asks questions, so a report cannot be sent unattended.",
+   "review": true,
+   "pool": "community",
+   "moral": "Make reporting something a script can do.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0077",
+   "parts": [
+    {
+     "id": "ux-d-0077a",
+     "kind": "failure",
+     "source": "email-report",
+     "label": "Tap it",
+     "concept": "accessibility",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Email report",
+     "prompt": "Tap the part that lets Ana down.",
+     "choices": [
+      {
+       "label": "Subject: cellcount weekly report"
+      },
+      {
+       "label": "The whole report is one picture of a table."
+      },
+      {
+       "label": "Below it: 40 links of equal size, most of them to old reports."
+      },
+      {
+       "label": "To repeat the analysis, do as in the spring."
+      },
+      {
+       "label": "Sent every Friday at five."
+      }
+     ],
+     "answer": 2,
+     "explanation": "Ana needs a few choices at a time. Forty equal links leave a busy reader to hunt for the one that matters. The part “The whole report is one picture of a table.” doesn't trouble Ana, though it would let Noor and Relay down.",
+     "review": true,
+     "pool": "accessibility",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0077b",
+     "kind": "failure",
+     "source": "email-report",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Email report",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "Subject: cellcount weekly report"
+      },
+      {
+       "label": "The whole report is one picture of a table."
+      },
+      {
+       "label": "Below it: 40 links of equal size, most of them to old reports."
+      },
+      {
+       "label": "To repeat the analysis, do as in the spring."
+      },
+      {
+       "label": "Sent every Friday at five."
+      }
+     ],
+     "answer": 1,
+     "explanation": "Relay needs a text label on every control and picture. The email holds no words at all for a screen reader or an agent to read. The part “Below it: 40 links of equal size, most of them to old reports.” doesn't trouble Relay, though it would let Ana and Leo down.",
+     "review": true,
+     "pool": "accessibility",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0077c",
+     "kind": "serves",
+     "source": "email-report#fix1",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "daily-use",
+     "change": "A fix for Relay's problem: Send the table as text.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Noor, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 2,
+     "explanation": "It gives a text label on every control and picture (needed by Noor and Relay), and output a program can read (needed by Relay).",
+     "review": true,
+     "artifactKind": "Email report",
+     "cast": [
+      "ana",
+      "leo",
+      "noor",
+      "sam",
+      "relay"
+     ],
+     "pool": "accessibility",
+     "moral": "An email should read well when it is read aloud.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": true,
+   "date": "2027-02-07",
+   "level": "capstone",
+   "serial": 77
+  },
+  {
+   "id": "ux-d-0078",
    "difficulty": 1.2,
    "difficultyInputs": {
     "level": 1,
@@ -4300,9 +5349,9 @@ window.UDXFABLES_BANK = {
    },
    "concept": "agent",
    "capstone": false,
-   "date": "2027-01-25",
+   "date": "2027-02-08",
    "level": 1,
-   "serial": 64,
+   "serial": 78,
    "kind": "who",
    "source": "reader-spec",
    "label": "Who",
@@ -4359,23 +5408,132 @@ window.UDXFABLES_BANK = {
    "maxAttempts": 1
   },
   {
-   "id": "ux-d-0065",
-   "difficulty": 2.2,
+   "id": "ux-d-0079",
+   "difficulty": 2.3,
    "difficultyInputs": {
     "level": 2,
     "personas": 1,
     "problems": 1,
     "stages": 1,
-    "agent": 0
+    "agent": 1
    },
-   "concept": "community",
+   "concept": "accessibility",
    "capstone": false,
-   "date": "2027-01-26",
+   "date": "2027-02-09",
    "level": 2,
-   "serial": 65,
+   "serial": 79,
    "kind": "better",
-   "source": "known-problems",
+   "source": "setup-steps",
    "label": "Pick one",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "first-run",
+   "artifactKind": "First run",
+   "situation": "Two ways to set up a new project.",
+   "prompt": "Which version works better for Leo?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Where is your data? (You can change everything else later.)",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "Choose your engine, precision, cache, theme, units, locale, backend,\nscheduler, solver and color map to begin:",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Leo needs a few choices at a time. Version B: Ten choices before anything has happened.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Start with one thing.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0080",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "journey",
+   "capstone": false,
+   "date": "2027-02-10",
+   "level": 3,
+   "serial": 80,
+   "kind": "order",
+   "source": "order-agent",
+   "label": "Journey",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "discover",
+   "artifactKind": "Journey",
+   "situation": "Relay runs meshprep for its user.",
+   "prompt": "Tap the steps in the order they happen.",
+   "choices": [
+    {
+     "label": "Reads how to run it without questions"
+    },
+    {
+     "label": "Reports to its user what happened"
+    },
+    {
+     "label": "Runs it with those options"
+    },
+    {
+     "label": "Reads the exit status and the cause of any failure"
+    }
+   ],
+   "answer": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "explanation": "Each step needs the one before it: Reads how to run it without questions; then Runs it with those options; then Reads the exit status and the cause of any failure; then Reports to its user what happened.",
+   "review": true,
+   "pool": "journey",
+   "moral": "Trust is the last step, not the first.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0081",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "screens",
+   "capstone": false,
+   "date": "2027-02-11",
+   "level": 4,
+   "serial": 81,
+   "kind": "failure",
+   "source": "screen-signin",
+   "label": "Tap it",
    "persona": {
     "id": "sam",
     "name": "Sam",
@@ -4386,101 +5544,55 @@ window.UDXFABLES_BANK = {
     "goal": "Add support for a new file format to the tool.",
     "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
    },
-   "stage": "get-help",
-   "artifactKind": "Known problems",
-   "situation": "Two lists of known problems.",
-   "prompt": "Which version works better for Sam?",
+   "stage": "first-run",
+   "artifactKind": "Web page",
+   "prompt": "Tap the part that lets Sam down.",
    "choices": [
     {
-     "label": "Version A",
-     "text": "- fit can be slow.\n- merge sometimes loses a column.",
-     "version": 0
+     "label": "Sign in to tracealign",
+     "look": "title"
     },
     {
-     "label": "Version B",
-     "text": "- fit is slow in 2.5 and 2.6; fixed in 2.7.\n- merge loses unnamed columns up to 2.6; fixed in 2.7.",
-     "version": 1
+     "label": "Email",
+     "look": "field"
+    },
+    {
+     "label": "Sign in with: 9 services, 4 institutions, a card, a code, a key or a phone",
+     "look": "menu"
+    },
+    {
+     "label": "Session length: the standard one",
+     "look": "text"
+    },
+    {
+     "label": "To continue, answer the puzzle in the picture",
+     "look": "picture"
     }
    ],
-   "answer": 1,
-   "explanation": "Sam needs which version does what. Version A: It doesn't say which releases have these problems, or whether any is fixed.",
-   "review": false,
-   "pool": "community",
-   "moral": "A known problem needs a known version.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0066",
-   "difficulty": 3.2,
-   "difficultyInputs": {
-    "level": 3,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "community",
-   "capstone": false,
-   "date": "2027-01-27",
-   "level": 3,
-   "serial": 66,
-   "kind": "failure",
-   "source": "where-to-ask",
-   "label": "Tap it",
-   "persona": {
-    "id": "ana",
-    "name": "Ana",
-    "who": "a first-year grad student",
-    "kind": "human",
-    "role": "user",
-    "level": "first-timer",
-    "goal": "Get the tool running today for her advisor's project.",
-    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-   },
-   "stage": "get-help",
-   "artifactKind": "Support page",
-   "prompt": "Tap the part that lets Ana down.",
-   "choices": [
-    {
-     "label": "# Where to ask"
-    },
-    {
-     "label": "Ping the on-call triager on the community bridge."
-    },
-    {
-     "label": "Questions about a past analysis: phrase them as others have."
-    },
-    {
-     "label": "For live help, click the blue bubble at the bottom right."
-    },
-    {
-     "label": "Most questions are answered within two days."
-    }
-   ],
-   "answer": 1,
-   "explanation": "Ana needs plain words, with any jargon explained. A newcomer knows neither who a “triager” is nor what a “bridge” is. The part “Questions about a past analysis: phrase them as others have.” doesn't trouble Ana, though it would let Leo down.",
-   "review": false,
-   "pool": "community",
-   "moral": "Help that needs insider words only helps insiders.",
+   "answer": 3,
+   "explanation": "Sam needs exact details: types, defaults, return values. A developer needs the real length, in minutes. The part “Sign in with: 9 services, 4 institutions, a card, a code, a key or a phone” doesn't trouble Sam, though it would let Ana and Leo down.",
+   "review": true,
+   "pool": "screens",
+   "moral": "Ask for one thing, then the next.",
    "maxAttempts": 2
   },
   {
-   "id": "ux-d-0067",
-   "difficulty": 4.2,
+   "id": "ux-d-0082",
+   "difficulty": 5.2,
    "difficultyInputs": {
-    "level": 4,
+    "level": 5,
     "personas": 1,
     "problems": 1,
     "stages": 1,
     "agent": 0
    },
-   "concept": "community",
+   "concept": "transitions",
    "capstone": false,
-   "date": "2027-01-28",
-   "level": 4,
-   "serial": 67,
+   "date": "2027-02-12",
+   "level": 5,
+   "serial": 82,
    "kind": "failure",
-   "source": "list-digest",
+   "source": "api-rename",
    "label": "Tap it",
    "persona": {
     "id": "leo",
@@ -4492,90 +5604,32 @@ window.UDXFABLES_BANK = {
     "goal": "Rerun last spring's analysis on new data.",
     "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
    },
-   "stage": "get-help",
-   "artifactKind": "Mailing list digest",
+   "stage": "upgrade",
+   "artifactKind": "Upgrade guide",
    "prompt": "Tap the part that lets Leo down.",
    "choices": [
     {
-     "label": "logsift users: this week on the list"
+     "label": "fit_model() is now fit(). Added in 2.4; fit_model() stops working in 3.0."
     },
     {
-     "label": "1. ABI bump lands in the spack recipe"
+     "label": "The arguments have been tidied up."
     },
     {
-     "label": "2. How do I rerun last year’s fit? (Solved, thanks!)"
+     "label": "In your notebooks, change the calls to match."
     },
     {
-     "label": "3. Results of the poll: see the pie chart"
-    },
-    {
-     "label": "To leave the list, reply with the word STOP."
+     "label": "After 3.0, the old name does nothing and exits with status 0."
     }
    ],
    "answer": 2,
-   "explanation": "Leo needs a worked example. Exactly the question a returning user has, with the answer left out. The part “1. ABI bump lands in the spack recipe” doesn't trouble Leo, though it would let Ana down.",
+   "explanation": "Leo needs a worked example. No before-and-after example for someone who writes these calls twice a year. The part “The arguments have been tidied up.” doesn't trouble Leo, though it would let Sam down.",
    "review": false,
-   "pool": "community",
-   "moral": "“Solved, thanks!” solves it for one person.",
+   "pool": "transitions",
+   "moral": "Silence that looks like success is the costliest kind of change.",
    "maxAttempts": 2
   },
   {
-   "id": "ux-d-0068",
-   "difficulty": 5.2,
-   "difficultyInputs": {
-    "level": 5,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "community",
-   "capstone": false,
-   "date": "2027-01-29",
-   "level": 5,
-   "serial": 68,
-   "kind": "failure",
-   "source": "forum-answer",
-   "label": "Tap it",
-   "persona": {
-    "id": "sam",
-    "name": "Sam",
-    "who": "a research software engineer",
-    "kind": "human",
-    "role": "developer",
-    "level": "daily power user",
-    "goal": "Add support for a new file format to the tool.",
-    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-   },
-   "stage": "get-help",
-   "artifactKind": "Forum answer",
-   "prompt": "Tap the part that lets Sam down.",
-   "choices": [
-    {
-     "label": "Question: merge drops my last column. What can I do?"
-    },
-    {
-     "label": "Answer: rebuild from HEAD with the trailing-delim patch."
-    },
-    {
-     "label": "Or use the option that changes how columns are read."
-    },
-    {
-     "label": "Then press OK in the window that asks if it is fixed."
-    },
-    {
-     "label": "The fix reached everyone in release 2.7."
-    }
-   ],
-   "answer": 2,
-   "explanation": "Sam needs exact details: types, defaults, return values. Which option, with what values and default? A developer needs its exact form. The part “Answer: rebuild from HEAD with the trailing-delim patch.” doesn't trouble Sam, though it would let Ana down.",
-   "review": false,
-   "pool": "community",
-   "moral": "An answer is written for the person who asked, and everyone after.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0069",
+   "id": "ux-d-0083",
    "difficulty": 6.3,
    "difficultyInputs": {
     "level": 6,
@@ -4586,485 +5640,9 @@ window.UDXFABLES_BANK = {
    },
    "concept": "agent",
    "capstone": false,
-   "date": "2027-01-30",
+   "date": "2027-02-13",
    "level": 6,
-   "serial": 69,
-   "kind": "better",
-   "source": "report-command",
-   "label": "Pick one",
-   "persona": {
-    "id": "relay",
-    "name": "Relay",
-    "who": "an AI coding agent working for a user",
-    "kind": "agent",
-    "role": "user",
-    "level": "daily power user",
-    "goal": "Run the tool for its user and report what happened.",
-    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-   },
-   "stage": "get-help",
-   "artifactKind": "Problem report",
-   "situation": "Two ways to send a problem report.",
-   "prompt": "Which version works better for Relay?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "$ gridmerge report\nWhat were you doing? >\nHow bad is it (1-5)? >",
-     "version": 0
-    },
-    {
-     "label": "Version B",
-     "text": "$ gridmerge report --about \"merge lost a column\" --severity 2\nSent as issue 231.",
-     "version": 1
-    }
-   ],
-   "answer": 1,
-   "explanation": "Relay needs a way to run without answering questions. Version A: It asks questions, so a report cannot be sent unattended.",
-   "review": true,
-   "pool": "community",
-   "moral": "Make reporting something a script can do.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0070",
-   "parts": [
-    {
-     "id": "ux-d-0070a",
-     "kind": "failure",
-     "source": "contribute-setup",
-     "label": "Tap it",
-     "concept": "community",
-     "persona": {
-      "id": "sam",
-      "name": "Sam",
-      "who": "a research software engineer",
-      "kind": "human",
-      "role": "developer",
-      "level": "daily power user",
-      "goal": "Add support for a new file format to the tool.",
-      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-     },
-     "stage": "contribute",
-     "artifactKind": "Contributing guide",
-     "prompt": "Tap the part that lets Sam down.",
-     "choices": [
-      {
-       "label": "1. Make your own copy of the repository."
-      },
-      {
-       "label": "2. With the developer tools in place, run the tests."
-      },
-      {
-       "label": "3. New file formats must match the existing reader interface."
-      },
-      {
-       "label": "4. Pick a reviewer when the script asks."
-      },
-      {
-       "label": "5. Open a pull request against main."
-      }
-     ],
-     "answer": 2,
-     "explanation": "Sam needs exact details: types, defaults, return values. The interface is not given: no function names, types or return values to write against. The part “2. With the developer tools in place, run the tests.” doesn't trouble Sam, though it would let Ana down.",
-     "review": false,
-     "pool": "community",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0070b",
-     "kind": "failure",
-     "source": "contribute-setup",
-     "label": "Tap it",
-     "concept": "agent",
-     "persona": {
-      "id": "relay",
-      "name": "Relay",
-      "who": "an AI coding agent working for a user",
-      "kind": "agent",
-      "role": "user",
-      "level": "daily power user",
-      "goal": "Run the tool for its user and report what happened.",
-      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-     },
-     "stage": "contribute",
-     "artifactKind": "Contributing guide",
-     "prompt": "Tap the part that lets Relay down.",
-     "choices": [
-      {
-       "label": "1. Make your own copy of the repository."
-      },
-      {
-       "label": "2. With the developer tools in place, run the tests."
-      },
-      {
-       "label": "3. New file formats must match the existing reader interface."
-      },
-      {
-       "label": "4. Pick a reviewer when the script asks."
-      },
-      {
-       "label": "5. Open a pull request against main."
-      }
-     ],
-     "answer": 3,
-     "explanation": "Relay needs a way to run without answering questions. An agent preparing the change cannot pick from a question. The part “2. With the developer tools in place, run the tests.” doesn't trouble Relay, though it would let Ana down.",
-     "review": true,
-     "pool": "community",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0070c",
-     "kind": "serves",
-     "source": "contribute-setup#fix3",
-     "label": "Who gains",
-     "concept": "agent",
-     "stage": "contribute",
-     "change": "A fix for Relay's problem: Take the reviewer as --reviewer NAME, and choose one automatically without it.",
-     "prompt": "Who in the cast does this change serve?",
-     "choices": [
-      {
-       "label": "The people: Ana, Leo, Sam"
-      },
-      {
-       "label": "The agent: Relay"
-      },
-      {
-       "label": "Both"
-      },
-      {
-       "label": "Neither"
-      }
-     ],
-     "answer": 1,
-     "explanation": "It gives a way to run without answering questions (needed by Relay).",
-     "review": true,
-     "artifactKind": "Contributing guide",
-     "cast": [
-      "ana",
-      "leo",
-      "sam",
-      "relay"
-     ],
-     "pool": "community",
-     "moral": "The first contribution is mostly setup; write for it.",
-     "maxAttempts": 2
-    }
-   ],
-   "difficulty": 8.5,
-   "difficultyInputs": {
-    "level": 8,
-    "personas": 2,
-    "problems": 3,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "community",
-   "capstone": true,
-   "date": "2027-01-31",
-   "level": "capstone",
-   "serial": 70
-  },
-  {
-   "id": "ux-d-0071",
-   "difficulty": 1.2,
-   "difficultyInputs": {
-    "level": 1,
-    "personas": 0,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "agent",
-   "capstone": false,
-   "date": "2027-02-01",
-   "level": 1,
-   "serial": 71,
-   "kind": "who",
-   "source": "recipes",
-   "label": "Who",
-   "stage": "get-help",
-   "artifactKind": "Frequently asked questions",
-   "text": "Common questions, one command each\n  Repeat an old run:      datapack run --from run-2026-03-14\n  See what changed:       datapack diff run-2026-03-14 run-2026-05-02\n  Find a lost result:     datapack runs --all",
-   "prompt": "It serves one of these people well. Which one?",
-   "choices": [
-    {
-     "label": "Relay",
-     "persona": {
-      "id": "relay",
-      "name": "Relay",
-      "who": "an AI coding agent working for a user",
-      "kind": "agent",
-      "role": "user",
-      "level": "daily power user",
-      "goal": "Run the tool for its user and report what happened.",
-      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-     }
-    },
-    {
-     "label": "Sam",
-     "persona": {
-      "id": "sam",
-      "name": "Sam",
-      "who": "a research software engineer",
-      "kind": "human",
-      "role": "developer",
-      "level": "daily power user",
-      "goal": "Add support for a new file format to the tool.",
-      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-     }
-    },
-    {
-     "label": "Ana",
-     "persona": {
-      "id": "ana",
-      "name": "Ana",
-      "who": "a first-year grad student",
-      "kind": "human",
-      "role": "user",
-      "level": "first-timer",
-      "goal": "Get the tool running today for her advisor's project.",
-      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-     }
-    }
-   ],
-   "answer": 0,
-   "explanation": "It fits Relay's needs. Commands without the options, types or defaults Sam needs. Nothing on what must be installed first, so Ana would be stuck.",
-   "review": true,
-   "pool": "community",
-   "moral": "Recipes serve the cook who comes back twice a year.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0072",
-   "difficulty": 2.2,
-   "difficultyInputs": {
-    "level": 2,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "community",
-   "capstone": false,
-   "date": "2027-02-02",
-   "level": 2,
-   "serial": 72,
-   "kind": "better",
-   "source": "contribute-story",
-   "label": "Pick one",
-   "persona": {
-    "id": "sam",
-    "name": "Sam",
-    "who": "a research software engineer",
-    "kind": "human",
-    "role": "developer",
-    "level": "daily power user",
-    "goal": "Add support for a new file format to the tool.",
-    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-   },
-   "stage": "contribute",
-   "artifactKind": "Contributing guide",
-   "situation": "Two ways to explain how to add a file format.",
-   "prompt": "Which version works better for Sam?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "We love new formats! Look at how the others are done, use your\njudgment, and we’ll work out the details together in review.",
-     "version": 0
-    },
-    {
-     "label": "Version B",
-     "text": "Add formats/NAME.py with:\n    read(path: str) -> Table\n    can_read(path: str) -> bool\nRaise FormatError if the file is not recognized.",
-     "version": 1
-    }
-   ],
-   "answer": 1,
-   "explanation": "Sam needs exact details: types, defaults, return values. Version A: No names, types or return values to write against.",
-   "review": false,
-   "pool": "community",
-   "moral": "Contributors build against an interface, not an attitude.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0073",
-   "difficulty": 3.2,
-   "difficultyInputs": {
-    "level": 3,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "community",
-   "capstone": false,
-   "date": "2027-02-03",
-   "level": 3,
-   "serial": 73,
-   "kind": "failure",
-   "source": "forum-answer",
-   "label": "Tap it",
-   "persona": {
-    "id": "ana",
-    "name": "Ana",
-    "who": "a first-year grad student",
-    "kind": "human",
-    "role": "user",
-    "level": "first-timer",
-    "goal": "Get the tool running today for her advisor's project.",
-    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-   },
-   "stage": "get-help",
-   "artifactKind": "Forum answer",
-   "prompt": "Tap the part that lets Ana down.",
-   "choices": [
-    {
-     "label": "Question: merge drops my last column. What can I do?"
-    },
-    {
-     "label": "Answer: rebuild from HEAD with the trailing-delim patch."
-    },
-    {
-     "label": "Or use the option that changes how columns are read."
-    },
-    {
-     "label": "Then press OK in the window that asks if it is fixed."
-    },
-    {
-     "label": "The fix reached everyone in release 2.7."
-    }
-   ],
-   "answer": 1,
-   "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. The asker gets jargon and nothing to type. The part “Or use the option that changes how columns are read.” doesn't trouble Ana, though it would let Sam down.",
-   "review": false,
-   "pool": "community",
-   "moral": "An answer is written for the person who asked, and everyone after.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0074",
-   "difficulty": 4.2,
-   "difficultyInputs": {
-    "level": 4,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "community",
-   "capstone": false,
-   "date": "2027-02-04",
-   "level": 4,
-   "serial": 74,
-   "kind": "failure",
-   "source": "list-digest",
-   "label": "Tap it",
-   "persona": {
-    "id": "ana",
-    "name": "Ana",
-    "who": "a first-year grad student",
-    "kind": "human",
-    "role": "user",
-    "level": "first-timer",
-    "goal": "Get the tool running today for her advisor's project.",
-    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-   },
-   "stage": "get-help",
-   "artifactKind": "Mailing list digest",
-   "prompt": "Tap the part that lets Ana down.",
-   "choices": [
-    {
-     "label": "logsift users: this week on the list"
-    },
-    {
-     "label": "1. ABI bump lands in the spack recipe"
-    },
-    {
-     "label": "2. How do I rerun last year’s fit? (Solved, thanks!)"
-    },
-    {
-     "label": "3. Results of the poll: see the pie chart"
-    },
-    {
-     "label": "To leave the list, reply with the word STOP."
-    }
-   ],
-   "answer": 1,
-   "explanation": "Ana needs plain words, with any jargon explained. A newcomer can't tell whether this is about them. The part “2. How do I rerun last year’s fit? (Solved, thanks!)” doesn't trouble Ana, though it would let Leo down.",
-   "review": false,
-   "pool": "community",
-   "moral": "“Solved, thanks!” solves it for one person.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0075",
-   "difficulty": 5.2,
-   "difficultyInputs": {
-    "level": 5,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "community",
-   "capstone": false,
-   "date": "2027-02-05",
-   "level": 5,
-   "serial": 75,
-   "kind": "failure",
-   "source": "review-bot",
-   "label": "Tap it",
-   "persona": {
-    "id": "sam",
-    "name": "Sam",
-    "who": "a research software engineer",
-    "kind": "human",
-    "role": "developer",
-    "level": "daily power user",
-    "goal": "Add support for a new file format to the tool.",
-    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-   },
-   "stage": "contribute",
-   "artifactKind": "Review comment",
-   "prompt": "Tap the part that lets Sam down.",
-   "choices": [
-    {
-     "label": "Automatic review of change 88"
-    },
-    {
-     "label": "Style: E501, W605"
-    },
-    {
-     "label": "Interface: a public function changed."
-    },
-    {
-     "label": "Overall: 🙂 🙂 🙁"
-    },
-    {
-     "label": "To run this again: tracealign check 88"
-    }
-   ],
-   "answer": 2,
-   "explanation": "Sam needs exact details: types, defaults, return values. Which function, from what to what? The developer has to go and find out. The part “Style: E501, W605” doesn't trouble Sam, though it would let Ana down.",
-   "review": false,
-   "pool": "community",
-   "moral": "Feedback that cannot be acted on is only a verdict.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0076",
-   "difficulty": 6.3,
-   "difficultyInputs": {
-    "level": 6,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "agent",
-   "capstone": false,
-   "date": "2027-02-06",
-   "level": 6,
-   "serial": 76,
+   "serial": 83,
    "kind": "better",
    "source": "reply-three",
    "label": "Pick one",
@@ -5107,54 +5685,54 @@ window.UDXFABLES_BANK = {
    "maxAttempts": 1
   },
   {
-   "id": "ux-d-0077",
+   "id": "ux-d-0084",
    "parts": [
     {
-     "id": "ux-d-0077a",
+     "id": "ux-d-0084a",
      "kind": "failure",
-     "source": "support-reply",
+     "source": "results-page",
      "label": "Tap it",
-     "concept": "community",
+     "concept": "accessibility",
      "persona": {
-      "id": "leo",
-      "name": "Leo",
-      "who": "a lab scientist",
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
       "kind": "human",
       "role": "user",
-      "level": "occasional visitor",
-      "goal": "Rerun last spring's analysis on new data.",
-      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
      },
-     "stage": "get-help",
-     "artifactKind": "Support reply",
-     "prompt": "Tap the part that lets Leo down.",
+     "stage": "daily-use",
+     "artifactKind": "Results page",
+     "prompt": "Tap the part that lets Ana down.",
      "choices": [
       {
-       "label": "Thank you for writing. Your ticket number is 5521."
+       "label": "# Results, week 14"
       },
       {
-       "label": "Kindly furnish the stderr stream and the lockfile."
+       "label": "[picture: chart1.png, no description]"
       },
       {
-       "label": "Meanwhile, rerun it with the settings we use here."
+       "label": "Show as: raw, smooth, masked, binned, stacked, ratio, residual, log, linear, polar, sum or mean"
       },
       {
-       "label": "To see the rest of this reply, first rate it from 1 to 5."
+       "label": "The numbers are averaged in the customary way."
       },
       {
-       "label": "We answer on weekdays."
+       "label": "Updated every Monday at noon."
       }
      ],
      "answer": 2,
-     "explanation": "Leo needs a worked example. The settings are not shown. One command would do for someone who is back after months. The part “Kindly furnish the stderr stream and the lockfile.” doesn't trouble Leo, though it would let Ana down.",
-     "review": false,
-     "pool": "community",
+     "explanation": "Ana needs a few choices at a time. Twelve choices at once, most of them rarely used, for someone who wants to see the result. The part “[picture: chart1.png, no description]” doesn't trouble Ana, though it would let Noor and Relay down.",
+     "review": true,
+     "pool": "accessibility",
      "maxAttempts": 2
     },
     {
-     "id": "ux-d-0077b",
+     "id": "ux-d-0084b",
      "kind": "failure",
-     "source": "support-reply",
+     "source": "results-page",
      "label": "Tap it",
      "concept": "agent",
      "persona": {
@@ -5167,44 +5745,44 @@ window.UDXFABLES_BANK = {
       "goal": "Run the tool for its user and report what happened.",
       "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
      },
-     "stage": "get-help",
-     "artifactKind": "Support reply",
+     "stage": "daily-use",
+     "artifactKind": "Results page",
      "prompt": "Tap the part that lets Relay down.",
      "choices": [
       {
-       "label": "Thank you for writing. Your ticket number is 5521."
+       "label": "# Results, week 14"
       },
       {
-       "label": "Kindly furnish the stderr stream and the lockfile."
+       "label": "[picture: chart1.png, no description]"
       },
       {
-       "label": "Meanwhile, rerun it with the settings we use here."
+       "label": "Show as: raw, smooth, masked, binned, stacked, ratio, residual, log, linear, polar, sum or mean"
       },
       {
-       "label": "To see the rest of this reply, first rate it from 1 to 5."
+       "label": "The numbers are averaged in the customary way."
       },
       {
-       "label": "We answer on weekdays."
+       "label": "Updated every Monday at noon."
       }
      ],
-     "answer": 3,
-     "explanation": "Relay needs a way to run without answering questions. An agent collecting the answer cannot get past the question. The part “Kindly furnish the stderr stream and the lockfile.” doesn't trouble Relay, though it would let Ana down.",
+     "answer": 1,
+     "explanation": "Relay needs a text label on every control and picture. With no description, a screen reader or an agent gets “picture” and nothing more. The result is in there. The part “Show as: raw, smooth, masked, binned, stacked, ratio, residual, log, linear, polar, sum or mean” doesn't trouble Relay, though it would let Ana and Leo down.",
      "review": true,
-     "pool": "community",
+     "pool": "accessibility",
      "maxAttempts": 2
     },
     {
-     "id": "ux-d-0077c",
+     "id": "ux-d-0084c",
      "kind": "serves",
-     "source": "support-reply#fix3",
+     "source": "results-page#fix1",
      "label": "Who gains",
      "concept": "agent",
-     "stage": "get-help",
-     "change": "A fix for Relay's problem: Show the whole reply, and ask for a rating after it.",
+     "stage": "daily-use",
+     "change": "A fix for Relay's problem: Describe it: “Line chart: flux falls from 8.1 on Monday to 3.4 on Friday.”",
      "prompt": "Who in the cast does this change serve?",
      "choices": [
       {
-       "label": "The people: Ana, Leo, Sam"
+       "label": "The people: Ana, Leo, Noor, Sam"
       },
       {
        "label": "The agent: Relay"
@@ -5216,18 +5794,19 @@ window.UDXFABLES_BANK = {
        "label": "Neither"
       }
      ],
-     "answer": 1,
-     "explanation": "It gives a way to run without answering questions (needed by Relay).",
+     "answer": 2,
+     "explanation": "It gives a text label on every control and picture (needed by Noor and Relay).",
      "review": true,
-     "artifactKind": "Support reply",
+     "artifactKind": "Results page",
      "cast": [
       "ana",
       "leo",
+      "noor",
       "sam",
       "relay"
      ],
-     "pool": "community",
-     "moral": "Every reply should leave the person able to take the next step.",
+     "pool": "accessibility",
+     "moral": "A chart without words is a chart for some.",
      "maxAttempts": 2
     }
    ],
@@ -5239,14 +5818,14 @@ window.UDXFABLES_BANK = {
     "stages": 1,
     "agent": 1
    },
-   "concept": "community",
+   "concept": "accessibility",
    "capstone": true,
-   "date": "2027-02-07",
+   "date": "2027-02-14",
    "level": "capstone",
-   "serial": 77
+   "serial": 84
   },
   {
-   "id": "ux-d-0078",
+   "id": "ux-d-0085",
    "difficulty": 1.2,
    "difficultyInputs": {
     "level": 1,
@@ -5255,19 +5834,32 @@ window.UDXFABLES_BANK = {
     "stages": 1,
     "agent": 1
    },
-   "concept": "community",
+   "concept": "screens",
    "capstone": false,
-   "date": "2027-02-08",
+   "date": "2027-02-15",
    "level": 1,
-   "serial": 78,
+   "serial": 85,
    "kind": "who",
-   "source": "ask-steps",
+   "source": "screen-wizard",
    "label": "Who",
-   "stage": "get-help",
-   "artifactKind": "Support page",
-   "text": "Getting help\n1. You need a free forum account: sign up at forum.example.org.\n2. Run this; it asks two questions and prints a short summary:\n    cellcount summary\n3. Paste the summary into a new post, and say what you expected.\nExample: “I expected 12 rows in all.csv and got 11.”",
+   "stage": "first-run",
+   "artifactKind": "Screen",
+   "text": "[ Step 1 of 3 ]\nWhere is your data?\n   Drag its picture here with the mouse.\n   Example: drag run1.raw\n[ Next ]",
    "prompt": "It serves one of these people well. Which one?",
    "choices": [
+    {
+     "label": "Noor",
+     "persona": {
+      "id": "noor",
+      "name": "Noor",
+      "who": "a data analyst who uses a screen reader",
+      "kind": "human",
+      "role": "user",
+      "level": "weekly user",
+      "goal": "Check this week’s results before the team meeting.",
+      "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+     }
+    },
     {
      "label": "Leo",
      "persona": {
@@ -5293,191 +5885,191 @@ window.UDXFABLES_BANK = {
       "goal": "Add support for a new file format to the tool.",
       "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
      }
-    },
-    {
-     "label": "Relay",
-     "persona": {
-      "id": "relay",
-      "name": "Relay",
-      "who": "an AI coding agent working for a user",
-      "kind": "agent",
-      "role": "user",
-      "level": "daily power user",
-      "goal": "Run the tool for its user and report what happened.",
-      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-     }
     }
    ],
-   "answer": 0,
-   "explanation": "It fits Leo's needs. None of the exact details, such as what the summary contains, that Sam would look for. The summary command asks questions, and Relay can't answer them.",
+   "answer": 1,
+   "explanation": "It fits Leo's needs. Only a mouse can drag, so Noor and Relay cannot start. No types, limits or defaults for Sam.",
    "review": true,
-   "pool": "community",
-   "moral": "Plain steps welcome the people who need help most.",
+   "pool": "screens",
+   "moral": "One question to a screen is a guide rail for a beginner.",
    "maxAttempts": 1
   },
   {
-   "id": "ux-d-0079",
-   "difficulty": 2.2,
+   "id": "ux-d-0086",
+   "difficulty": 2.3,
    "difficultyInputs": {
     "level": 2,
     "personas": 1,
     "problems": 1,
     "stages": 1,
-    "agent": 0
+    "agent": 1
    },
-   "concept": "community",
+   "concept": "builders",
    "capstone": false,
-   "date": "2027-02-09",
+   "date": "2027-02-16",
    "level": 2,
-   "serial": 79,
+   "serial": 86,
    "kind": "better",
-   "source": "faq-answer",
+   "source": "ab-b-agents",
    "label": "Pick one",
    "persona": {
-    "id": "leo",
-    "name": "Leo",
-    "who": "a lab scientist",
-    "kind": "human",
-    "role": "user",
-    "level": "occasional visitor",
-    "goal": "Rerun last spring's analysis on new data.",
-    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+    "id": "forge",
+    "name": "Forge",
+    "who": "an AI coding agent on the development team",
+    "kind": "agent",
+    "role": "developer",
+    "level": "daily contributor",
+    "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+    "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
    },
-   "stage": "get-help",
-   "artifactKind": "Frequently asked question",
-   "situation": "Two answers to “How do I repeat an old analysis?”",
-   "prompt": "Which version works better for Leo?",
+   "stage": "contribute",
+   "artifactKind": "Repository file",
+   "situation": "Two ways to tell coding agents how to work in this repository.",
+   "prompt": "Which version works better for Forge?",
    "choices": [
     {
      "label": "Version A",
-     "text": "Pass the identifier of the earlier run through the source option.",
+     "text": "(Nothing for agents. They read the README written for people,\nwhich starts with the project’s history.)",
      "version": 0
     },
     {
      "label": "Version B",
-     "text": "List your runs, then repeat one:\n    meshprep runs\n    meshprep run --from run-2026-03-14",
+     "text": "AGENTS.md\n  Setup:   make setup\n  Test:    make test   (exit 0 means everything passed)\n  Style:   make lint before every commit\n  Never edit files in generated/ by hand.",
      "version": 1
     }
    ],
    "answer": 1,
-   "explanation": "Leo needs a worked example. Version A: It never shows the command.",
-   "review": false,
-   "pool": "community",
-   "moral": "Show it once, and nobody has to ask twice.",
+   "explanation": "Forge needs written instructions for agents, such as an AGENTS.md file or an agent skill. Version A: Nothing is written for agents, so setup, tests and conventions are guesses.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Agents read what is written for them.",
    "maxAttempts": 1
   },
   {
-   "id": "ux-d-0080",
-   "difficulty": 3.2,
+   "id": "ux-d-0087",
+   "difficulty": 3.3,
    "difficultyInputs": {
     "level": 3,
     "personas": 1,
     "problems": 1,
     "stages": 1,
-    "agent": 0
+    "agent": 1
    },
-   "concept": "community",
+   "concept": "stakeholders",
    "capstone": false,
-   "date": "2027-02-10",
+   "date": "2027-02-17",
    "level": 3,
-   "serial": 80,
+   "serial": 87,
    "kind": "failure",
-   "source": "issue-page",
+   "source": "st-status",
    "label": "Tap it",
    "persona": {
-    "id": "sam",
-    "name": "Sam",
-    "who": "a research software engineer",
+    "id": "mei",
+    "name": "Mei",
+    "who": "the project manager",
     "kind": "human",
-    "role": "developer",
-    "level": "daily power user",
-    "goal": "Add support for a new file format to the tool.",
-    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+    "role": "project manager",
+    "level": "reads every week",
+    "goal": "Know whether the next date will be met, and what could stop it.",
+    "constraints": "Plans several projects that depend on each other."
    },
-   "stage": "get-help",
-   "artifactKind": "Issue page",
-   "prompt": "Tap the part that lets Sam down.",
+   "stage": "daily-use",
+   "artifactKind": "Status report",
+   "prompt": "Tap the part that lets Mei down.",
    "choices": [
     {
-     "label": "Issue 214: fit gives different results each time"
+     "label": "cellcount: status for March"
     },
     {
-     "label": "State: triaged, won’t-fix, upstream"
+     "label": "Impact: the usual good things."
     },
     {
-     "label": "Affects: fit, with some inputs"
+     "label": "Team: everyone is as busy as ever."
     },
     {
-     "label": "Priority: see the color of the card"
+     "label": "Schedule: we are getting there."
     },
     {
-     "label": "Opened 12 May. Last reply 14 May."
+     "label": "Interfaces: some things other teams use have moved."
     }
    ],
-   "answer": 2,
-   "explanation": "Sam needs exact details: types, defaults, return values. Which inputs? A developer needs the exact condition to work around it. The part “State: triaged, won’t-fix, upstream” doesn't trouble Sam, though it would let Ana down.",
-   "review": false,
-   "pool": "community",
-   "moral": "Status should say what it means for the person waiting.",
+   "answer": 3,
+   "explanation": "Mei needs the next dates, and whether they will be met. A project manager needs the next date and whether it will be met. The part “Impact: the usual good things.” doesn't trouble Mei, though it would let Imani down.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "A status report has several readers; give each a line.",
    "maxAttempts": 2
   },
   {
-   "id": "ux-d-0081",
-   "difficulty": 4.2,
+   "id": "ux-d-0088",
+   "difficulty": 4.3,
    "difficultyInputs": {
     "level": 4,
     "personas": 1,
     "problems": 1,
     "stages": 1,
-    "agent": 0
+    "agent": 1
    },
-   "concept": "community",
+   "concept": "tradeoffs",
    "capstone": false,
-   "date": "2027-02-11",
+   "date": "2027-02-18",
    "level": 4,
-   "serial": 81,
-   "kind": "failure",
-   "source": "issue-form",
-   "label": "Tap it",
-   "persona": {
-    "id": "sam",
-    "name": "Sam",
-    "who": "a research software engineer",
-    "kind": "human",
-    "role": "developer",
-    "level": "daily power user",
-    "goal": "Add support for a new file format to the tool.",
-    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-   },
-   "stage": "get-help",
-   "artifactKind": "Problem report form",
-   "prompt": "Tap the part that lets Sam down.",
-   "choices": [
+   "serial": 88,
+   "kind": "both",
+   "source": "tr-error",
+   "label": "For both",
+   "personas": [
     {
-     "label": "## Report a problem with cellcount"
+     "id": "ana",
+     "name": "Ana",
+     "who": "a first-year grad student",
+     "kind": "human",
+     "role": "user",
+     "level": "first-timer",
+     "goal": "Get the tool running today for her advisor's project.",
+     "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
     },
     {
-     "label": "Attach a minimal reproducer and a backtrace."
-    },
-    {
-     "label": "Set the severity on our usual scale."
-    },
-    {
-     "label": "Drag a picture of your screen onto the dotted box."
-    },
-    {
-     "label": "A maintainer replies within a week."
+     "id": "sam",
+     "name": "Sam",
+     "who": "a research software engineer",
+     "kind": "human",
+     "role": "developer",
+     "level": "daily power user",
+     "goal": "Add support for a new file format to the tool.",
+     "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
     }
    ],
-   "answer": 2,
-   "explanation": "Sam needs exact details: types, defaults, return values. The scale is never given. A developer filing this needs its values and what each one means. The part “Attach a minimal reproducer and a backtrace.” doesn't trouble Sam, though it would let Ana down.",
-   "review": false,
-   "pool": "community",
-   "moral": "Ask for what you need in words the reporter knows.",
-   "maxAttempts": 2
+   "stage": "daily-use",
+   "artifactKind": "Error message",
+   "situation": "Three ways specfit could report a bad file.",
+   "prompt": "Which version works for both Ana and Sam?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Line 14 of samples.csv has 5 values; the first line names 6.\nAdd the missing value, then run this again. (Error 17)",
+     "version": 2
+    },
+    {
+     "label": "Version B",
+     "text": "Error 17: header arity 6 != row arity 5 (parser.c:212)",
+     "version": 0
+    },
+    {
+     "label": "Version C",
+     "text": "Oops! Something is off with your file. Please fix it and try again.",
+     "version": 1
+    }
+   ],
+   "answer": 0,
+   "explanation": "Version B lets Ana down: A newcomer can’t tell what is wrong with the file. Version C lets Sam down: It names no cause.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "Plain and exact can share a line.",
+   "maxAttempts": 1
   },
   {
-   "id": "ux-d-0082",
+   "id": "ux-d-0089",
    "difficulty": 5.2,
    "difficultyInputs": {
     "level": 5,
@@ -5488,9 +6080,9 @@ window.UDXFABLES_BANK = {
    },
    "concept": "community",
    "capstone": false,
-   "date": "2027-02-12",
+   "date": "2027-02-19",
    "level": 5,
-   "serial": 82,
+   "serial": 89,
    "kind": "failure",
    "source": "support-reply",
    "label": "Tap it",
@@ -5532,483 +6124,6 @@ window.UDXFABLES_BANK = {
    "maxAttempts": 2
   },
   {
-   "id": "ux-d-0083",
-   "difficulty": 6.3,
-   "difficultyInputs": {
-    "level": 6,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "agent",
-   "capstone": false,
-   "date": "2027-02-13",
-   "level": 6,
-   "serial": 83,
-   "kind": "failure",
-   "source": "faq-empty",
-   "label": "Tap it",
-   "persona": {
-    "id": "relay",
-    "name": "Relay",
-    "who": "an AI coding agent working for a user",
-    "kind": "agent",
-    "role": "user",
-    "level": "daily power user",
-    "goal": "Run the tool for its user and report what happened.",
-    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-   },
-   "stage": "get-help",
-   "artifactKind": "Frequently asked question",
-   "prompt": "Tap the part that lets Relay down.",
-   "choices": [
-    {
-     "label": "Why is my plot empty?"
-    },
-    {
-     "label": "Usually because the mask is all-true."
-    },
-    {
-     "label": "Compare your settings with those of a run that worked."
-    },
-    {
-     "label": "Still stuck? The send-file tool asks six questions, then sends us your file."
-    },
-    {
-     "label": "Empty plots are never saved over good ones."
-    }
-   ],
-   "answer": 3,
-   "explanation": "Relay needs a way to run without answering questions. Six questions an agent can't answer stand between it and help. The part “Usually because the mask is all-true.” doesn't trouble Relay, though it would let Ana down.",
-   "review": true,
-   "pool": "community",
-   "moral": "A good FAQ answers the question in the asker’s words.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0084",
-   "parts": [
-    {
-     "id": "ux-d-0084a",
-     "kind": "failure",
-     "source": "where-to-ask",
-     "label": "Tap it",
-     "concept": "community",
-     "persona": {
-      "id": "leo",
-      "name": "Leo",
-      "who": "a lab scientist",
-      "kind": "human",
-      "role": "user",
-      "level": "occasional visitor",
-      "goal": "Rerun last spring's analysis on new data.",
-      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-     },
-     "stage": "get-help",
-     "artifactKind": "Support page",
-     "prompt": "Tap the part that lets Leo down.",
-     "choices": [
-      {
-       "label": "# Where to ask"
-      },
-      {
-       "label": "Ping the on-call triager on the community bridge."
-      },
-      {
-       "label": "Questions about a past analysis: phrase them as others have."
-      },
-      {
-       "label": "For live help, click the blue bubble at the bottom right."
-      },
-      {
-       "label": "Most questions are answered within two days."
-      }
-     ],
-     "answer": 2,
-     "explanation": "Leo needs a worked example. No sample question is shown, and an occasional visitor has not seen how others ask. The part “Ping the on-call triager on the community bridge.” doesn't trouble Leo, though it would let Ana down.",
-     "review": false,
-     "pool": "community",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0084b",
-     "kind": "failure",
-     "source": "where-to-ask",
-     "label": "Tap it",
-     "concept": "agent",
-     "persona": {
-      "id": "relay",
-      "name": "Relay",
-      "who": "an AI coding agent working for a user",
-      "kind": "agent",
-      "role": "user",
-      "level": "daily power user",
-      "goal": "Run the tool for its user and report what happened.",
-      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-     },
-     "stage": "get-help",
-     "artifactKind": "Support page",
-     "prompt": "Tap the part that lets Relay down.",
-     "choices": [
-      {
-       "label": "# Where to ask"
-      },
-      {
-       "label": "Ping the on-call triager on the community bridge."
-      },
-      {
-       "label": "Questions about a past analysis: phrase them as others have."
-      },
-      {
-       "label": "For live help, click the blue bubble at the bottom right."
-      },
-      {
-       "label": "Most questions are answered within two days."
-      }
-     ],
-     "answer": 3,
-     "explanation": "Relay needs meaning in words, not color, symbols or layout. A colored shape in a corner of the screen means nothing to an agent. The part “Ping the on-call triager on the community bridge.” doesn't trouble Relay, though it would let Ana down.",
-     "review": true,
-     "pool": "community",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0084c",
-     "kind": "serves",
-     "source": "where-to-ask#fix3",
-     "label": "Who gains",
-     "concept": "agent",
-     "stage": "get-help",
-     "change": "A fix for Relay's problem: Give a command that opens it: logsift help --live.",
-     "prompt": "Who in the cast does this change serve?",
-     "choices": [
-      {
-       "label": "The people: Ana, Leo, Sam"
-      },
-      {
-       "label": "The agent: Relay"
-      },
-      {
-       "label": "Both"
-      },
-      {
-       "label": "Neither"
-      }
-     ],
-     "answer": 2,
-     "explanation": "It gives meaning in words, not color, symbols or layout (needed by Relay), and an exact command to copy (needed by Ana).",
-     "review": true,
-     "artifactKind": "Support page",
-     "cast": [
-      "ana",
-      "leo",
-      "sam",
-      "relay"
-     ],
-     "pool": "community",
-     "moral": "Help that needs insider words only helps insiders.",
-     "maxAttempts": 2
-    }
-   ],
-   "difficulty": 8.5,
-   "difficultyInputs": {
-    "level": 8,
-    "personas": 2,
-    "problems": 3,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "community",
-   "capstone": true,
-   "date": "2027-02-14",
-   "level": "capstone",
-   "serial": 84
-  },
-  {
-   "id": "ux-d-0085",
-   "difficulty": 1.2,
-   "difficultyInputs": {
-    "level": 1,
-    "personas": 0,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "accessibility",
-   "capstone": false,
-   "date": "2027-02-15",
-   "level": 1,
-   "serial": 85,
-   "kind": "who",
-   "source": "guided-start",
-   "label": "Who",
-   "stage": "first-run",
-   "artifactKind": "First run",
-   "text": "Welcome. One step at a time, with the mouse:\n1. Drag your data file onto the picture of a folder.\n2. You will see your first plot. That’s it!\nExample: drag run1.raw, and you will see 12 peaks.",
-   "prompt": "It serves one of these people well. Which one?",
-   "choices": [
-    {
-     "label": "Sam",
-     "persona": {
-      "id": "sam",
-      "name": "Sam",
-      "who": "a research software engineer",
-      "kind": "human",
-      "role": "developer",
-      "level": "daily power user",
-      "goal": "Add support for a new file format to the tool.",
-      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-     }
-    },
-    {
-     "label": "Noor",
-     "persona": {
-      "id": "noor",
-      "name": "Noor",
-      "who": "a data analyst who uses a screen reader",
-      "kind": "human",
-      "role": "user",
-      "level": "weekly user",
-      "goal": "Check this week’s results before the team meeting.",
-      "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
-     }
-    },
-    {
-     "label": "Leo",
-     "persona": {
-      "id": "leo",
-      "name": "Leo",
-      "who": "a lab scientist",
-      "kind": "human",
-      "role": "user",
-      "level": "occasional visitor",
-      "goal": "Rerun last spring's analysis on new data.",
-      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-     }
-    }
-   ],
-   "answer": 2,
-   "explanation": "It fits Leo's needs. None of the exact details Sam needs. Dragging with the mouse is the only way in, and Noor uses the keyboard.",
-   "review": true,
-   "pool": "accessibility",
-   "moral": "One step at a time is a kindness to a beginner.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0086",
-   "difficulty": 2.3,
-   "difficultyInputs": {
-    "level": 2,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "accessibility",
-   "capstone": false,
-   "date": "2027-02-16",
-   "level": 2,
-   "serial": 86,
-   "kind": "better",
-   "source": "menu-size",
-   "label": "Pick one",
-   "persona": {
-    "id": "ana",
-    "name": "Ana",
-    "who": "a first-year grad student",
-    "kind": "human",
-    "role": "user",
-    "level": "first-timer",
-    "goal": "Get the tool running today for her advisor's project.",
-    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-   },
-   "stage": "daily-use",
-   "artifactKind": "Menu",
-   "situation": "Two versions of the main menu.",
-   "prompt": "Which version works better for Ana?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "Open, Fit, Plot, More…",
-     "version": 1
-    },
-    {
-     "label": "Version B",
-     "text": "New, Open, Convert, Merge, Fit, Plot, Export, Import, Sync, Clean,\nReplay, Diff, Share, Lock, Tag, Split, Audit, Report",
-     "version": 0
-    }
-   ],
-   "answer": 0,
-   "explanation": "Ana needs a few choices at a time. Version B: Eighteen choices at once, with nothing to say which matter.",
-   "review": true,
-   "pool": "accessibility",
-   "moral": "Choices cost attention.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0087",
-   "difficulty": 3.3,
-   "difficultyInputs": {
-    "level": 3,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "accessibility",
-   "capstone": false,
-   "date": "2027-02-17",
-   "level": 3,
-   "serial": 87,
-   "kind": "failure",
-   "source": "lesson-pages",
-   "label": "Tap it",
-   "persona": {
-    "id": "leo",
-    "name": "Leo",
-    "who": "a lab scientist",
-    "kind": "human",
-    "role": "user",
-    "level": "occasional visitor",
-    "goal": "Rerun last spring's analysis on new data.",
-    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-   },
-   "stage": "first-run",
-   "artifactKind": "Tutorial",
-   "prompt": "Tap the part that lets Leo down.",
-   "choices": [
-    {
-     "label": "Learn specfit in an hour"
-    },
-    {
-     "label": "Page 1 introduces all nine commands and their options together."
-    },
-    {
-     "label": "What each command returns is left as an exercise."
-    },
-    {
-     "label": "Each page waits for a quiz answer before the next one loads."
-    },
-    {
-     "label": "The whole text can be read from the keyboard."
-    }
-   ],
-   "answer": 1,
-   "explanation": "Leo needs a few choices at a time. Nine commands at once leaves a learner with none. The part “What each command returns is left as an exercise.” doesn't trouble Leo, though it would let Sam down.",
-   "review": true,
-   "pool": "accessibility",
-   "moral": "Teach one thing, then the next.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0088",
-   "difficulty": 4.3,
-   "difficultyInputs": {
-    "level": 4,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "accessibility",
-   "capstone": false,
-   "date": "2027-02-18",
-   "level": 4,
-   "serial": 88,
-   "kind": "failure",
-   "source": "results-page",
-   "label": "Tap it",
-   "persona": {
-    "id": "sam",
-    "name": "Sam",
-    "who": "a research software engineer",
-    "kind": "human",
-    "role": "developer",
-    "level": "daily power user",
-    "goal": "Add support for a new file format to the tool.",
-    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-   },
-   "stage": "daily-use",
-   "artifactKind": "Results page",
-   "prompt": "Tap the part that lets Sam down.",
-   "choices": [
-    {
-     "label": "# Results, week 14"
-    },
-    {
-     "label": "[picture: chart1.png, no description]"
-    },
-    {
-     "label": "Show as: raw, smooth, masked, binned, stacked, ratio, residual, log, linear, polar, sum or mean"
-    },
-    {
-     "label": "The numbers are averaged in the customary way."
-    },
-    {
-     "label": "Updated every Monday at noon."
-    }
-   ],
-   "answer": 3,
-   "explanation": "Sam needs exact details: types, defaults, return values. A developer needs the exact method: which average, over how many rows. The part “[picture: chart1.png, no description]” doesn't trouble Sam, though it would let Noor and Relay down.",
-   "review": true,
-   "pool": "accessibility",
-   "moral": "A chart without words is a chart for some.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0089",
-   "difficulty": 5.3,
-   "difficultyInputs": {
-    "level": 5,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "accessibility",
-   "capstone": false,
-   "date": "2027-02-19",
-   "level": 5,
-   "serial": 89,
-   "kind": "failure",
-   "source": "recover-window",
-   "label": "Tap it",
-   "persona": {
-    "id": "leo",
-    "name": "Leo",
-    "who": "a lab scientist",
-    "kind": "human",
-    "role": "user",
-    "level": "occasional visitor",
-    "goal": "Rerun last spring's analysis on new data.",
-    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-   },
-   "stage": "daily-use",
-   "artifactKind": "Error message",
-   "prompt": "Tap the part that lets Leo down.",
-   "choices": [
-    {
-     "label": "Saving failed: the disk is full. Free some space and save again."
-    },
-    {
-     "label": "Or choose one of the fourteen ways to recover listed here."
-    },
-    {
-     "label": "Recovered files use the usual naming."
-    },
-    {
-     "label": "Nothing else runs until someone answers this message."
-    }
-   ],
-   "answer": 1,
-   "explanation": "Leo needs a few choices at a time. Fourteen ways out, at a bad moment, is as good as none. The part “Recovered files use the usual naming.” doesn't trouble Leo, though it would let Sam down.",
-   "review": true,
-   "pool": "accessibility",
-   "moral": "When things go wrong, offer one good way out.",
-   "maxAttempts": 2
-  },
-  {
    "id": "ux-d-0090",
    "difficulty": 6.3,
    "difficultyInputs": {
@@ -6024,7 +6139,7 @@ window.UDXFABLES_BANK = {
    "level": 6,
    "serial": 90,
    "kind": "failure",
-   "source": "first-form",
+   "source": "old-results",
    "label": "Tap it",
    "persona": {
     "id": "relay",
@@ -6036,31 +6151,31 @@ window.UDXFABLES_BANK = {
     "goal": "Run the tool for its user and report what happened.",
     "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
    },
-   "stage": "first-run",
-   "artifactKind": "Sign-up form",
+   "stage": "upgrade",
+   "artifactKind": "Upgrade guide",
    "prompt": "Tap the part that lets Relay down.",
    "choices": [
     {
-     "label": "Create your tracealign project"
+     "label": "## Result files made before 2.0"
     },
     {
-     "label": "Fill in all 31 labeled fields, required or not, before the first run."
+     "label": "Re-encode old files before use."
     },
     {
-     "label": "To copy an earlier project, follow the same steps as for that one."
+     "label": "To compare an old run with a new one, adapt your usual steps."
     },
     {
-     "label": "A program that creates a project gets a styled web page as its answer."
+     "label": "A wizard then asks about each file in turn."
     },
     {
-     "label": "You can rename the project at any time."
+     "label": "Files made with 2.0 or later open as they are."
     }
    ],
    "answer": 3,
-   "explanation": "Relay needs output a program can read. A program needs the new project’s identifier as data, not decoration. The part “Fill in all 31 labeled fields, required or not, before the first run.” doesn't trouble Relay, though it would let Ana and Leo down.",
+   "explanation": "Relay needs a way to run without answering questions. Questions file by file stop an unattended run. The part “Re-encode old files before use.” doesn't trouble Relay, though it would let Ana down.",
    "review": true,
-   "pool": "accessibility",
-   "moral": "Every field is a reason to stop.",
+   "pool": "transitions",
+   "moral": "Old data is part of the product.",
    "maxAttempts": 2
   },
   {
@@ -6069,41 +6184,41 @@ window.UDXFABLES_BANK = {
     {
      "id": "ux-d-0091a",
      "kind": "failure",
-     "source": "file-picker",
+     "source": "settings-window",
      "label": "Tap it",
      "concept": "accessibility",
      "persona": {
-      "id": "ana",
-      "name": "Ana",
-      "who": "a first-year grad student",
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
       "kind": "human",
-      "role": "user",
-      "level": "first-timer",
-      "goal": "Get the tool running today for her advisor's project.",
-      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
      },
      "stage": "daily-use",
-     "artifactKind": "File window",
-     "prompt": "Tap the part that lets Ana down.",
+     "artifactKind": "Settings window",
+     "prompt": "Tap the part that lets Sam down.",
      "choices": [
       {
-       "label": "Choose a file to open"
+       "label": "Settings for datapack"
       },
       {
-       "label": "Files open only with a double click."
+       "label": "[ ◐ ]  [ ⟳ ]  [ ⌗ ]  (three buttons, no names)"
       },
       {
-       "label": "Every file on the computer is listed, newest to oldest, 4,812 in all."
+       "label": "All 64 settings are on this one page, in no groups."
       },
       {
-       "label": "Hidden kinds of file follow the standard pattern."
+       "label": "The allowed values are the sensible ones."
       },
       {
-       "label": "Files in use by someone else say so."
+       "label": "Changes take effect at once, and can be undone."
       }
      ],
-     "answer": 2,
-     "explanation": "Ana needs a few choices at a time. Thousands of files to face when the one wanted is in the project folder. The part “Files open only with a double click.” doesn't trouble Ana, though it would let Noor and Relay down.",
+     "answer": 3,
+     "explanation": "Sam needs exact details: types, defaults, return values. A developer needs the actual range and default of each setting. The part “[ ◐ ]  [ ⟳ ]  [ ⌗ ]  (three buttons, no names)” doesn't trouble Sam, though it would let Noor and Relay down.",
      "review": true,
      "pool": "accessibility",
      "maxAttempts": 2
@@ -6111,7 +6226,7 @@ window.UDXFABLES_BANK = {
     {
      "id": "ux-d-0091b",
      "kind": "failure",
-     "source": "file-picker",
+     "source": "settings-window",
      "label": "Tap it",
      "concept": "agent",
      "persona": {
@@ -6125,27 +6240,27 @@ window.UDXFABLES_BANK = {
       "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
      },
      "stage": "daily-use",
-     "artifactKind": "File window",
+     "artifactKind": "Settings window",
      "prompt": "Tap the part that lets Relay down.",
      "choices": [
       {
-       "label": "Choose a file to open"
+       "label": "Settings for datapack"
       },
       {
-       "label": "Files open only with a double click."
+       "label": "[ ◐ ]  [ ⟳ ]  [ ⌗ ]  (three buttons, no names)"
       },
       {
-       "label": "Every file on the computer is listed, newest to oldest, 4,812 in all."
+       "label": "All 64 settings are on this one page, in no groups."
       },
       {
-       "label": "Hidden kinds of file follow the standard pattern."
+       "label": "The allowed values are the sensible ones."
       },
       {
-       "label": "Files in use by someone else say so."
+       "label": "Changes take effect at once, and can be undone."
       }
      ],
      "answer": 1,
-     "explanation": "Relay needs a way that does not need a mouse. Without a mouse there is no double click, and the file stays closed. The part “Every file on the computer is listed, newest to oldest, 4,812 in all.” doesn't trouble Relay, though it would let Ana and Leo down.",
+     "explanation": "Relay needs a text label on every control and picture. Without names, a screen reader says “button, button, button”, and an agent knows no more. The part “All 64 settings are on this one page, in no groups.” doesn't trouble Relay, though it would let Ana and Leo down.",
      "review": true,
      "pool": "accessibility",
      "maxAttempts": 2
@@ -6153,11 +6268,11 @@ window.UDXFABLES_BANK = {
     {
      "id": "ux-d-0091c",
      "kind": "serves",
-     "source": "file-picker#fix1",
+     "source": "settings-window#fix1",
      "label": "Who gains",
      "concept": "agent",
      "stage": "daily-use",
-     "change": "A fix for Relay's problem: Let Enter open the selected file, and add cellcount open FILE.",
+     "change": "A fix for Relay's problem: Name them: Dark theme, Refresh, Show grid.",
      "prompt": "Who in the cast does this change serve?",
      "choices": [
       {
@@ -6174,9 +6289,9 @@ window.UDXFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "It gives a way that does not need a mouse (needed by Noor and Relay).",
+     "explanation": "It gives a text label on every control and picture (needed by Noor and Relay).",
      "review": true,
-     "artifactKind": "File window",
+     "artifactKind": "Settings window",
      "cast": [
       "ana",
       "leo",
@@ -6185,7 +6300,7 @@ window.UDXFABLES_BANK = {
       "relay"
      ],
      "pool": "accessibility",
-     "moral": "The fastest path should not be the only path.",
+     "moral": "A control with no name is a wall.",
      "maxAttempts": 2
     }
    ],
@@ -6205,25 +6320,25 @@ window.UDXFABLES_BANK = {
   },
   {
    "id": "ux-d-0092",
-   "difficulty": 1.2,
+   "difficulty": 1.3,
    "difficultyInputs": {
     "level": 1,
-    "personas": 0,
+    "personas": 1,
     "problems": 1,
     "stages": 1,
     "agent": 1
    },
-   "concept": "agent",
+   "concept": "builders",
    "capstone": false,
    "date": "2027-02-22",
    "level": 1,
    "serial": 92,
    "kind": "who",
-   "source": "alerts-json",
+   "source": "ab-w-agentsmd",
    "label": "Who",
-   "stage": "daily-use",
-   "artifactKind": "Command output",
-   "text": "$ tidyrun alerts --json\n{\"alerts\": [{\"sensor\": 14, \"state\": \"failed\", \"cause\": \"no power\"},\n            {\"sensor\": 15, \"state\": \"failed\", \"cause\": \"no power\"}],\n \"next\": \"check the supply, then run tidyrun resume\", \"version\": \"2.4\"}",
+   "stage": "contribute",
+   "artifactKind": "Repository file",
+   "text": "AGENTS.md\n  Setup: make setup.  Test: make test (exit 0 = pass; failures name the test).\n  Interfaces: see api/openapi.json and tracealign.schema.json.\n  Done means: the ticket’s tests pass and make lint is clean.",
    "prompt": "It serves one of these people well. Which one?",
    "choices": [
     {
@@ -6240,6 +6355,19 @@ window.UDXFABLES_BANK = {
      }
     },
     {
+     "label": "Forge",
+     "persona": {
+      "id": "forge",
+      "name": "Forge",
+      "who": "an AI coding agent on the development team",
+      "kind": "agent",
+      "role": "developer",
+      "level": "daily contributor",
+      "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+      "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+     }
+    },
+    {
      "label": "Ana",
      "persona": {
       "id": "ana",
@@ -6251,152 +6379,33 @@ window.UDXFABLES_BANK = {
       "goal": "Get the tool running today for her advisor's project.",
       "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
      }
-    },
-    {
-     "label": "Relay",
-     "persona": {
-      "id": "relay",
-      "name": "Relay",
-      "who": "an AI coding agent working for a user",
-      "kind": "agent",
-      "role": "user",
-      "level": "daily power user",
-      "goal": "Run the tool for its user and report what happened.",
-      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-     }
     }
    ],
-   "answer": 2,
-   "explanation": "It fits Relay's needs. No worked example for Leo. Raw JSON is hard going for Ana.",
+   "answer": 1,
+   "explanation": "It fits Forge's needs. No worked example for Leo. Commands, exit statuses and file names with no explanation: hard going for Ana.",
    "review": true,
-   "pool": "accessibility",
-   "moral": "One reader’s noise is another’s interface.",
+   "pool": "agent-builders",
+   "moral": "Instructions for agents are a new kind of documentation, with its own readers.",
    "maxAttempts": 1
   },
   {
    "id": "ux-d-0093",
-   "difficulty": 2.3,
+   "difficulty": 2.2,
    "difficultyInputs": {
     "level": 2,
     "personas": 1,
     "problems": 1,
     "stages": 1,
-    "agent": 1
+    "agent": 0
    },
-   "concept": "accessibility",
+   "concept": "journey",
    "capstone": false,
    "date": "2027-02-23",
    "level": 2,
    "serial": 93,
-   "kind": "better",
-   "source": "setup-steps",
-   "label": "Pick one",
-   "persona": {
-    "id": "leo",
-    "name": "Leo",
-    "who": "a lab scientist",
-    "kind": "human",
-    "role": "user",
-    "level": "occasional visitor",
-    "goal": "Rerun last spring's analysis on new data.",
-    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-   },
-   "stage": "first-run",
-   "artifactKind": "First run",
-   "situation": "Two ways to set up a new project.",
-   "prompt": "Which version works better for Leo?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "Where is your data? (You can change everything else later.)",
-     "version": 1
-    },
-    {
-     "label": "Version B",
-     "text": "Choose your engine, precision, cache, theme, units, locale, backend,\nscheduler, solver and color map to begin:",
-     "version": 0
-    }
-   ],
-   "answer": 0,
-   "explanation": "Leo needs a few choices at a time. Version B: Ten choices before anything has happened.",
-   "review": true,
-   "pool": "accessibility",
-   "moral": "Start with one thing.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0094",
-   "difficulty": 3.3,
-   "difficultyInputs": {
-    "level": 3,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "accessibility",
-   "capstone": false,
-   "date": "2027-02-24",
-   "level": 3,
-   "serial": 94,
-   "kind": "failure",
-   "source": "help-booking",
-   "label": "Tap it",
-   "persona": {
-    "id": "ana",
-    "name": "Ana",
-    "who": "a first-year grad student",
-    "kind": "human",
-    "role": "user",
-    "level": "first-timer",
-    "goal": "Get the tool running today for her advisor's project.",
-    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-   },
-   "stage": "get-help",
-   "artifactKind": "Booking page",
-   "prompt": "Tap the part that lets Ana down.",
-   "choices": [
-    {
-     "label": "Book a help session"
-    },
-    {
-     "label": "First choose a helper from 58, by reading their profiles."
-    },
-    {
-     "label": "To ask about an earlier analysis, name it as you did then."
-    },
-    {
-     "label": "Booking asks you to confirm twice."
-    },
-    {
-     "label": "Sessions last 20 minutes."
-    }
-   ],
-   "answer": 1,
-   "explanation": "Ana needs a few choices at a time. Fifty-eight profiles is a lot to read before asking for help. The part “To ask about an earlier analysis, name it as you did then.” doesn't trouble Ana, though it would let Leo down.",
-   "review": true,
-   "pool": "accessibility",
-   "moral": "Make the simple request simple.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0095",
-   "difficulty": 4.3,
-   "difficultyInputs": {
-    "level": 4,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "accessibility",
-   "capstone": false,
-   "date": "2027-02-25",
-   "level": 4,
-   "serial": 95,
-   "kind": "failure",
-   "source": "plot-editor",
-   "label": "Tap it",
+   "kind": "now",
+   "source": "now-back-again",
+   "label": "What now",
    "persona": {
     "id": "leo",
     "name": "Leo",
@@ -6408,30 +6417,138 @@ window.UDXFABLES_BANK = {
     "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
    },
    "stage": "daily-use",
-   "artifactKind": "Plot editor",
-   "prompt": "Tap the part that lets Leo down.",
+   "artifactKind": "Situation",
+   "situation": "Leo last used datapack in spring, and knows what to do with the new data, but not how the command goes.",
+   "prompt": "What would help Leo most right now?",
    "choices": [
     {
-     "label": "Edit your plot"
+     "label": "A list of what to install first"
     },
     {
-     "label": "To move a label, drag it with the mouse. There is no other way."
+     "label": "A tour for first-time users"
     },
     {
-     "label": "For the house style, set it up as you normally would."
+     "label": "A worked example of the same analysis"
     },
     {
-     "label": "The file format of a saved plot: see the code."
-    },
-    {
-     "label": "Saved plots are kept next to the data."
+     "label": "The type of each argument"
     }
    ],
    "answer": 2,
-   "explanation": "Leo needs a worked example. Someone who was last here in spring has no “normally”. One example would help. The part “To move a label, drag it with the mouse. There is no other way.” doesn't trouble Leo, though it would let Noor and Relay down.",
+   "explanation": "Leo needs a worked example. One line to copy and change would bring it all back.",
+   "review": false,
+   "pool": "journey",
+   "moral": "A returning user needs a reminder, not a course.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0094",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": false,
+   "date": "2027-02-24",
+   "level": 3,
+   "serial": 94,
+   "kind": "failure",
+   "source": "st-launch",
+   "label": "Tap it",
+   "persona": {
+    "id": "grace",
+    "name": "Grace",
+    "who": "a teacher who found the project online",
+    "kind": "human",
+    "role": "external community",
+    "level": "new to it",
+    "goal": "See whether the class could use it, and lend a hand.",
+    "constraints": "Outside the field and the organization. Knows nobody on the team."
+   },
+   "stage": "discover",
+   "artifactKind": "Announcement",
+   "prompt": "Tap the part that lets Grace down.",
+   "choices": [
+    {
+     "label": "tidyrun 3 is here"
+    },
+    {
+     "label": "It leverages a paradigm-shifting substrate."
+    },
+    {
+     "label": "Colleagues: adjust your pipelines as appropriate."
+    },
+    {
+     "label": "A follow-up release comes after the summer, or so."
+    },
+    {
+     "label": "Next steps from leadership would be appreciated."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Grace needs what it is, in everyday words. Someone from outside the field can’t tell what it does. The part “Colleagues: adjust your pipelines as appropriate.” doesn't trouble Grace, though it would let Tomas down.",
    "review": true,
-   "pool": "accessibility",
-   "moral": "Not everyone holds a mouse.",
+   "pool": "stakeholders",
+   "moral": "Announce it for the people who were not in the room.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0095",
+   "difficulty": 4.2,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-02-25",
+   "level": 4,
+   "serial": 95,
+   "kind": "failure",
+   "source": "migrate-config",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Migration guide",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "# Moving your settings from tracealign 1 to tracealign 2"
+    },
+    {
+     "label": "Port your settings to the new TOML schema."
+    },
+    {
+     "label": "Old keys map to new keys in the obvious way."
+    },
+    {
+     "label": "The tool asks you to confirm each key it moves."
+    },
+    {
+     "label": "Your old file is kept as ~/.tracealignrc.bak."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. “TOML schema” is never explained, and there is no command to run. The part “Old keys map to new keys in the obvious way.” doesn't trouble Ana, though it would let Sam down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "A migration guide that skips the mapping is only an announcement.",
    "maxAttempts": 2
   },
   {
@@ -6505,7 +6622,7 @@ window.UDXFABLES_BANK = {
    "level": 6,
    "serial": 97,
    "kind": "failure",
-   "source": "sensor-list",
+   "source": "deprecation-output",
    "label": "Tap it",
    "persona": {
     "id": "relay",
@@ -6517,31 +6634,31 @@ window.UDXFABLES_BANK = {
     "goal": "Run the tool for its user and report what happened.",
     "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
    },
-   "stage": "daily-use",
-   "artifactKind": "Sensor list",
+   "stage": "upgrade",
+   "artifactKind": "Command output",
    "prompt": "Tap the part that lets Relay down.",
    "choices": [
     {
-     "label": "Sensors"
+     "label": "$ tracealign convert run1.raw --fast"
     },
     {
-     "label": "All 900 sensors are listed at once, with every reading from today."
+     "label": "DeprecationWarning: legacy kwarg shim invoked"
     },
     {
-     "label": "Positions use the customary coordinates."
+     "label": "The replacement takes different arguments."
     },
     {
-     "label": "The list is sent to programs as loose prose."
+     "label": "(Lines in orange need your attention.)"
     },
     {
-     "label": "Press R to refresh."
+     "label": "wrote run1.csv (1,204 rows)"
     }
    ],
    "answer": 3,
-   "explanation": "Relay needs output a program can read. A program would have to guess where each reading begins and ends. The part “All 900 sensors are listed at once, with every reading from today.” doesn't trouble Relay, though it would let Ana and Leo down.",
+   "explanation": "Relay needs meaning in words, not color, symbols or layout. An agent reads text, not orange. The lines that matter need a word in front of them. The part “DeprecationWarning: legacy kwarg shim invoked” doesn't trouble Relay, though it would let Ana down.",
    "review": true,
-   "pool": "accessibility",
-   "moral": "Start small, and let people ask for more.",
+   "pool": "transitions",
+   "moral": "A warning is only useful to someone who can tell what it warns about.",
    "maxAttempts": 2
   },
   {
@@ -6550,9 +6667,9 @@ window.UDXFABLES_BANK = {
     {
      "id": "ux-d-0098a",
      "kind": "failure",
-     "source": "email-report",
+     "source": "issue-page",
      "label": "Tap it",
-     "concept": "accessibility",
+     "concept": "community",
      "persona": {
       "id": "ana",
       "name": "Ana",
@@ -6563,36 +6680,36 @@ window.UDXFABLES_BANK = {
       "goal": "Get the tool running today for her advisor's project.",
       "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
      },
-     "stage": "daily-use",
-     "artifactKind": "Email report",
+     "stage": "get-help",
+     "artifactKind": "Issue page",
      "prompt": "Tap the part that lets Ana down.",
      "choices": [
       {
-       "label": "Subject: cellcount weekly report"
+       "label": "Issue 214: fit gives different results each time"
       },
       {
-       "label": "The whole report is one picture of a table."
+       "label": "State: triaged, won’t-fix, upstream"
       },
       {
-       "label": "Below it: 40 links of equal size, most of them to old reports."
+       "label": "Affects: fit, with some inputs"
       },
       {
-       "label": "To repeat the analysis, do as in the spring."
+       "label": "Priority: see the color of the card"
       },
       {
-       "label": "Sent every Friday at five."
+       "label": "Opened 12 May. Last reply 14 May."
       }
      ],
-     "answer": 2,
-     "explanation": "Ana needs a few choices at a time. Forty equal links leave a busy reader to hunt for the one that matters. The part “The whole report is one picture of a table.” doesn't trouble Ana, though it would let Noor and Relay down.",
-     "review": true,
-     "pool": "accessibility",
+     "answer": 1,
+     "explanation": "Ana needs plain words, with any jargon explained. The person who reported it can't tell whether anyone is going to fix it. The part “Affects: fit, with some inputs” doesn't trouble Ana, though it would let Sam down.",
+     "review": false,
+     "pool": "community",
      "maxAttempts": 2
     },
     {
      "id": "ux-d-0098b",
      "kind": "failure",
-     "source": "email-report",
+     "source": "issue-page",
      "label": "Tap it",
      "concept": "agent",
      "persona": {
@@ -6605,44 +6722,44 @@ window.UDXFABLES_BANK = {
       "goal": "Run the tool for its user and report what happened.",
       "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
      },
-     "stage": "daily-use",
-     "artifactKind": "Email report",
+     "stage": "get-help",
+     "artifactKind": "Issue page",
      "prompt": "Tap the part that lets Relay down.",
      "choices": [
       {
-       "label": "Subject: cellcount weekly report"
+       "label": "Issue 214: fit gives different results each time"
       },
       {
-       "label": "The whole report is one picture of a table."
+       "label": "State: triaged, won’t-fix, upstream"
       },
       {
-       "label": "Below it: 40 links of equal size, most of them to old reports."
+       "label": "Affects: fit, with some inputs"
       },
       {
-       "label": "To repeat the analysis, do as in the spring."
+       "label": "Priority: see the color of the card"
       },
       {
-       "label": "Sent every Friday at five."
+       "label": "Opened 12 May. Last reply 14 May."
       }
      ],
-     "answer": 1,
-     "explanation": "Relay needs a text label on every control and picture. The email holds no words at all for a screen reader or an agent to read. The part “Below it: 40 links of equal size, most of them to old reports.” doesn't trouble Relay, though it would let Ana and Leo down.",
+     "answer": 3,
+     "explanation": "Relay needs meaning in words, not color, symbols or layout. An agent sorting issues cannot see the color of a card. The part “State: triaged, won’t-fix, upstream” doesn't trouble Relay, though it would let Ana down.",
      "review": true,
-     "pool": "accessibility",
+     "pool": "community",
      "maxAttempts": 2
     },
     {
      "id": "ux-d-0098c",
      "kind": "serves",
-     "source": "email-report#fix1",
+     "source": "issue-page#fix3",
      "label": "Who gains",
      "concept": "agent",
-     "stage": "daily-use",
-     "change": "A fix for Relay's problem: Send the table as text.",
+     "stage": "get-help",
+     "change": "A fix for Relay's problem: Write it: priority: high.",
      "prompt": "Who in the cast does this change serve?",
      "choices": [
       {
-       "label": "The people: Ana, Leo, Noor, Sam"
+       "label": "The people: Ana, Leo, Sam"
       },
       {
        "label": "The agent: Relay"
@@ -6654,19 +6771,18 @@ window.UDXFABLES_BANK = {
        "label": "Neither"
       }
      ],
-     "answer": 2,
-     "explanation": "It gives a text label on every control and picture (needed by Noor and Relay), and output a program can read (needed by Relay).",
+     "answer": 1,
+     "explanation": "It gives meaning in words, not color, symbols or layout (needed by Relay).",
      "review": true,
-     "artifactKind": "Email report",
+     "artifactKind": "Issue page",
      "cast": [
       "ana",
       "leo",
-      "noor",
       "sam",
       "relay"
      ],
-     "pool": "accessibility",
-     "moral": "An email should read well when it is read aloud.",
+     "pool": "community",
+     "moral": "Status should say what it means for the person waiting.",
      "maxAttempts": 2
     }
    ],
@@ -6678,7 +6794,7 @@ window.UDXFABLES_BANK = {
     "stages": 1,
     "agent": 1
    },
-   "concept": "accessibility",
+   "concept": "community",
    "capstone": true,
    "date": "2027-02-28",
    "level": "capstone",
@@ -6694,1473 +6810,11 @@ window.UDXFABLES_BANK = {
     "stages": 1,
     "agent": 1
    },
-   "concept": "accessibility",
+   "concept": "screens",
    "capstone": false,
    "date": "2027-03-01",
    "level": 1,
    "serial": 99,
-   "kind": "who",
-   "source": "key-table",
-   "label": "Who",
-   "stage": "daily-use",
-   "artifactKind": "Keyboard reference",
-   "text": "Key   Action          Argument            Default  Since\nS     skip_row        row: int            current  2.1\nP     plot            style: str          \"line\"   2.0\nG     goto            row: int            1        2.4\n(38 more keys on this page. Any error is reported with its cause.)",
-   "prompt": "It serves one of these people well. Which one?",
-   "choices": [
-    {
-     "label": "Sam",
-     "persona": {
-      "id": "sam",
-      "name": "Sam",
-      "who": "a research software engineer",
-      "kind": "human",
-      "role": "developer",
-      "level": "daily power user",
-      "goal": "Add support for a new file format to the tool.",
-      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-     }
-    },
-    {
-     "label": "Ana",
-     "persona": {
-      "id": "ana",
-      "name": "Ana",
-      "who": "a first-year grad student",
-      "kind": "human",
-      "role": "user",
-      "level": "first-timer",
-      "goal": "Get the tool running today for her advisor's project.",
-      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-     }
-    },
-    {
-     "label": "Leo",
-     "persona": {
-      "id": "leo",
-      "name": "Leo",
-      "who": "a lab scientist",
-      "kind": "human",
-      "role": "user",
-      "level": "occasional visitor",
-      "goal": "Rerun last spring's analysis on new data.",
-      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-     }
-    }
-   ],
-   "answer": 0,
-   "explanation": "It fits Sam's needs. Arguments and types are jargon to Ana. Forty-one keys at once is too much for Leo, who needs two of them.",
-   "review": true,
-   "pool": "accessibility",
-   "moral": "A dense reference is a good tool in the right hands.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0100",
-   "difficulty": 2.3,
-   "difficultyInputs": {
-    "level": 2,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "accessibility",
-   "capstone": false,
-   "date": "2027-03-02",
-   "level": 2,
-   "serial": 100,
-   "kind": "better",
-   "source": "report-first",
-   "label": "Pick one",
-   "persona": {
-    "id": "ana",
-    "name": "Ana",
-    "who": "a first-year grad student",
-    "kind": "human",
-    "role": "user",
-    "level": "first-timer",
-    "goal": "Get the tool running today for her advisor's project.",
-    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-   },
-   "stage": "daily-use",
-   "artifactKind": "Email report",
-   "situation": "Two ways to begin the weekly email.",
-   "prompt": "Which version works better for Ana?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "You get this email because you are on the list. To leave, see below.\nThis list is run by the data group. [...]\nAlert: two sensors failed on Tuesday.",
-     "version": 0
-    },
-    {
-     "label": "Version B",
-     "text": "Alert: two sensors failed on Tuesday.\n[...]\nYou get this email because you are on the list.",
-     "version": 1
-    }
-   ],
-   "answer": 1,
-   "explanation": "Ana needs the most important thing first. Version A: The alert comes after everything else.",
-   "review": true,
-   "pool": "accessibility",
-   "moral": "What is heard first matters most.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0101",
-   "difficulty": 3.3,
-   "difficultyInputs": {
-    "level": 3,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "accessibility",
-   "capstone": false,
-   "date": "2027-03-03",
-   "level": 3,
-   "serial": 101,
-   "kind": "failure",
-   "source": "file-picker",
-   "label": "Tap it",
-   "persona": {
-    "id": "sam",
-    "name": "Sam",
-    "who": "a research software engineer",
-    "kind": "human",
-    "role": "developer",
-    "level": "daily power user",
-    "goal": "Add support for a new file format to the tool.",
-    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-   },
-   "stage": "daily-use",
-   "artifactKind": "File window",
-   "prompt": "Tap the part that lets Sam down.",
-   "choices": [
-    {
-     "label": "Choose a file to open"
-    },
-    {
-     "label": "Files open only with a double click."
-    },
-    {
-     "label": "Every file on the computer is listed, newest to oldest, 4,812 in all."
-    },
-    {
-     "label": "Hidden kinds of file follow the standard pattern."
-    },
-    {
-     "label": "Files in use by someone else say so."
-    }
-   ],
-   "answer": 3,
-   "explanation": "Sam needs exact details: types, defaults, return values. Which pattern? A developer adding a file format needs it exactly. The part “Files open only with a double click.” doesn't trouble Sam, though it would let Noor and Relay down.",
-   "review": true,
-   "pool": "accessibility",
-   "moral": "The fastest path should not be the only path.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0102",
-   "difficulty": 4.3,
-   "difficultyInputs": {
-    "level": 4,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "accessibility",
-   "capstone": false,
-   "date": "2027-03-04",
-   "level": 4,
-   "serial": 102,
-   "kind": "failure",
-   "source": "first-form",
-   "label": "Tap it",
-   "persona": {
-    "id": "ana",
-    "name": "Ana",
-    "who": "a first-year grad student",
-    "kind": "human",
-    "role": "user",
-    "level": "first-timer",
-    "goal": "Get the tool running today for her advisor's project.",
-    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-   },
-   "stage": "first-run",
-   "artifactKind": "Sign-up form",
-   "prompt": "Tap the part that lets Ana down.",
-   "choices": [
-    {
-     "label": "Create your logsift project"
-    },
-    {
-     "label": "Fill in all 31 labeled fields, required or not, before the first run."
-    },
-    {
-     "label": "To copy an earlier project, follow the same steps as for that one."
-    },
-    {
-     "label": "A program that creates a project gets a styled web page as its answer."
-    },
-    {
-     "label": "You can rename the project at any time."
-    }
-   ],
-   "answer": 1,
-   "explanation": "Ana needs a few choices at a time. Thirty-one questions at once, when two would be enough to start. The part “To copy an earlier project, follow the same steps as for that one.” doesn't trouble Ana, though it would let Leo down.",
-   "review": true,
-   "pool": "accessibility",
-   "moral": "Every field is a reason to stop.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0103",
-   "difficulty": 5.3,
-   "difficultyInputs": {
-    "level": 5,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "accessibility",
-   "capstone": false,
-   "date": "2027-03-05",
-   "level": 5,
-   "serial": 103,
-   "kind": "failure",
-   "source": "sensor-list",
-   "label": "Tap it",
-   "persona": {
-    "id": "sam",
-    "name": "Sam",
-    "who": "a research software engineer",
-    "kind": "human",
-    "role": "developer",
-    "level": "daily power user",
-    "goal": "Add support for a new file format to the tool.",
-    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-   },
-   "stage": "daily-use",
-   "artifactKind": "Sensor list",
-   "prompt": "Tap the part that lets Sam down.",
-   "choices": [
-    {
-     "label": "Sensors"
-    },
-    {
-     "label": "All 900 sensors are listed at once, with every reading from today."
-    },
-    {
-     "label": "Positions use the customary coordinates."
-    },
-    {
-     "label": "The list is sent to programs as loose prose."
-    },
-    {
-     "label": "Press R to refresh."
-    }
-   ],
-   "answer": 2,
-   "explanation": "Sam needs exact details: types, defaults, return values. A developer cannot place a sensor without knowing which coordinates. The part “All 900 sensors are listed at once, with every reading from today.” doesn't trouble Sam, though it would let Ana and Leo down.",
-   "review": true,
-   "pool": "accessibility",
-   "moral": "Start small, and let people ask for more.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0104",
-   "difficulty": 6.3,
-   "difficultyInputs": {
-    "level": 6,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "agent",
-   "capstone": false,
-   "date": "2027-03-06",
-   "level": 6,
-   "serial": 104,
-   "kind": "better",
-   "source": "shortcut-keys",
-   "label": "Pick one",
-   "persona": {
-    "id": "relay",
-    "name": "Relay",
-    "who": "an AI coding agent working for a user",
-    "kind": "agent",
-    "role": "user",
-    "level": "daily power user",
-    "goal": "Run the tool for its user and report what happened.",
-    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-   },
-   "stage": "daily-use",
-   "artifactKind": "Documentation",
-   "situation": "Two ways to let people mark a row to skip.",
-   "prompt": "Which version works better for Relay?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "Right-click the row with the mouse, then click Skip.",
-     "version": 0
-    },
-    {
-     "label": "Version B",
-     "text": "Move to the row and press S. (Or right-click it and choose Skip.)",
-     "version": 1
-    }
-   ],
-   "answer": 1,
-   "explanation": "Relay needs a way that does not need a mouse. Version A: It can only be done with a mouse.",
-   "review": true,
-   "pool": "accessibility",
-   "moral": "Give every action a key.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0105",
-   "parts": [
-    {
-     "id": "ux-d-0105a",
-     "kind": "failure",
-     "source": "results-page",
-     "label": "Tap it",
-     "concept": "accessibility",
-     "persona": {
-      "id": "ana",
-      "name": "Ana",
-      "who": "a first-year grad student",
-      "kind": "human",
-      "role": "user",
-      "level": "first-timer",
-      "goal": "Get the tool running today for her advisor's project.",
-      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-     },
-     "stage": "daily-use",
-     "artifactKind": "Results page",
-     "prompt": "Tap the part that lets Ana down.",
-     "choices": [
-      {
-       "label": "# Results, week 14"
-      },
-      {
-       "label": "[picture: chart1.png, no description]"
-      },
-      {
-       "label": "Show as: raw, smooth, masked, binned, stacked, ratio, residual, log, linear, polar, sum or mean"
-      },
-      {
-       "label": "The numbers are averaged in the customary way."
-      },
-      {
-       "label": "Updated every Monday at noon."
-      }
-     ],
-     "answer": 2,
-     "explanation": "Ana needs a few choices at a time. Twelve choices at once, most of them rarely used, for someone who wants to see the result. The part “[picture: chart1.png, no description]” doesn't trouble Ana, though it would let Noor and Relay down.",
-     "review": true,
-     "pool": "accessibility",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0105b",
-     "kind": "failure",
-     "source": "results-page",
-     "label": "Tap it",
-     "concept": "agent",
-     "persona": {
-      "id": "relay",
-      "name": "Relay",
-      "who": "an AI coding agent working for a user",
-      "kind": "agent",
-      "role": "user",
-      "level": "daily power user",
-      "goal": "Run the tool for its user and report what happened.",
-      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-     },
-     "stage": "daily-use",
-     "artifactKind": "Results page",
-     "prompt": "Tap the part that lets Relay down.",
-     "choices": [
-      {
-       "label": "# Results, week 14"
-      },
-      {
-       "label": "[picture: chart1.png, no description]"
-      },
-      {
-       "label": "Show as: raw, smooth, masked, binned, stacked, ratio, residual, log, linear, polar, sum or mean"
-      },
-      {
-       "label": "The numbers are averaged in the customary way."
-      },
-      {
-       "label": "Updated every Monday at noon."
-      }
-     ],
-     "answer": 1,
-     "explanation": "Relay needs a text label on every control and picture. With no description, a screen reader or an agent gets “picture” and nothing more. The result is in there. The part “Show as: raw, smooth, masked, binned, stacked, ratio, residual, log, linear, polar, sum or mean” doesn't trouble Relay, though it would let Ana and Leo down.",
-     "review": true,
-     "pool": "accessibility",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0105c",
-     "kind": "serves",
-     "source": "results-page#fix1",
-     "label": "Who gains",
-     "concept": "agent",
-     "stage": "daily-use",
-     "change": "A fix for Relay's problem: Describe it: “Line chart: flux falls from 8.1 on Monday to 3.4 on Friday.”",
-     "prompt": "Who in the cast does this change serve?",
-     "choices": [
-      {
-       "label": "The people: Ana, Leo, Noor, Sam"
-      },
-      {
-       "label": "The agent: Relay"
-      },
-      {
-       "label": "Both"
-      },
-      {
-       "label": "Neither"
-      }
-     ],
-     "answer": 2,
-     "explanation": "It gives a text label on every control and picture (needed by Noor and Relay).",
-     "review": true,
-     "artifactKind": "Results page",
-     "cast": [
-      "ana",
-      "leo",
-      "noor",
-      "sam",
-      "relay"
-     ],
-     "pool": "accessibility",
-     "moral": "A chart without words is a chart for some.",
-     "maxAttempts": 2
-    }
-   ],
-   "difficulty": 8.5,
-   "difficultyInputs": {
-    "level": 8,
-    "personas": 2,
-    "problems": 3,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "accessibility",
-   "capstone": true,
-   "date": "2027-03-07",
-   "level": "capstone",
-   "serial": 105
-  },
-  {
-   "id": "ux-d-0106",
-   "difficulty": 1.2,
-   "difficultyInputs": {
-    "level": 1,
-    "personas": 0,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "accessibility",
-   "capstone": false,
-   "date": "2027-03-08",
-   "level": 1,
-   "serial": 106,
-   "kind": "who",
-   "source": "spoken-summary",
-   "label": "Who",
-   "stage": "daily-use",
-   "artifactKind": "Results page",
-   "text": "Summary, read first: two sensors failed on Tuesday; flux fell from 8.1 to 3.4.\nEvery picture is described. Press S for sensors, P for plots.\nFiles: results.csv (opening it asks you to confirm).",
-   "prompt": "It serves one of these people well. Which one?",
-   "choices": [
-    {
-     "label": "Noor",
-     "persona": {
-      "id": "noor",
-      "name": "Noor",
-      "who": "a data analyst who uses a screen reader",
-      "kind": "human",
-      "role": "user",
-      "level": "weekly user",
-      "goal": "Check this week’s results before the team meeting.",
-      "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
-     }
-    },
-    {
-     "label": "Leo",
-     "persona": {
-      "id": "leo",
-      "name": "Leo",
-      "who": "a lab scientist",
-      "kind": "human",
-      "role": "user",
-      "level": "occasional visitor",
-      "goal": "Rerun last spring's analysis on new data.",
-      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-     }
-    },
-    {
-     "label": "Ana",
-     "persona": {
-      "id": "ana",
-      "name": "Ana",
-      "who": "a first-year grad student",
-      "kind": "human",
-      "role": "user",
-      "level": "first-timer",
-      "goal": "Get the tool running today for her advisor's project.",
-      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-     }
-    }
-   ],
-   "answer": 0,
-   "explanation": "It fits Noor's needs. Leo gets no worked command for rerunning it. “Flux” and “sensors” are never explained for Ana.",
-   "review": true,
-   "pool": "accessibility",
-   "moral": "Words in order serve anyone who listens.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0107",
-   "difficulty": 2.3,
-   "difficultyInputs": {
-    "level": 2,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "accessibility",
-   "capstone": false,
-   "date": "2027-03-09",
-   "level": 2,
-   "serial": 107,
-   "kind": "better",
-   "source": "status-words",
-   "label": "Pick one",
-   "persona": {
-    "id": "noor",
-    "name": "Noor",
-    "who": "a data analyst who uses a screen reader",
-    "kind": "human",
-    "role": "user",
-    "level": "weekly user",
-    "goal": "Check this week’s results before the team meeting.",
-    "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
-   },
-   "stage": "daily-use",
-   "artifactKind": "Status page",
-   "situation": "Two ways to show which steps finished.",
-   "prompt": "Which version works better for Noor?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "ingest ●   clean ●   fit ●   (green is done, red is failed)",
-     "version": 0
-    },
-    {
-     "label": "Version B",
-     "text": "ingest: done   clean: done   fit: FAILED",
-     "version": 1
-    }
-   ],
-   "answer": 1,
-   "explanation": "Noor needs meaning in words, not color, symbols or layout. Version A: The answer is only in the colors of the dots.",
-   "review": true,
-   "pool": "accessibility",
-   "moral": "Color can help; it can’t be the only one talking.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0108",
-   "difficulty": 3.3,
-   "difficultyInputs": {
-    "level": 3,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "accessibility",
-   "capstone": false,
-   "date": "2027-03-10",
-   "level": 3,
-   "serial": 108,
-   "kind": "failure",
-   "source": "recover-window",
-   "label": "Tap it",
-   "persona": {
-    "id": "sam",
-    "name": "Sam",
-    "who": "a research software engineer",
-    "kind": "human",
-    "role": "developer",
-    "level": "daily power user",
-    "goal": "Add support for a new file format to the tool.",
-    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-   },
-   "stage": "daily-use",
-   "artifactKind": "Error message",
-   "prompt": "Tap the part that lets Sam down.",
-   "choices": [
-    {
-     "label": "Saving failed: the disk is full. Free some space and save again."
-    },
-    {
-     "label": "Or choose one of the fourteen ways to recover listed here."
-    },
-    {
-     "label": "Recovered files use the usual naming."
-    },
-    {
-     "label": "Nothing else runs until someone answers this message."
-    }
-   ],
-   "answer": 2,
-   "explanation": "Sam needs exact details: types, defaults, return values. A developer whose code looks for recovered files needs the exact pattern. The part “Or choose one of the fourteen ways to recover listed here.” doesn't trouble Sam, though it would let Ana and Leo down.",
-   "review": true,
-   "pool": "accessibility",
-   "moral": "When things go wrong, offer one good way out.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0109",
-   "difficulty": 4.3,
-   "difficultyInputs": {
-    "level": 4,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "accessibility",
-   "capstone": false,
-   "date": "2027-03-11",
-   "level": 4,
-   "serial": 109,
-   "kind": "failure",
-   "source": "lesson-pages",
-   "label": "Tap it",
-   "persona": {
-    "id": "sam",
-    "name": "Sam",
-    "who": "a research software engineer",
-    "kind": "human",
-    "role": "developer",
-    "level": "daily power user",
-    "goal": "Add support for a new file format to the tool.",
-    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-   },
-   "stage": "first-run",
-   "artifactKind": "Tutorial",
-   "prompt": "Tap the part that lets Sam down.",
-   "choices": [
-    {
-     "label": "Learn tidyrun in an hour"
-    },
-    {
-     "label": "Page 1 introduces all nine commands and their options together."
-    },
-    {
-     "label": "What each command returns is left as an exercise."
-    },
-    {
-     "label": "Each page waits for a quiz answer before the next one loads."
-    },
-    {
-     "label": "The whole text can be read from the keyboard."
-    }
-   ],
-   "answer": 2,
-   "explanation": "Sam needs exact details: types, defaults, return values. A developer wants the return values stated. The part “Page 1 introduces all nine commands and their options together.” doesn't trouble Sam, though it would let Ana and Leo down.",
-   "review": true,
-   "pool": "accessibility",
-   "moral": "Teach one thing, then the next.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0110",
-   "difficulty": 5.3,
-   "difficultyInputs": {
-    "level": 5,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "accessibility",
-   "capstone": false,
-   "date": "2027-03-12",
-   "level": 5,
-   "serial": 110,
-   "kind": "failure",
-   "source": "plot-editor",
-   "label": "Tap it",
-   "persona": {
-    "id": "sam",
-    "name": "Sam",
-    "who": "a research software engineer",
-    "kind": "human",
-    "role": "developer",
-    "level": "daily power user",
-    "goal": "Add support for a new file format to the tool.",
-    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-   },
-   "stage": "daily-use",
-   "artifactKind": "Plot editor",
-   "prompt": "Tap the part that lets Sam down.",
-   "choices": [
-    {
-     "label": "Edit your plot"
-    },
-    {
-     "label": "To move a label, drag it with the mouse. There is no other way."
-    },
-    {
-     "label": "For the house style, set it up as you normally would."
-    },
-    {
-     "label": "The file format of a saved plot: see the code."
-    },
-    {
-     "label": "Saved plots are kept next to the data."
-    }
-   ],
-   "answer": 3,
-   "explanation": "Sam needs exact details: types, defaults, return values. A developer needs the fields and their types. The part “To move a label, drag it with the mouse. There is no other way.” doesn't trouble Sam, though it would let Noor and Relay down.",
-   "review": true,
-   "pool": "accessibility",
-   "moral": "Not everyone holds a mouse.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0111",
-   "difficulty": 6.3,
-   "difficultyInputs": {
-    "level": 6,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "agent",
-   "capstone": false,
-   "date": "2027-03-13",
-   "level": 6,
-   "serial": 111,
-   "kind": "better",
-   "source": "chart-words",
-   "label": "Pick one",
-   "persona": {
-    "id": "relay",
-    "name": "Relay",
-    "who": "an AI coding agent working for a user",
-    "kind": "agent",
-    "role": "user",
-    "level": "daily power user",
-    "goal": "Run the tool for its user and report what happened.",
-    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-   },
-   "stage": "daily-use",
-   "artifactKind": "Results page",
-   "situation": "Two ways to publish the same chart.",
-   "prompt": "Which version works better for Relay?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "[picture: flux.png, described as “Flux by day: 8.1 on Monday,\nfalling to 3.4 on Friday”]",
-     "version": 1
-    },
-    {
-     "label": "Version B",
-     "text": "[picture: flux.png]",
-     "version": 0
-    }
-   ],
-   "answer": 0,
-   "explanation": "Relay needs a text label on every control and picture. Version B: The picture has no description, so a screen reader has nothing to say.",
-   "review": true,
-   "pool": "accessibility",
-   "moral": "Say what the picture says.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0112",
-   "parts": [
-    {
-     "id": "ux-d-0112a",
-     "kind": "failure",
-     "source": "settings-window",
-     "label": "Tap it",
-     "concept": "accessibility",
-     "persona": {
-      "id": "sam",
-      "name": "Sam",
-      "who": "a research software engineer",
-      "kind": "human",
-      "role": "developer",
-      "level": "daily power user",
-      "goal": "Add support for a new file format to the tool.",
-      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-     },
-     "stage": "daily-use",
-     "artifactKind": "Settings window",
-     "prompt": "Tap the part that lets Sam down.",
-     "choices": [
-      {
-       "label": "Settings for datapack"
-      },
-      {
-       "label": "[ ◐ ]  [ ⟳ ]  [ ⌗ ]  (three buttons, no names)"
-      },
-      {
-       "label": "All 64 settings are on this one page, in no groups."
-      },
-      {
-       "label": "The allowed values are the sensible ones."
-      },
-      {
-       "label": "Changes take effect at once, and can be undone."
-      }
-     ],
-     "answer": 3,
-     "explanation": "Sam needs exact details: types, defaults, return values. A developer needs the actual range and default of each setting. The part “[ ◐ ]  [ ⟳ ]  [ ⌗ ]  (three buttons, no names)” doesn't trouble Sam, though it would let Noor and Relay down.",
-     "review": true,
-     "pool": "accessibility",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0112b",
-     "kind": "failure",
-     "source": "settings-window",
-     "label": "Tap it",
-     "concept": "agent",
-     "persona": {
-      "id": "relay",
-      "name": "Relay",
-      "who": "an AI coding agent working for a user",
-      "kind": "agent",
-      "role": "user",
-      "level": "daily power user",
-      "goal": "Run the tool for its user and report what happened.",
-      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-     },
-     "stage": "daily-use",
-     "artifactKind": "Settings window",
-     "prompt": "Tap the part that lets Relay down.",
-     "choices": [
-      {
-       "label": "Settings for datapack"
-      },
-      {
-       "label": "[ ◐ ]  [ ⟳ ]  [ ⌗ ]  (three buttons, no names)"
-      },
-      {
-       "label": "All 64 settings are on this one page, in no groups."
-      },
-      {
-       "label": "The allowed values are the sensible ones."
-      },
-      {
-       "label": "Changes take effect at once, and can be undone."
-      }
-     ],
-     "answer": 1,
-     "explanation": "Relay needs a text label on every control and picture. Without names, a screen reader says “button, button, button”, and an agent knows no more. The part “All 64 settings are on this one page, in no groups.” doesn't trouble Relay, though it would let Ana and Leo down.",
-     "review": true,
-     "pool": "accessibility",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0112c",
-     "kind": "serves",
-     "source": "settings-window#fix1",
-     "label": "Who gains",
-     "concept": "agent",
-     "stage": "daily-use",
-     "change": "A fix for Relay's problem: Name them: Dark theme, Refresh, Show grid.",
-     "prompt": "Who in the cast does this change serve?",
-     "choices": [
-      {
-       "label": "The people: Ana, Leo, Noor, Sam"
-      },
-      {
-       "label": "The agent: Relay"
-      },
-      {
-       "label": "Both"
-      },
-      {
-       "label": "Neither"
-      }
-     ],
-     "answer": 2,
-     "explanation": "It gives a text label on every control and picture (needed by Noor and Relay).",
-     "review": true,
-     "artifactKind": "Settings window",
-     "cast": [
-      "ana",
-      "leo",
-      "noor",
-      "sam",
-      "relay"
-     ],
-     "pool": "accessibility",
-     "moral": "A control with no name is a wall.",
-     "maxAttempts": 2
-    }
-   ],
-   "difficulty": 8.5,
-   "difficultyInputs": {
-    "level": 8,
-    "personas": 2,
-    "problems": 3,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "accessibility",
-   "capstone": true,
-   "date": "2027-03-14",
-   "level": "capstone",
-   "serial": 112
-  },
-  {
-   "id": "ux-d-0113",
-   "difficulty": 1.2,
-   "difficultyInputs": {
-    "level": 1,
-    "personas": 0,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "screens",
-   "capstone": false,
-   "date": "2027-03-15",
-   "level": 1,
-   "serial": 113,
-   "kind": "who",
-   "source": "screen-wizard",
-   "label": "Who",
-   "stage": "first-run",
-   "artifactKind": "Screen",
-   "text": "[ Step 1 of 3 ]\nWhere is your data?\n   Drag its picture here with the mouse.\n   Example: drag run1.raw\n[ Next ]",
-   "prompt": "It serves one of these people well. Which one?",
-   "choices": [
-    {
-     "label": "Noor",
-     "persona": {
-      "id": "noor",
-      "name": "Noor",
-      "who": "a data analyst who uses a screen reader",
-      "kind": "human",
-      "role": "user",
-      "level": "weekly user",
-      "goal": "Check this week’s results before the team meeting.",
-      "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
-     }
-    },
-    {
-     "label": "Leo",
-     "persona": {
-      "id": "leo",
-      "name": "Leo",
-      "who": "a lab scientist",
-      "kind": "human",
-      "role": "user",
-      "level": "occasional visitor",
-      "goal": "Rerun last spring's analysis on new data.",
-      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-     }
-    },
-    {
-     "label": "Sam",
-     "persona": {
-      "id": "sam",
-      "name": "Sam",
-      "who": "a research software engineer",
-      "kind": "human",
-      "role": "developer",
-      "level": "daily power user",
-      "goal": "Add support for a new file format to the tool.",
-      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-     }
-    }
-   ],
-   "answer": 1,
-   "explanation": "It fits Leo's needs. Only a mouse can drag, so Noor and Relay cannot start. No types, limits or defaults for Sam.",
-   "review": true,
-   "pool": "screens",
-   "moral": "One question to a screen is a guide rail for a beginner.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0114",
-   "difficulty": 2.3,
-   "difficultyInputs": {
-    "level": 2,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "screens",
-   "capstone": false,
-   "date": "2027-03-16",
-   "level": 2,
-   "serial": 114,
-   "kind": "better",
-   "source": "screen-icons",
-   "label": "Pick one",
-   "persona": {
-    "id": "noor",
-    "name": "Noor",
-    "who": "a data analyst who uses a screen reader",
-    "kind": "human",
-    "role": "user",
-    "level": "weekly user",
-    "goal": "Check this week’s results before the team meeting.",
-    "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
-   },
-   "stage": "daily-use",
-   "artifactKind": "Screen",
-   "situation": "Two toolbars for the same screen.",
-   "prompt": "Which version works better for Noor?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "[ ⟳ ] [ ⤓ ] [ ⌗ ] [ ◐ ]",
-     "version": 0
-    },
-    {
-     "label": "Version B",
-     "text": "[ ⟳ Refresh ] [ ⤓ Download ] [ ⌗ Grid ] [ ◐ Dark ]",
-     "version": 1
-    }
-   ],
-   "answer": 1,
-   "explanation": "Noor needs a text label on every control and picture. Version A: None of the four buttons has a name.",
-   "review": true,
-   "pool": "screens",
-   "moral": "A picture of a thing is not its name.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0115",
-   "difficulty": 3.3,
-   "difficultyInputs": {
-    "level": 3,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "screens",
-   "capstone": false,
-   "date": "2027-03-17",
-   "level": 3,
-   "serial": 115,
-   "kind": "failure",
-   "source": "screen-upload",
-   "label": "Tap it",
-   "persona": {
-    "id": "noor",
-    "name": "Noor",
-    "who": "a data analyst who uses a screen reader",
-    "kind": "human",
-    "role": "user",
-    "level": "weekly user",
-    "goal": "Check this week’s results before the team meeting.",
-    "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
-   },
-   "stage": "first-run",
-   "artifactKind": "Screen",
-   "prompt": "Tap the part that lets Noor down.",
-   "choices": [
-    {
-     "label": "Upload your data",
-     "look": "title"
-    },
-    {
-     "label": "Drop files onto this picture of a cloud (there is no other way)",
-     "look": "picture"
-    },
-    {
-     "label": "Only HDF5 stacks with a valid manifest",
-     "look": "text"
-    },
-    {
-     "label": "Upload limits: ask around",
-     "look": "link"
-    },
-    {
-     "label": "Cancel",
-     "look": "button"
-    }
-   ],
-   "answer": 1,
-   "explanation": "Noor needs a way that does not need a mouse. Without a mouse nothing can be dropped, so nothing can be uploaded. The part “Only HDF5 stacks with a valid manifest” doesn't trouble Noor, though it would let Ana down.",
-   "review": true,
-   "pool": "screens",
-   "moral": "If the only way in is a drag, some people stay outside.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0116",
-   "difficulty": 4.3,
-   "difficultyInputs": {
-    "level": 4,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "screens",
-   "capstone": false,
-   "date": "2027-03-18",
-   "level": 4,
-   "serial": 116,
-   "kind": "failure",
-   "source": "screen-signin",
-   "label": "Tap it",
-   "persona": {
-    "id": "leo",
-    "name": "Leo",
-    "who": "a lab scientist",
-    "kind": "human",
-    "role": "user",
-    "level": "occasional visitor",
-    "goal": "Rerun last spring's analysis on new data.",
-    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-   },
-   "stage": "first-run",
-   "artifactKind": "Web page",
-   "prompt": "Tap the part that lets Leo down.",
-   "choices": [
-    {
-     "label": "Sign in to datapack",
-     "look": "title"
-    },
-    {
-     "label": "Email",
-     "look": "field"
-    },
-    {
-     "label": "Sign in with: 9 services, 4 institutions, a card, a code, a key or a phone",
-     "look": "menu"
-    },
-    {
-     "label": "Session length: the standard one",
-     "look": "text"
-    },
-    {
-     "label": "To continue, answer the puzzle in the picture",
-     "look": "picture"
-    }
-   ],
-   "answer": 2,
-   "explanation": "Leo needs a few choices at a time. Sixteen ways to sign in, all at once, when most people use one. The part “Session length: the standard one” doesn't trouble Leo, though it would let Sam down.",
-   "review": true,
-   "pool": "screens",
-   "moral": "Ask for one thing, then the next.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0117",
-   "difficulty": 5.3,
-   "difficultyInputs": {
-    "level": 5,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "screens",
-   "capstone": false,
-   "date": "2027-03-19",
-   "level": 5,
-   "serial": 117,
-   "kind": "failure",
-   "source": "screen-results",
-   "label": "Tap it",
-   "persona": {
-    "id": "ana",
-    "name": "Ana",
-    "who": "a first-year grad student",
-    "kind": "human",
-    "role": "user",
-    "level": "first-timer",
-    "goal": "Get the tool running today for her advisor's project.",
-    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-   },
-   "stage": "daily-use",
-   "artifactKind": "Screen",
-   "prompt": "Tap the part that lets Ana down.",
-   "choices": [
-    {
-     "label": "Run 2026-03-14: results",
-     "look": "title"
-    },
-    {
-     "label": "chart.png (no description)",
-     "look": "picture"
-    },
-    {
-     "label": "View: raw, smooth, masked, binned, stacked, ratio, residual, log, polar, sum, mean, median",
-     "look": "menu"
-    },
-    {
-     "label": "Averages are worked out as usual",
-     "look": "text"
-    },
-    {
-     "label": "Download as CSV",
-     "look": "button"
-    }
-   ],
-   "answer": 2,
-   "explanation": "Ana needs a few choices at a time. A dozen choices at once, for someone who came to see one result. The part “chart.png (no description)” doesn't trouble Ana, though it would let Noor and Relay down.",
-   "review": true,
-   "pool": "screens",
-   "moral": "Say the result; then draw it.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0118",
-   "difficulty": 6.3,
-   "difficultyInputs": {
-    "level": 6,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "agent",
-   "capstone": false,
-   "date": "2027-03-20",
-   "level": 6,
-   "serial": 118,
-   "kind": "failure",
-   "source": "screen-update",
-   "label": "Tap it",
-   "persona": {
-    "id": "relay",
-    "name": "Relay",
-    "who": "an AI coding agent working for a user",
-    "kind": "agent",
-    "role": "user",
-    "level": "daily power user",
-    "goal": "Run the tool for its user and report what happened.",
-    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-   },
-   "stage": "upgrade",
-   "artifactKind": "Screen",
-   "prompt": "Tap the part that lets Relay down.",
-   "choices": [
-    {
-     "label": "Update available",
-     "look": "title"
-    },
-    {
-     "label": "Migrates your schema to the new ORM layer",
-     "look": "text"
-    },
-    {
-     "label": "What changed: the interface",
-     "look": "link"
-    },
-    {
-     "label": "The program waits here until someone answers",
-     "look": "text"
-    },
-    {
-     "label": "Update",
-     "look": "button"
-    }
-   ],
-   "answer": 3,
-   "explanation": "Relay needs a way to run without answering questions. With nobody there it waits forever. The part “Migrates your schema to the new ORM layer” doesn't trouble Relay, though it would let Ana down.",
-   "review": true,
-   "pool": "screens",
-   "moral": "An update screen has one question to answer: what now?",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0119",
-   "parts": [
-    {
-     "id": "ux-d-0119a",
-     "kind": "failure",
-     "source": "screen-delete",
-     "label": "Tap it",
-     "concept": "screens",
-     "persona": {
-      "id": "ana",
-      "name": "Ana",
-      "who": "a first-year grad student",
-      "kind": "human",
-      "role": "user",
-      "level": "first-timer",
-      "goal": "Get the tool running today for her advisor's project.",
-      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-     },
-     "stage": "daily-use",
-     "artifactKind": "Screen",
-     "prompt": "Tap the part that lets Ana down.",
-     "choices": [
-      {
-       "label": "Clean up project",
-       "look": "title"
-      },
-      {
-       "label": "🗑 (a button with no name)",
-       "look": "icon"
-      },
-      {
-       "label": "This will purge stale derived artifacts",
-       "look": "text"
-      },
-      {
-       "label": "Keep the ones I usually keep",
-       "look": "check"
-      },
-      {
-       "label": "Not now",
-       "look": "button"
-      }
-     ],
-     "answer": 2,
-     "explanation": "Ana needs plain words, with any jargon explained. A newcomer can't tell whether their own data is about to go. The part “🗑 (a button with no name)” doesn't trouble Ana, though it would let Noor and Relay down.",
-     "review": true,
-     "pool": "screens",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0119b",
-     "kind": "failure",
-     "source": "screen-delete",
-     "label": "Tap it",
-     "concept": "agent",
-     "persona": {
-      "id": "relay",
-      "name": "Relay",
-      "who": "an AI coding agent working for a user",
-      "kind": "agent",
-      "role": "user",
-      "level": "daily power user",
-      "goal": "Run the tool for its user and report what happened.",
-      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-     },
-     "stage": "daily-use",
-     "artifactKind": "Screen",
-     "prompt": "Tap the part that lets Relay down.",
-     "choices": [
-      {
-       "label": "Clean up project",
-       "look": "title"
-      },
-      {
-       "label": "🗑 (a button with no name)",
-       "look": "icon"
-      },
-      {
-       "label": "This will purge stale derived artifacts",
-       "look": "text"
-      },
-      {
-       "label": "Keep the ones I usually keep",
-       "look": "check"
-      },
-      {
-       "label": "Not now",
-       "look": "button"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Relay needs a text label on every control and picture. With no name, a screen reader or an agent cannot tell what the button will do. The part “This will purge stale derived artifacts” doesn't trouble Relay, though it would let Ana down.",
-     "review": true,
-     "pool": "screens",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0119c",
-     "kind": "serves",
-     "source": "screen-delete#fix1",
-     "label": "Who gains",
-     "concept": "agent",
-     "stage": "daily-use",
-     "change": "A fix for Relay's problem: Name the button: “Delete old results (14 files)”.",
-     "prompt": "Who in the cast does this change serve?",
-     "choices": [
-      {
-       "label": "The people: Ana, Leo, Noor, Sam"
-      },
-      {
-       "label": "The agent: Relay"
-      },
-      {
-       "label": "Both"
-      },
-      {
-       "label": "Neither"
-      }
-     ],
-     "answer": 2,
-     "explanation": "It gives a text label on every control and picture (needed by Noor and Relay), and the most important thing first (needed by Ana and Leo and Noor).",
-     "review": true,
-     "artifactKind": "Screen",
-     "cast": [
-      "ana",
-      "leo",
-      "noor",
-      "sam",
-      "relay"
-     ],
-     "pool": "screens",
-     "moral": "A dangerous button should say what it does.",
-     "maxAttempts": 2
-    }
-   ],
-   "difficulty": 8.5,
-   "difficultyInputs": {
-    "level": 8,
-    "personas": 2,
-    "problems": 3,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "screens",
-   "capstone": true,
-   "date": "2027-03-21",
-   "level": "capstone",
-   "serial": 119
-  },
-  {
-   "id": "ux-d-0120",
-   "difficulty": 1.2,
-   "difficultyInputs": {
-    "level": 1,
-    "personas": 0,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "screens",
-   "capstone": false,
-   "date": "2027-03-22",
-   "level": 1,
-   "serial": 120,
    "kind": "who",
    "source": "screen-console",
    "label": "Who",
@@ -8217,7 +6871,498 @@ window.UDXFABLES_BANK = {
    "maxAttempts": 1
   },
   {
-   "id": "ux-d-0121",
+   "id": "ux-d-0100",
+   "difficulty": 2.2,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "journey",
+   "capstone": false,
+   "date": "2027-03-02",
+   "level": 2,
+   "serial": 100,
+   "kind": "now",
+   "source": "now-error-end",
+   "label": "What now",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "get-help",
+   "artifactKind": "Situation",
+   "situation": "Leo’s run stopped. The message says exactly what was wrong with the file, and then ends.",
+   "prompt": "What would help Leo most right now?",
+   "choices": [
+    {
+     "label": "The version that found the problem"
+    },
+    {
+     "label": "A reference for the file format"
+    },
+    {
+     "label": "A more exact description of the cause"
+    },
+    {
+     "label": "A line saying what to try"
+    }
+   ],
+   "answer": 3,
+   "explanation": "Leo needs a next step after an error. The cause is known; what to do about it is not.",
+   "review": false,
+   "pool": "journey",
+   "moral": "A diagnosis is not a treatment.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0101",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-03-03",
+   "level": 3,
+   "serial": 101,
+   "kind": "failure",
+   "source": "lesson-pages",
+   "label": "Tap it",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "first-run",
+   "artifactKind": "Tutorial",
+   "prompt": "Tap the part that lets Leo down.",
+   "choices": [
+    {
+     "label": "Learn specfit in an hour"
+    },
+    {
+     "label": "Page 1 introduces all nine commands and their options together."
+    },
+    {
+     "label": "What each command returns is left as an exercise."
+    },
+    {
+     "label": "Each page waits for a quiz answer before the next one loads."
+    },
+    {
+     "label": "The whole text can be read from the keyboard."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Leo needs a few choices at a time. Nine commands at once leaves a learner with none. The part “What each command returns is left as an exercise.” doesn't trouble Leo, though it would let Sam down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Teach one thing, then the next.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0102",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2027-03-04",
+   "level": 4,
+   "serial": 102,
+   "kind": "both",
+   "source": "tr-docs",
+   "label": "For both",
+   "personas": [
+    {
+     "id": "leo",
+     "name": "Leo",
+     "who": "a lab scientist",
+     "kind": "human",
+     "role": "user",
+     "level": "occasional visitor",
+     "goal": "Rerun last spring's analysis on new data.",
+     "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+    },
+    {
+     "id": "sam",
+     "name": "Sam",
+     "who": "a research software engineer",
+     "kind": "human",
+     "role": "developer",
+     "level": "daily power user",
+     "goal": "Add support for a new file format to the tool.",
+     "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+    }
+   ],
+   "stage": "daily-use",
+   "artifactKind": "Documentation",
+   "situation": "Three ways to document replay.",
+   "prompt": "Which version works for both Leo and Sam?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Try it:\n    datapack replay run-2026-03-14\nreplay(run_id: str, data_dir: Path = \"./data\") -> Path",
+     "version": 2
+    },
+    {
+     "label": "Version B",
+     "text": "replay(run_id: str, data_dir: Path = \"./data\") -> Path",
+     "version": 0
+    },
+    {
+     "label": "Version C",
+     "text": "Try it:\n    datapack replay run-2026-03-14",
+     "version": 1
+    }
+   ],
+   "answer": 0,
+   "explanation": "Version B lets Leo down: No worked example to copy. Version C lets Sam down: No types, defaults or return value.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "One example and one signature: room for both.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0103",
+   "difficulty": 5.2,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-03-05",
+   "level": 5,
+   "serial": 103,
+   "kind": "failure",
+   "source": "deprecation-output",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Command output",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "$ cellcount convert run1.raw --fast"
+    },
+    {
+     "label": "DeprecationWarning: legacy kwarg shim invoked"
+    },
+    {
+     "label": "The replacement takes different arguments."
+    },
+    {
+     "label": "(Lines in orange need your attention.)"
+    },
+    {
+     "label": "wrote run1.csv (1,204 rows)"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained. Nothing a newcomer typed is called a “kwarg” or a “shim”; the warning never mentions --fast. The part “The replacement takes different arguments.” doesn't trouble Ana, though it would let Sam down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "A warning is only useful to someone who can tell what it warns about.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0104",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-03-06",
+   "level": 6,
+   "serial": 104,
+   "kind": "better",
+   "source": "chart-words",
+   "label": "Pick one",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Results page",
+   "situation": "Two ways to publish the same chart.",
+   "prompt": "Which version works better for Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "[picture: flux.png, described as “Flux by day: 8.1 on Monday,\nfalling to 3.4 on Friday”]",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "[picture: flux.png]",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Relay needs a text label on every control and picture. Version B: The picture has no description, so a screen reader has nothing to say.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Say what the picture says.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0105",
+   "parts": [
+    {
+     "id": "ux-d-0105a",
+     "kind": "failure",
+     "source": "contribute-setup",
+     "label": "Tap it",
+     "concept": "community",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     },
+     "stage": "contribute",
+     "artifactKind": "Contributing guide",
+     "prompt": "Tap the part that lets Sam down.",
+     "choices": [
+      {
+       "label": "1. Make your own copy of the repository."
+      },
+      {
+       "label": "2. With the developer tools in place, run the tests."
+      },
+      {
+       "label": "3. New file formats must match the existing reader interface."
+      },
+      {
+       "label": "4. Pick a reviewer when the script asks."
+      },
+      {
+       "label": "5. Open a pull request against main."
+      }
+     ],
+     "answer": 2,
+     "explanation": "Sam needs exact details: types, defaults, return values. The interface is not given: no function names, types or return values to write against. The part “2. With the developer tools in place, run the tests.” doesn't trouble Sam, though it would let Ana down.",
+     "review": false,
+     "pool": "community",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0105b",
+     "kind": "failure",
+     "source": "contribute-setup",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "contribute",
+     "artifactKind": "Contributing guide",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "1. Make your own copy of the repository."
+      },
+      {
+       "label": "2. With the developer tools in place, run the tests."
+      },
+      {
+       "label": "3. New file formats must match the existing reader interface."
+      },
+      {
+       "label": "4. Pick a reviewer when the script asks."
+      },
+      {
+       "label": "5. Open a pull request against main."
+      }
+     ],
+     "answer": 3,
+     "explanation": "Relay needs a way to run without answering questions. An agent preparing the change cannot pick from a question. The part “2. With the developer tools in place, run the tests.” doesn't trouble Relay, though it would let Ana down.",
+     "review": true,
+     "pool": "community",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0105c",
+     "kind": "serves",
+     "source": "contribute-setup#fix3",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "contribute",
+     "change": "A fix for Relay's problem: Take the reviewer as --reviewer NAME, and choose one automatically without it.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 1,
+     "explanation": "It gives a way to run without answering questions (needed by Relay).",
+     "review": true,
+     "artifactKind": "Contributing guide",
+     "cast": [
+      "ana",
+      "leo",
+      "sam",
+      "relay"
+     ],
+     "pool": "community",
+     "moral": "The first contribution is mostly setup; write for it.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "community",
+   "capstone": true,
+   "date": "2027-03-07",
+   "level": "capstone",
+   "serial": 105
+  },
+  {
+   "id": "ux-d-0106",
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "builders",
+   "capstone": false,
+   "date": "2027-03-08",
+   "level": 1,
+   "serial": 106,
+   "kind": "who",
+   "source": "ab-w-tour",
+   "label": "Who",
+   "stage": "first-run",
+   "artifactKind": "Getting started guide",
+   "text": "Welcome! Here’s a quick tour.\n  [picture: the main window, with the Run button circled]\nClick Run, and watch the bar turn green.\nExample: open sample.csv, click Run, and you’ll see 12 rows.",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Forge",
+     "persona": {
+      "id": "forge",
+      "name": "Forge",
+      "who": "an AI coding agent on the development team",
+      "kind": "agent",
+      "role": "developer",
+      "level": "daily contributor",
+      "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+      "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    }
+   ],
+   "answer": 2,
+   "explanation": "It fits Ana's needs. No exact details for Sam. The tour is pictures and colors, which Forge and Relay can’t see.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "A friendly tour can leave out everyone who can’t see it.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0107",
    "difficulty": 2.3,
    "difficultyInputs": {
     "level": 2,
@@ -8228,9 +7373,9 @@ window.UDXFABLES_BANK = {
    },
    "concept": "screens",
    "capstone": false,
-   "date": "2027-03-23",
+   "date": "2027-03-09",
    "level": 2,
-   "serial": 121,
+   "serial": 107,
    "kind": "better",
    "source": "screen-warning",
    "label": "Pick one",
@@ -8268,6 +7413,960 @@ window.UDXFABLES_BANK = {
    "maxAttempts": 1
   },
   {
+   "id": "ux-d-0108",
+   "difficulty": 3.2,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-03-10",
+   "level": 3,
+   "serial": 108,
+   "kind": "failure",
+   "source": "faq-empty",
+   "label": "Tap it",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "get-help",
+   "artifactKind": "Frequently asked question",
+   "prompt": "Tap the part that lets Leo down.",
+   "choices": [
+    {
+     "label": "Why is my plot empty?"
+    },
+    {
+     "label": "Usually because the mask is all-true."
+    },
+    {
+     "label": "Compare your settings with those of a run that worked."
+    },
+    {
+     "label": "Still stuck? The send-file tool asks six questions, then sends us your file."
+    },
+    {
+     "label": "Empty plots are never saved over good ones."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Leo needs a worked example. A returning user would need one such comparison shown. The part “Usually because the mask is all-true.” doesn't trouble Leo, though it would let Ana down.",
+   "review": false,
+   "pool": "community",
+   "moral": "A good FAQ answers the question in the asker’s words.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0109",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": false,
+   "date": "2027-03-11",
+   "level": 4,
+   "serial": 109,
+   "kind": "failure",
+   "source": "st-funding",
+   "label": "Tap it",
+   "persona": {
+    "id": "victor",
+    "name": "Victor",
+    "who": "the team’s line manager",
+    "kind": "human",
+    "role": "line manager",
+    "level": "reads every month",
+    "goal": "Keep the team healthy, and find help where it is missing.",
+    "constraints": "Looks after people on several projects. Doesn’t use the tool."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Funding update",
+   "prompt": "Tap the part that lets Victor down.",
+   "choices": [
+    {
+     "label": "tracealign: year two in review"
+    },
+    {
+     "label": "We would welcome your continued support in some form."
+    },
+    {
+     "label": "Risks: the normal ones for software."
+    },
+    {
+     "label": "Staff: the plan needs about one more person’s effort, somehow."
+    },
+    {
+     "label": "Outsiders can take part in the usual ways."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Victor needs who has too much to do, and where help is missing. A line manager has to find that effort in someone’s week. The part “We would welcome your continued support in some form.” doesn't trouble Victor, though it would let Imani down.",
+   "review": true,
+   "pool": "stakeholders",
+   "moral": "End a request with the request.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0110",
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-03-12",
+   "level": 5,
+   "serial": 110,
+   "kind": "failure",
+   "source": "sensor-list",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Sensor list",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Sensors"
+    },
+    {
+     "label": "All 900 sensors are listed at once, with every reading from today."
+    },
+    {
+     "label": "Positions use the customary coordinates."
+    },
+    {
+     "label": "The list is sent to programs as loose prose."
+    },
+    {
+     "label": "Press R to refresh."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. A developer cannot place a sensor without knowing which coordinates. The part “All 900 sensors are listed at once, with every reading from today.” doesn't trouble Sam, though it would let Ana and Leo down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Start small, and let people ask for more.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0111",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-03-13",
+   "level": 6,
+   "serial": 111,
+   "kind": "better",
+   "source": "support-dates",
+   "label": "Pick one",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Support policy",
+   "situation": "Two ways to say which releases are still supported.",
+   "prompt": "Which version works better for Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "We support recent releases for a reasonable time.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "3.x: supported. 2.9: fixes until June 2027. 2.8 and earlier: not supported.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Relay needs which version does what. Version A: Neither “recent” nor “reasonable” says whether a given version is covered.",
+   "review": true,
+   "pool": "transitions",
+   "moral": "“Recent” is not a version number.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0112",
+   "parts": [
+    {
+     "id": "ux-d-0112a",
+     "kind": "failure",
+     "source": "support-reply",
+     "label": "Tap it",
+     "concept": "community",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     },
+     "stage": "get-help",
+     "artifactKind": "Support reply",
+     "prompt": "Tap the part that lets Leo down.",
+     "choices": [
+      {
+       "label": "Thank you for writing. Your ticket number is 5521."
+      },
+      {
+       "label": "Kindly furnish the stderr stream and the lockfile."
+      },
+      {
+       "label": "Meanwhile, rerun it with the settings we use here."
+      },
+      {
+       "label": "To see the rest of this reply, first rate it from 1 to 5."
+      },
+      {
+       "label": "We answer on weekdays."
+      }
+     ],
+     "answer": 2,
+     "explanation": "Leo needs a worked example. The settings are not shown. One command would do for someone who is back after months. The part “Kindly furnish the stderr stream and the lockfile.” doesn't trouble Leo, though it would let Ana down.",
+     "review": false,
+     "pool": "community",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0112b",
+     "kind": "failure",
+     "source": "support-reply",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "get-help",
+     "artifactKind": "Support reply",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "Thank you for writing. Your ticket number is 5521."
+      },
+      {
+       "label": "Kindly furnish the stderr stream and the lockfile."
+      },
+      {
+       "label": "Meanwhile, rerun it with the settings we use here."
+      },
+      {
+       "label": "To see the rest of this reply, first rate it from 1 to 5."
+      },
+      {
+       "label": "We answer on weekdays."
+      }
+     ],
+     "answer": 3,
+     "explanation": "Relay needs a way to run without answering questions. An agent collecting the answer cannot get past the question. The part “Kindly furnish the stderr stream and the lockfile.” doesn't trouble Relay, though it would let Ana down.",
+     "review": true,
+     "pool": "community",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0112c",
+     "kind": "serves",
+     "source": "support-reply#fix3",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "get-help",
+     "change": "A fix for Relay's problem: Show the whole reply, and ask for a rating after it.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 1,
+     "explanation": "It gives a way to run without answering questions (needed by Relay).",
+     "review": true,
+     "artifactKind": "Support reply",
+     "cast": [
+      "ana",
+      "leo",
+      "sam",
+      "relay"
+     ],
+     "pool": "community",
+     "moral": "Every reply should leave the person able to take the next step.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "community",
+   "capstone": true,
+   "date": "2027-03-14",
+   "level": "capstone",
+   "serial": 112
+  },
+  {
+   "id": "ux-d-0113",
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2027-03-15",
+   "level": 1,
+   "serial": 113,
+   "kind": "loses",
+   "source": "tr-confirm",
+   "label": "Who loses",
+   "stage": "daily-use",
+   "artifactKind": "Command output",
+   "version": 0,
+   "situation": "Three ways tracealign could delete old results.",
+   "text": "$ tracealign clean\nReally delete 52 files? Type the project name: ",
+   "prompt": "Suppose this version is chosen. Who loses out?",
+   "choices": [
+    {
+     "label": "Relay",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "Relay needs a way to run without answering questions. An agent can’t answer, so it can’t clean up. The others get what they need from it.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "Guard the person without locking out the program.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0114",
+   "difficulty": 2.2,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-03-16",
+   "level": 2,
+   "serial": 114,
+   "kind": "better",
+   "source": "forum-top",
+   "label": "Pick one",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "get-help",
+   "artifactKind": "Forum post",
+   "situation": "Two ways a maintainer could announce a problem on the forum.",
+   "prompt": "Which version works better for Ana?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Do not use 2.8: it can overwrite results. Stay on 2.7 or get 2.8.1.\nOther news this month: two new maintainers. [...]",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "Hello everyone! It has been a busy month. We met in person, welcomed\ntwo new maintainers, and redesigned our stickers. [...]\nPlease do not use 2.8: it can overwrite results.",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Ana needs the most important thing first. Version B: The warning that matters comes last, after the news.",
+   "review": false,
+   "pool": "community",
+   "moral": "Lead with what people must do.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0115",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-03-17",
+   "level": 3,
+   "serial": 115,
+   "kind": "failure",
+   "source": "help-booking",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "get-help",
+   "artifactKind": "Booking page",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "Book a help session"
+    },
+    {
+     "label": "First choose a helper from 58, by reading their profiles."
+    },
+    {
+     "label": "To ask about an earlier analysis, name it as you did then."
+    },
+    {
+     "label": "Booking asks you to confirm twice."
+    },
+    {
+     "label": "Sessions last 20 minutes."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs a few choices at a time. Fifty-eight profiles is a lot to read before asking for help. The part “To ask about an earlier analysis, name it as you did then.” doesn't trouble Ana, though it would let Leo down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Make the simple request simple.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0116",
+   "difficulty": 4.2,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-03-18",
+   "level": 4,
+   "serial": 116,
+   "kind": "failure",
+   "source": "two-versions",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Upgrade guide",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "## If two versions are installed"
+    },
+    {
+     "label": "Purge the stale egg-link from site-packages."
+    },
+    {
+     "label": "Plugins are looked up in the usual order."
+    },
+    {
+     "label": "The version in use has a star beside it in the launcher window."
+    },
+    {
+     "label": "Your projects are not touched by any of this."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. Three unexplained terms and no command. A newcomer could delete the wrong thing. The part “Plugins are looked up in the usual order.” doesn't trouble Ana, though it would let Sam down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "Help for a tangled setup has to untangle it, not name the knots.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0117",
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-03-19",
+   "level": 5,
+   "serial": 117,
+   "kind": "failure",
+   "source": "plot-editor",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Plot editor",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Edit your plot"
+    },
+    {
+     "label": "To move a label, drag it with the mouse. There is no other way."
+    },
+    {
+     "label": "For the house style, set it up as you normally would."
+    },
+    {
+     "label": "The file format of a saved plot: see the code."
+    },
+    {
+     "label": "Saved plots are kept next to the data."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Sam needs exact details: types, defaults, return values. A developer needs the fields and their types. The part “To move a label, drag it with the mouse. There is no other way.” doesn't trouble Sam, though it would let Noor and Relay down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Not everyone holds a mouse.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0118",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-03-20",
+   "level": 6,
+   "serial": 118,
+   "kind": "better",
+   "source": "upgrade-run",
+   "label": "Pick one",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Command output",
+   "situation": "Two ways the upgrade command could run.",
+   "prompt": "Which version works better for Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "$ tracealign upgrade\nThis will convert 14 projects. Continue? [y/N]",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "$ tracealign upgrade --yes\nConverted 14 projects. Backups are in backups/.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Relay needs a way to run without answering questions. Version A: It waits for an answer that an unattended run can never give.",
+   "review": true,
+   "pool": "transitions",
+   "moral": "Unattended means nobody is there to say yes.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0119",
+   "parts": [
+    {
+     "id": "ux-d-0119a",
+     "kind": "failure",
+     "source": "where-to-ask",
+     "label": "Tap it",
+     "concept": "community",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     },
+     "stage": "get-help",
+     "artifactKind": "Support page",
+     "prompt": "Tap the part that lets Leo down.",
+     "choices": [
+      {
+       "label": "# Where to ask"
+      },
+      {
+       "label": "Ping the on-call triager on the community bridge."
+      },
+      {
+       "label": "Questions about a past analysis: phrase them as others have."
+      },
+      {
+       "label": "For live help, click the blue bubble at the bottom right."
+      },
+      {
+       "label": "Most questions are answered within two days."
+      }
+     ],
+     "answer": 2,
+     "explanation": "Leo needs a worked example. No sample question is shown, and an occasional visitor has not seen how others ask. The part “Ping the on-call triager on the community bridge.” doesn't trouble Leo, though it would let Ana down.",
+     "review": false,
+     "pool": "community",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0119b",
+     "kind": "failure",
+     "source": "where-to-ask",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "get-help",
+     "artifactKind": "Support page",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "# Where to ask"
+      },
+      {
+       "label": "Ping the on-call triager on the community bridge."
+      },
+      {
+       "label": "Questions about a past analysis: phrase them as others have."
+      },
+      {
+       "label": "For live help, click the blue bubble at the bottom right."
+      },
+      {
+       "label": "Most questions are answered within two days."
+      }
+     ],
+     "answer": 3,
+     "explanation": "Relay needs meaning in words, not color, symbols or layout. A colored shape in a corner of the screen means nothing to an agent. The part “Ping the on-call triager on the community bridge.” doesn't trouble Relay, though it would let Ana down.",
+     "review": true,
+     "pool": "community",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0119c",
+     "kind": "serves",
+     "source": "where-to-ask#fix3",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "get-help",
+     "change": "A fix for Relay's problem: Give a command that opens it: logsift help --live.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 2,
+     "explanation": "It gives meaning in words, not color, symbols or layout (needed by Relay), and an exact command to copy (needed by Ana).",
+     "review": true,
+     "artifactKind": "Support page",
+     "cast": [
+      "ana",
+      "leo",
+      "sam",
+      "relay"
+     ],
+     "pool": "community",
+     "moral": "Help that needs insider words only helps insiders.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "community",
+   "capstone": true,
+   "date": "2027-03-21",
+   "level": "capstone",
+   "serial": 119
+  },
+  {
+   "id": "ux-d-0120",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-03-22",
+   "level": 1,
+   "serial": 120,
+   "kind": "who",
+   "source": "guided-start",
+   "label": "Who",
+   "stage": "first-run",
+   "artifactKind": "First run",
+   "text": "Welcome. One step at a time, with the mouse:\n1. Drag your data file onto the picture of a folder.\n2. You will see your first plot. That’s it!\nExample: drag run1.raw, and you will see 12 peaks.",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Noor",
+     "persona": {
+      "id": "noor",
+      "name": "Noor",
+      "who": "a data analyst who uses a screen reader",
+      "kind": "human",
+      "role": "user",
+      "level": "weekly user",
+      "goal": "Check this week’s results before the team meeting.",
+      "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    }
+   ],
+   "answer": 2,
+   "explanation": "It fits Leo's needs. None of the exact details Sam needs. Dragging with the mouse is the only way in, and Noor uses the keyboard.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "One step at a time is a kindness to a beginner.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0121",
+   "difficulty": 2.2,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-03-23",
+   "level": 2,
+   "serial": 121,
+   "kind": "better",
+   "source": "migrate-show",
+   "label": "Pick one",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Migration guide",
+   "situation": "Two ways to explain the renamed replay command.",
+   "prompt": "Which version works better for Leo?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Before:  meshprep replay run-2025-06-10\nNow:     meshprep run --from run-2025-06-10",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "replay has been folded into run, which accepts the identifier of an\nearlier run through its source option.",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Leo needs a worked example. Version B: It describes the new form without ever showing it.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "One line before and one line after beats a paragraph.",
+   "maxAttempts": 1
+  },
+  {
    "id": "ux-d-0122",
    "difficulty": 3.3,
    "difficultyInputs": {
@@ -8277,13 +8376,13 @@ window.UDXFABLES_BANK = {
     "stages": 1,
     "agent": 1
    },
-   "concept": "screens",
+   "concept": "accessibility",
    "capstone": false,
    "date": "2027-03-24",
    "level": 3,
    "serial": 122,
    "kind": "failure",
-   "source": "screen-update",
+   "source": "file-picker",
    "label": "Tap it",
    "persona": {
     "id": "sam",
@@ -8295,96 +8394,86 @@ window.UDXFABLES_BANK = {
     "goal": "Add support for a new file format to the tool.",
     "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
    },
-   "stage": "upgrade",
-   "artifactKind": "Screen",
+   "stage": "daily-use",
+   "artifactKind": "File window",
    "prompt": "Tap the part that lets Sam down.",
    "choices": [
     {
-     "label": "Update available",
-     "look": "title"
+     "label": "Choose a file to open"
     },
     {
-     "label": "Migrates your schema to the new ORM layer",
-     "look": "text"
+     "label": "Files open only with a double click."
     },
     {
-     "label": "What changed: the interface",
-     "look": "link"
+     "label": "Every file on the computer is listed, newest to oldest, 4,812 in all."
     },
     {
-     "label": "The program waits here until someone answers",
-     "look": "text"
+     "label": "Hidden kinds of file follow the standard pattern."
     },
     {
-     "label": "Update",
-     "look": "button"
+     "label": "Files in use by someone else say so."
     }
    ],
-   "answer": 2,
-   "explanation": "Sam needs exact details: types, defaults, return values. A developer needs the names and types that changed. The part “Migrates your schema to the new ORM layer” doesn't trouble Sam, though it would let Ana down.",
+   "answer": 3,
+   "explanation": "Sam needs exact details: types, defaults, return values. Which pattern? A developer adding a file format needs it exactly. The part “Files open only with a double click.” doesn't trouble Sam, though it would let Noor and Relay down.",
    "review": true,
-   "pool": "screens",
-   "moral": "An update screen has one question to answer: what now?",
+   "pool": "accessibility",
+   "moral": "The fastest path should not be the only path.",
    "maxAttempts": 2
   },
   {
    "id": "ux-d-0123",
-   "difficulty": 4.3,
+   "difficulty": 4.2,
    "difficultyInputs": {
     "level": 4,
     "personas": 1,
     "problems": 1,
     "stages": 1,
-    "agent": 1
+    "agent": 0
    },
-   "concept": "screens",
+   "concept": "transitions",
    "capstone": false,
    "date": "2027-03-25",
    "level": 4,
    "serial": 123,
    "kind": "failure",
-   "source": "screen-signin",
+   "source": "upgrade-steps",
    "label": "Tap it",
    "persona": {
-    "id": "sam",
-    "name": "Sam",
-    "who": "a research software engineer",
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
     "kind": "human",
-    "role": "developer",
-    "level": "daily power user",
-    "goal": "Add support for a new file format to the tool.",
-    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
    },
-   "stage": "first-run",
-   "artifactKind": "Web page",
-   "prompt": "Tap the part that lets Sam down.",
+   "stage": "upgrade",
+   "artifactKind": "Upgrade steps",
+   "prompt": "Tap the part that lets Leo down.",
    "choices": [
     {
-     "label": "Sign in to tracealign",
-     "look": "title"
+     "label": "1. Close any open projects."
     },
     {
-     "label": "Email",
-     "look": "field"
+     "label": "2. Update the rest of your toolchain as needed."
     },
     {
-     "label": "Sign in with: 9 services, 4 institutions, a card, a code, a key or a phone",
-     "look": "menu"
+     "label": "3. Upgrade:\n    pip install --upgrade specfit"
     },
     {
-     "label": "Session length: the standard one",
-     "look": "text"
+     "label": "4. Redo last season’s analysis the new way."
     },
     {
-     "label": "To continue, answer the puzzle in the picture",
-     "look": "picture"
+     "label": "5. Press any key to finish."
     }
    ],
    "answer": 3,
-   "explanation": "Sam needs exact details: types, defaults, return values. A developer needs the real length, in minutes. The part “Sign in with: 9 services, 4 institutions, a card, a code, a key or a phone” doesn't trouble Sam, though it would let Ana and Leo down.",
-   "review": true,
-   "pool": "screens",
-   "moral": "Ask for one thing, then the next.",
+   "explanation": "Leo needs a worked example. The new way is not shown. A returning user needs one example of it. The part “2. Update the rest of your toolchain as needed.” doesn't trouble Leo, though it would let Ana down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "The step that says “as needed” is the step nobody can follow.",
    "maxAttempts": 2
   },
   {
@@ -8397,54 +8486,46 @@ window.UDXFABLES_BANK = {
     "stages": 1,
     "agent": 1
    },
-   "concept": "screens",
+   "concept": "builders",
    "capstone": false,
    "date": "2027-03-26",
    "level": 5,
    "serial": 124,
    "kind": "failure",
-   "source": "screen-upload",
+   "source": "ab-api",
    "label": "Tap it",
    "persona": {
-    "id": "ana",
-    "name": "Ana",
-    "who": "a first-year grad student",
-    "kind": "human",
-    "role": "user",
-    "level": "first-timer",
-    "goal": "Get the tool running today for her advisor's project.",
-    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+    "id": "forge",
+    "name": "Forge",
+    "who": "an AI coding agent on the development team",
+    "kind": "agent",
+    "role": "developer",
+    "level": "daily contributor",
+    "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+    "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
    },
-   "stage": "first-run",
-   "artifactKind": "Screen",
-   "prompt": "Tap the part that lets Ana down.",
+   "stage": "daily-use",
+   "artifactKind": "API documentation",
+   "prompt": "Tap the part that lets Forge down.",
    "choices": [
     {
-     "label": "Upload your data",
-     "look": "title"
+     "label": "datapack web API"
     },
     {
-     "label": "Drop files onto this picture of a cloud (there is no other way)",
-     "look": "picture"
+     "label": "Documented only as web pages, with diagrams."
     },
     {
-     "label": "Only HDF5 stacks with a valid manifest",
-     "look": "text"
+     "label": "Every endpoint is described in the vocabulary of its designers."
     },
     {
-     "label": "Upload limits: ask around",
-     "look": "link"
-    },
-    {
-     "label": "Cancel",
-     "look": "button"
+     "label": "No sample request is shown."
     }
    ],
-   "answer": 2,
-   "explanation": "Ana needs plain words, with any jargon explained. Two unexplained terms stand between a newcomer and a first upload. The part “Drop files onto this picture of a cloud (there is no other way)” doesn't trouble Ana, though it would let Noor and Relay down.",
+   "answer": 1,
+   "explanation": "Forge needs documentation a program can read, such as a JSON schema or an OpenAPI file. An agent writing code against the API has to scrape pages and guess at types. The part “Every endpoint is described in the vocabulary of its designers.” doesn't trouble Forge, though it would let Ana down.",
    "review": true,
-   "pool": "screens",
-   "moral": "If the only way in is a drag, some people stay outside.",
+   "pool": "agent-builders",
+   "moral": "Document an interface twice: once for people, once for programs.",
    "maxAttempts": 2
   },
   {
@@ -8462,9 +8543,9 @@ window.UDXFABLES_BANK = {
    "date": "2027-03-27",
    "level": 6,
    "serial": 125,
-   "kind": "better",
-   "source": "screen-empty",
-   "label": "Pick one",
+   "kind": "failure",
+   "source": "faq-empty",
+   "label": "Tap it",
    "persona": {
     "id": "relay",
     "name": "Relay",
@@ -8475,174 +8556,172 @@ window.UDXFABLES_BANK = {
     "goal": "Run the tool for its user and report what happened.",
     "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
    },
-   "stage": "first-run",
-   "artifactKind": "Screen",
-   "situation": "Two versions of the first screen of a new project.",
-   "prompt": "Which version works better for Relay?",
+   "stage": "get-help",
+   "artifactKind": "Frequently asked question",
+   "prompt": "Tap the part that lets Relay down.",
    "choices": [
     {
-     "label": "Version A",
-     "text": "[ Projects ]\n\n   No projects yet.\n   [ Try the sample project ]",
-     "version": 1
+     "label": "Why is my plot empty?"
     },
     {
-     "label": "Version B",
-     "text": "[ Projects ]\n\n   (nothing here)",
-     "version": 0
+     "label": "Usually because the mask is all-true."
+    },
+    {
+     "label": "Compare your settings with those of a run that worked."
+    },
+    {
+     "label": "Still stuck? The send-file tool asks six questions, then sends us your file."
+    },
+    {
+     "label": "Empty plots are never saved over good ones."
     }
    ],
-   "answer": 0,
-   "explanation": "Relay needs a next step after an error. Version B: Nothing says what comes next.",
+   "answer": 3,
+   "explanation": "Relay needs a way to run without answering questions. Six questions an agent can't answer stand between it and help. The part “Usually because the mask is all-true.” doesn't trouble Relay, though it would let Ana down.",
    "review": true,
-   "pool": "screens",
-   "moral": "An empty screen is a chance to say what comes first.",
-   "maxAttempts": 1
+   "pool": "community",
+   "moral": "A good FAQ answers the question in the asker’s words.",
+   "maxAttempts": 2
   },
   {
    "id": "ux-d-0126",
    "parts": [
     {
      "id": "ux-d-0126a",
-     "kind": "failure",
-     "source": "screen-jobs",
-     "label": "Tap it",
-     "concept": "screens",
+     "kind": "order",
+     "source": "order-upgrade",
+     "label": "Journey",
+     "concept": "journey",
      "persona": {
-      "id": "ana",
-      "name": "Ana",
-      "who": "a first-year grad student",
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
       "kind": "human",
       "role": "user",
-      "level": "first-timer",
-      "goal": "Get the tool running today for her advisor's project.",
-      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
      },
-     "stage": "daily-use",
-     "artifactKind": "Web page",
-     "prompt": "Tap the part that lets Ana down.",
+     "stage": "discover",
+     "artifactKind": "Journey",
+     "situation": "Leo upgrades cellcount.",
+     "prompt": "Tap the steps in the order they happen.",
      "choices": [
       {
-       "label": "Your jobs",
-       "look": "title"
+       "label": "Reads what the upgrade will change"
       },
       {
-       "label": "Showing all 1,240 jobs since 2019",
-       "look": "text"
+       "label": "Checks that an old project still opens"
       },
       {
-       "label": "Start a job like last time",
-       "look": "link"
+       "label": "Backs up the projects before going on"
       },
       {
-       "label": "For programs: save this page as a picture",
-       "look": "text"
-      },
-      {
-       "label": "Stop job 1240",
-       "look": "button"
+       "label": "Upgrades"
       }
      ],
-     "answer": 1,
-     "explanation": "Ana needs a few choices at a time. Everything ever run, when the question is how today’s run went. The part “Start a job like last time” doesn't trouble Ana, though it would let Leo down.",
-     "review": true,
-     "pool": "screens",
+     "answer": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "explanation": "Each step needs the one before it: Reads what the upgrade will change; then Backs up the projects before going on; then Upgrades; then Checks that an old project still opens.",
+     "review": false,
+     "pool": "journey",
      "maxAttempts": 2
     },
     {
      "id": "ux-d-0126b",
-     "kind": "failure",
-     "source": "screen-jobs",
-     "label": "Tap it",
-     "concept": "agent",
+     "kind": "now",
+     "source": "now-renamed",
+     "label": "What now",
+     "concept": "journey",
      "persona": {
-      "id": "relay",
-      "name": "Relay",
-      "who": "an AI coding agent working for a user",
-      "kind": "agent",
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
       "role": "user",
-      "level": "daily power user",
-      "goal": "Run the tool for its user and report what happened.",
-      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
      },
-     "stage": "daily-use",
-     "artifactKind": "Web page",
-     "prompt": "Tap the part that lets Relay down.",
+     "stage": "upgrade",
+     "artifactKind": "Situation",
+     "situation": "Leo’s command from last year no longer works. The option in it has a new name.",
+     "prompt": "What would help Leo most right now?",
      "choices": [
       {
-       "label": "Your jobs",
-       "look": "title"
+       "label": "A list of every type"
       },
       {
-       "label": "Showing all 1,240 jobs since 2019",
-       "look": "text"
+       "label": "The old name kept working as an alias"
       },
       {
-       "label": "Start a job like last time",
-       "look": "link"
+       "label": "A longer tutorial"
       },
       {
-       "label": "For programs: save this page as a picture",
-       "look": "text"
-      },
-      {
-       "label": "Stop job 1240",
-       "look": "button"
+       "label": "An explanation of each technical word"
       }
      ],
-     "answer": 3,
-     "explanation": "Relay needs output a program can read. A program cannot read job states out of a picture. The part “Showing all 1,240 jobs since 2019” doesn't trouble Relay, though it would let Ana and Leo down.",
-     "review": true,
-     "pool": "screens",
+     "answer": 1,
+     "explanation": "Leo needs names and behavior that stay the same. What Leo learned should have kept working.",
+     "review": false,
+     "pool": "journey",
      "maxAttempts": 2
     },
     {
      "id": "ux-d-0126c",
-     "kind": "serves",
-     "source": "screen-jobs#fix3",
-     "label": "Who gains",
-     "concept": "agent",
+     "kind": "now",
+     "source": "now-buried",
+     "label": "What now",
+     "concept": "journey",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     },
      "stage": "daily-use",
-     "change": "A fix for Relay's problem: Offer the list as JSON at /jobs.json.",
-     "prompt": "Who in the cast does this change serve?",
+     "artifactKind": "Situation",
+     "situation": "Leo opens the weekly report between two meetings. Page 1 is thanks, page 2 is history, and the warning about Leo’s data is on page 9.",
+     "prompt": "What would help Leo most right now?",
      "choices": [
       {
-       "label": "The people: Ana, Leo, Noor, Sam"
+       "label": "The warning at the top of page 1"
       },
       {
-       "label": "The agent: Relay"
+       "label": "A version number on each page"
       },
       {
-       "label": "Both"
+       "label": "The exact types in each table"
       },
       {
-       "label": "Neither"
+       "label": "The report as JSON"
       }
      ],
-     "answer": 1,
-     "explanation": "It gives output a program can read (needed by Relay).",
-     "review": true,
-     "artifactKind": "Web page",
-     "cast": [
-      "ana",
-      "leo",
-      "noor",
-      "sam",
-      "relay"
-     ],
-     "pool": "screens",
-     "moral": "Make the list short and the state plain.",
+     "answer": 0,
+     "explanation": "Leo needs the most important thing first. There is a minute to read, and the part that matters is on page 9.",
+     "review": false,
+     "pool": "journey",
+     "moral": "Look before, and check after.",
      "maxAttempts": 2
     }
    ],
-   "difficulty": 8.5,
+   "difficulty": 8.3,
    "difficultyInputs": {
     "level": 8,
-    "personas": 2,
+    "personas": 1,
     "problems": 3,
     "stages": 1,
-    "agent": 1
+    "agent": 0
    },
-   "concept": "screens",
+   "concept": "journey",
    "capstone": true,
    "date": "2027-03-28",
    "level": "capstone",
@@ -8653,19 +8732,89 @@ window.UDXFABLES_BANK = {
    "difficulty": 1.2,
    "difficultyInputs": {
     "level": 1,
-    "personas": 1,
+    "personas": 0,
     "problems": 1,
     "stages": 1,
-    "agent": 0
+    "agent": 1
    },
-   "concept": "journey",
+   "concept": "agent",
    "capstone": false,
    "date": "2027-03-29",
    "level": 1,
    "serial": 127,
-   "kind": "now",
-   "source": "now-jargon",
-   "label": "What now",
+   "kind": "who",
+   "source": "recipes",
+   "label": "Who",
+   "stage": "get-help",
+   "artifactKind": "Frequently asked questions",
+   "text": "Common questions, one command each\n  Repeat an old run:      datapack run --from run-2026-03-14\n  See what changed:       datapack diff run-2026-03-14 run-2026-05-02\n  Find a lost result:     datapack runs --all",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Relay",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     }
+    },
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "It fits Relay's needs. Commands without the options, types or defaults Sam needs. Nothing on what must be installed first, so Ana would be stuck.",
+   "review": true,
+   "pool": "community",
+   "moral": "Recipes serve the cook who comes back twice a year.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0128",
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-03-30",
+   "level": 2,
+   "serial": 128,
+   "kind": "better",
+   "source": "report-first",
+   "label": "Pick one",
    "persona": {
     "id": "ana",
     "name": "Ana",
@@ -8676,83 +8825,28 @@ window.UDXFABLES_BANK = {
     "goal": "Get the tool running today for her advisor's project.",
     "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
    },
-   "stage": "discover",
-   "artifactKind": "Situation",
-   "situation": "Ana is deciding whether gridmerge is for her. The page opens with “a declarative orchestration layer for heterogeneous tensors”.",
-   "prompt": "What would help Ana most right now?",
-   "choices": [
-    {
-     "label": "One sentence saying what it does, in everyday words"
-    },
-    {
-     "label": "Results as JSON"
-    },
-    {
-     "label": "Each function’s signature"
-    },
-    {
-     "label": "A list of changes by version"
-    }
-   ],
-   "answer": 0,
-   "explanation": "Ana needs plain words, with any jargon explained. She can’t tell what it does, so she can’t tell whether she needs it.",
-   "review": false,
-   "pool": "journey",
-   "moral": "If they can’t tell what it is, they can’t tell it is for them.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0128",
-   "difficulty": 2.2,
-   "difficultyInputs": {
-    "level": 2,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "journey",
-   "capstone": false,
-   "date": "2027-03-30",
-   "level": 2,
-   "serial": 128,
-   "kind": "now",
-   "source": "now-back-again",
-   "label": "What now",
-   "persona": {
-    "id": "leo",
-    "name": "Leo",
-    "who": "a lab scientist",
-    "kind": "human",
-    "role": "user",
-    "level": "occasional visitor",
-    "goal": "Rerun last spring's analysis on new data.",
-    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-   },
    "stage": "daily-use",
-   "artifactKind": "Situation",
-   "situation": "Leo last used datapack in spring, and knows what to do with the new data, but not how the command goes.",
-   "prompt": "What would help Leo most right now?",
+   "artifactKind": "Email report",
+   "situation": "Two ways to begin the weekly email.",
+   "prompt": "Which version works better for Ana?",
    "choices": [
     {
-     "label": "A list of what to install first"
+     "label": "Version A",
+     "text": "You get this email because you are on the list. To leave, see below.\nThis list is run by the data group. [...]\nAlert: two sensors failed on Tuesday.",
+     "version": 0
     },
     {
-     "label": "A tour for first-time users"
-    },
-    {
-     "label": "A worked example of the same analysis"
-    },
-    {
-     "label": "The type of each argument"
+     "label": "Version B",
+     "text": "Alert: two sensors failed on Tuesday.\n[...]\nYou get this email because you are on the list.",
+     "version": 1
     }
    ],
-   "answer": 2,
-   "explanation": "Leo needs a worked example. One line to copy and change would bring it all back.",
-   "review": false,
-   "pool": "journey",
-   "moral": "A returning user needs a reminder, not a course.",
-   "maxAttempts": 2
+   "answer": 1,
+   "explanation": "Ana needs the most important thing first. Version A: The alert comes after everything else.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "What is heard first matters most.",
+   "maxAttempts": 1
   },
   {
    "id": "ux-d-0129",
@@ -8764,52 +8858,49 @@ window.UDXFABLES_BANK = {
     "stages": 1,
     "agent": 0
    },
-   "concept": "journey",
+   "concept": "transitions",
    "capstone": false,
    "date": "2027-03-31",
    "level": 3,
    "serial": 129,
-   "kind": "order",
-   "source": "order-first-day",
-   "label": "Journey",
+   "kind": "failure",
+   "source": "breaking-notes",
+   "label": "Tap it",
    "persona": {
-    "id": "ana",
-    "name": "Ana",
-    "who": "a first-year grad student",
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
     "kind": "human",
-    "role": "user",
-    "level": "first-timer",
-    "goal": "Get the tool running today for her advisor's project.",
-    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
    },
-   "stage": "discover",
-   "artifactKind": "Journey",
-   "situation": "Ana’s first day with tidyrun.",
-   "prompt": "Tap the steps in the order they happen.",
+   "stage": "upgrade",
+   "artifactKind": "Release note",
+   "prompt": "Tap the part that lets Sam down.",
    "choices": [
     {
-     "label": "Runs it on the sample data"
+     "label": "# logsift 3.0"
     },
     {
-     "label": "Installs it"
+     "label": "We modernized the I/O stack and dropped the legacy shims."
     },
     {
-     "label": "Checks that she has what it needs"
+     "label": "load() now returns something more convenient."
     },
     {
-     "label": "Reads one sentence saying what it does"
+     "label": "Removed commands are shown crossed out in the picture on our website."
+    },
+    {
+     "label": "Upgrade with: pip install --upgrade logsift"
     }
    ],
-   "answer": [
-    3,
-    2,
-    1,
-    0
-   ],
-   "explanation": "Each step needs the one before it: Reads one sentence saying what it does; then Checks that she has what it needs; then Installs it; then Runs it on the sample data.",
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. A developer needs the new return type, not a promise that it is nicer. The part “We modernized the I/O stack and dropped the legacy shims.” doesn't trouble Sam, though it would let Ana down.",
    "review": false,
-   "pool": "journey",
-   "moral": "People arrive one step at a time.",
+   "pool": "transitions",
+   "moral": "“Modernized” is what it meant to the author, not to the reader.",
    "maxAttempts": 2
   },
   {
@@ -8822,47 +8913,49 @@ window.UDXFABLES_BANK = {
     "stages": 1,
     "agent": 0
    },
-   "concept": "journey",
+   "concept": "community",
    "capstone": false,
    "date": "2027-04-01",
    "level": 4,
    "serial": 130,
-   "kind": "now",
-   "source": "now-why-failed",
-   "label": "What now",
+   "kind": "failure",
+   "source": "list-digest",
+   "label": "Tap it",
    "persona": {
-    "id": "sam",
-    "name": "Sam",
-    "who": "a research software engineer",
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
     "kind": "human",
-    "role": "developer",
-    "level": "daily power user",
-    "goal": "Add support for a new file format to the tool.",
-    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
    },
-   "stage": "daily-use",
-   "artifactKind": "Situation",
-   "situation": "Sam’s nightly run failed. The log says “failed, try again later”.",
-   "prompt": "What would help Sam most right now?",
+   "stage": "get-help",
+   "artifactKind": "Mailing list digest",
+   "prompt": "Tap the part that lets Leo down.",
    "choices": [
     {
-     "label": "An animated progress bar"
+     "label": "logsift users: this week on the list"
     },
     {
-     "label": "A worked example of a run"
+     "label": "1. ABI bump lands in the spack recipe"
     },
     {
-     "label": "A shorter log with fewer choices"
+     "label": "2. How do I rerun last year’s fit? (Solved, thanks!)"
     },
     {
-     "label": "The cause of the failure, in the log"
+     "label": "3. Results of the poll: see the pie chart"
+    },
+    {
+     "label": "To leave the list, reply with the word STOP."
     }
    ],
-   "answer": 3,
-   "explanation": "Sam needs the cause of an error. Trying again will not help until it is clear what went wrong.",
+   "answer": 2,
+   "explanation": "Leo needs a worked example. Exactly the question a returning user has, with the answer left out. The part “1. ABI bump lands in the spack recipe” doesn't trouble Leo, though it would let Ana down.",
    "review": false,
-   "pool": "journey",
-   "moral": "“Try again” is not a reason.",
+   "pool": "community",
+   "moral": "“Solved, thanks!” solves it for one person.",
    "maxAttempts": 2
   },
   {
@@ -8933,966 +9026,11 @@ window.UDXFABLES_BANK = {
     "stages": 1,
     "agent": 1
    },
-   "concept": "journey",
+   "concept": "stakeholders",
    "capstone": false,
    "date": "2027-04-03",
    "level": 6,
    "serial": 132,
-   "kind": "now",
-   "source": "now-agent-asked",
-   "label": "What now",
-   "persona": {
-    "id": "relay",
-    "name": "Relay",
-    "who": "an AI coding agent working for a user",
-    "kind": "agent",
-    "role": "user",
-    "level": "daily power user",
-    "goal": "Run the tool for its user and report what happened.",
-    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-   },
-   "stage": "daily-use",
-   "artifactKind": "Situation",
-   "situation": "Relay started a cleanup for its user. The tool is showing “Delete 52 files? [y/N]”.",
-   "prompt": "What would help Relay most right now?",
-   "choices": [
-    {
-     "label": "An option to go ahead without asking"
-    },
-    {
-     "label": "A clearer picture of the files"
-    },
-    {
-     "label": "A glossary"
-    },
-    {
-     "label": "A worked example"
-    }
-   ],
-   "answer": 0,
-   "explanation": "Relay needs a way to run without answering questions. It cannot answer, so nothing more will happen.",
-   "review": true,
-   "pool": "journey",
-   "moral": "A question needs someone to ask.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0133",
-   "parts": [
-    {
-     "id": "ux-d-0133a",
-     "kind": "order",
-     "source": "order-upgrade",
-     "label": "Journey",
-     "concept": "journey",
-     "persona": {
-      "id": "leo",
-      "name": "Leo",
-      "who": "a lab scientist",
-      "kind": "human",
-      "role": "user",
-      "level": "occasional visitor",
-      "goal": "Rerun last spring's analysis on new data.",
-      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-     },
-     "stage": "discover",
-     "artifactKind": "Journey",
-     "situation": "Leo upgrades cellcount.",
-     "prompt": "Tap the steps in the order they happen.",
-     "choices": [
-      {
-       "label": "Reads what the upgrade will change"
-      },
-      {
-       "label": "Checks that an old project still opens"
-      },
-      {
-       "label": "Backs up the projects before going on"
-      },
-      {
-       "label": "Upgrades"
-      }
-     ],
-     "answer": [
-      0,
-      2,
-      3,
-      1
-     ],
-     "explanation": "Each step needs the one before it: Reads what the upgrade will change; then Backs up the projects before going on; then Upgrades; then Checks that an old project still opens.",
-     "review": false,
-     "pool": "journey",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0133b",
-     "kind": "now",
-     "source": "now-renamed",
-     "label": "What now",
-     "concept": "journey",
-     "persona": {
-      "id": "leo",
-      "name": "Leo",
-      "who": "a lab scientist",
-      "kind": "human",
-      "role": "user",
-      "level": "occasional visitor",
-      "goal": "Rerun last spring's analysis on new data.",
-      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-     },
-     "stage": "upgrade",
-     "artifactKind": "Situation",
-     "situation": "Leo’s command from last year no longer works. The option in it has a new name.",
-     "prompt": "What would help Leo most right now?",
-     "choices": [
-      {
-       "label": "A list of every type"
-      },
-      {
-       "label": "The old name kept working as an alias"
-      },
-      {
-       "label": "A longer tutorial"
-      },
-      {
-       "label": "An explanation of each technical word"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Leo needs names and behavior that stay the same. What Leo learned should have kept working.",
-     "review": false,
-     "pool": "journey",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0133c",
-     "kind": "now",
-     "source": "now-buried",
-     "label": "What now",
-     "concept": "journey",
-     "persona": {
-      "id": "leo",
-      "name": "Leo",
-      "who": "a lab scientist",
-      "kind": "human",
-      "role": "user",
-      "level": "occasional visitor",
-      "goal": "Rerun last spring's analysis on new data.",
-      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-     },
-     "stage": "daily-use",
-     "artifactKind": "Situation",
-     "situation": "Leo opens the weekly report between two meetings. Page 1 is thanks, page 2 is history, and the warning about Leo’s data is on page 9.",
-     "prompt": "What would help Leo most right now?",
-     "choices": [
-      {
-       "label": "The warning at the top of page 1"
-      },
-      {
-       "label": "A version number on each page"
-      },
-      {
-       "label": "The exact types in each table"
-      },
-      {
-       "label": "The report as JSON"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Leo needs the most important thing first. There is a minute to read, and the part that matters is on page 9.",
-     "review": false,
-     "pool": "journey",
-     "moral": "Look before, and check after.",
-     "maxAttempts": 2
-    }
-   ],
-   "difficulty": 8.3,
-   "difficultyInputs": {
-    "level": 8,
-    "personas": 1,
-    "problems": 3,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "journey",
-   "capstone": true,
-   "date": "2027-04-04",
-   "level": "capstone",
-   "serial": 133
-  },
-  {
-   "id": "ux-d-0134",
-   "difficulty": 1.2,
-   "difficultyInputs": {
-    "level": 1,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "journey",
-   "capstone": false,
-   "date": "2027-04-05",
-   "level": 1,
-   "serial": 134,
-   "kind": "now",
-   "source": "now-stuck-install",
-   "label": "What now",
-   "persona": {
-    "id": "ana",
-    "name": "Ana",
-    "who": "a first-year grad student",
-    "kind": "human",
-    "role": "user",
-    "level": "first-timer",
-    "goal": "Get the tool running today for her advisor's project.",
-    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-   },
-   "stage": "install",
-   "artifactKind": "Situation",
-   "situation": "Ana typed the install command and got “command not found”. The page says nothing about what must be there first.",
-   "prompt": "What would help Ana most right now?",
-   "choices": [
-    {
-     "label": "An option that prints results as JSON"
-    },
-    {
-     "label": "The full list of options, with types and defaults"
-    },
-    {
-     "label": "The history of releases and what each changed"
-    },
-    {
-     "label": "A list of what to install first, with a command to check each"
-    }
-   ],
-   "answer": 3,
-   "explanation": "Ana needs what to have before starting. The command failed because something it depends on is missing.",
-   "review": false,
-   "pool": "journey",
-   "moral": "Before the first step comes step zero.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0135",
-   "difficulty": 2.2,
-   "difficultyInputs": {
-    "level": 2,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "journey",
-   "capstone": false,
-   "date": "2027-04-06",
-   "level": 2,
-   "serial": 135,
-   "kind": "now",
-   "source": "now-error-end",
-   "label": "What now",
-   "persona": {
-    "id": "leo",
-    "name": "Leo",
-    "who": "a lab scientist",
-    "kind": "human",
-    "role": "user",
-    "level": "occasional visitor",
-    "goal": "Rerun last spring's analysis on new data.",
-    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-   },
-   "stage": "get-help",
-   "artifactKind": "Situation",
-   "situation": "Leo’s run stopped. The message says exactly what was wrong with the file, and then ends.",
-   "prompt": "What would help Leo most right now?",
-   "choices": [
-    {
-     "label": "The version that found the problem"
-    },
-    {
-     "label": "A reference for the file format"
-    },
-    {
-     "label": "A more exact description of the cause"
-    },
-    {
-     "label": "A line saying what to try"
-    }
-   ],
-   "answer": 3,
-   "explanation": "Leo needs a next step after an error. The cause is known; what to do about it is not.",
-   "review": false,
-   "pool": "journey",
-   "moral": "A diagnosis is not a treatment.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0136",
-   "difficulty": 3.3,
-   "difficultyInputs": {
-    "level": 3,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "journey",
-   "capstone": false,
-   "date": "2027-04-07",
-   "level": 3,
-   "serial": 136,
-   "kind": "order",
-   "source": "order-agent",
-   "label": "Journey",
-   "persona": {
-    "id": "relay",
-    "name": "Relay",
-    "who": "an AI coding agent working for a user",
-    "kind": "agent",
-    "role": "user",
-    "level": "daily power user",
-    "goal": "Run the tool for its user and report what happened.",
-    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-   },
-   "stage": "discover",
-   "artifactKind": "Journey",
-   "situation": "Relay runs meshprep for its user.",
-   "prompt": "Tap the steps in the order they happen.",
-   "choices": [
-    {
-     "label": "Reads how to run it without questions"
-    },
-    {
-     "label": "Reports to its user what happened"
-    },
-    {
-     "label": "Runs it with those options"
-    },
-    {
-     "label": "Reads the exit status and the cause of any failure"
-    }
-   ],
-   "answer": [
-    0,
-    2,
-    3,
-    1
-   ],
-   "explanation": "Each step needs the one before it: Reads how to run it without questions; then Runs it with those options; then Reads the exit status and the cause of any failure; then Reports to its user what happened.",
-   "review": true,
-   "pool": "journey",
-   "moral": "Trust is the last step, not the first.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0137",
-   "difficulty": 4.2,
-   "difficultyInputs": {
-    "level": 4,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "journey",
-   "capstone": false,
-   "date": "2027-04-08",
-   "level": 4,
-   "serial": 137,
-   "kind": "now",
-   "source": "now-build-on",
-   "label": "What now",
-   "persona": {
-    "id": "sam",
-    "name": "Sam",
-    "who": "a research software engineer",
-    "kind": "human",
-    "role": "developer",
-    "level": "daily power user",
-    "goal": "Add support for a new file format to the tool.",
-    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-   },
-   "stage": "contribute",
-   "artifactKind": "Situation",
-   "situation": "Sam is writing a plugin and has the tutorial open. It shows three nice examples of calls.",
-   "prompt": "What would help Sam most right now?",
-   "choices": [
-    {
-     "label": "A shorter page"
-    },
-    {
-     "label": "Plainer wording in the tutorial"
-    },
-    {
-     "label": "A fourth worked example"
-    },
-    {
-     "label": "Each function’s types, defaults and return values"
-    }
-   ],
-   "answer": 3,
-   "explanation": "Sam needs exact details: types, defaults, return values. Examples show some calls; a plugin has to handle all of them.",
-   "review": false,
-   "pool": "journey",
-   "moral": "Examples start a plugin; a reference finishes it.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0138",
-   "difficulty": 5.2,
-   "difficultyInputs": {
-    "level": 5,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "journey",
-   "capstone": false,
-   "date": "2027-04-09",
-   "level": 5,
-   "serial": 138,
-   "kind": "order",
-   "source": "order-contribute",
-   "label": "Journey",
-   "persona": {
-    "id": "ana",
-    "name": "Ana",
-    "who": "a first-year grad student",
-    "kind": "human",
-    "role": "user",
-    "level": "first-timer",
-    "goal": "Get the tool running today for her advisor's project.",
-    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-   },
-   "stage": "discover",
-   "artifactKind": "Journey",
-   "situation": "From newcomer to contributor.",
-   "prompt": "Tap the steps in the order they happen.",
-   "choices": [
-    {
-     "label": "Is thanked in the release notes for that correction"
-    },
-    {
-     "label": "Answers a newcomer’s question"
-    },
-    {
-     "label": "Corrects the page that confused them both"
-    },
-    {
-     "label": "Uses it every week and knows her way around"
-    }
-   ],
-   "answer": [
-    3,
-    1,
-    2,
-    0
-   ],
-   "explanation": "Each step needs the one before it: Uses it every week and knows her way around; then Answers a newcomer’s question; then Corrects the page that confused them both; then Is thanked in the release notes for that correction.",
-   "review": false,
-   "pool": "journey",
-   "moral": "Contributors are grown from users.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0139",
-   "difficulty": 6.3,
-   "difficultyInputs": {
-    "level": 6,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "journey",
-   "capstone": false,
-   "date": "2027-04-10",
-   "level": 6,
-   "serial": 139,
-   "kind": "now",
-   "source": "now-agent-symbols",
-   "label": "What now",
-   "persona": {
-    "id": "relay",
-    "name": "Relay",
-    "who": "an AI coding agent working for a user",
-    "kind": "agent",
-    "role": "user",
-    "level": "daily power user",
-    "goal": "Run the tool for its user and report what happened.",
-    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-   },
-   "stage": "daily-use",
-   "artifactKind": "Situation",
-   "situation": "Relay has to tell its user which step failed. The tool printed “● ● ○ ●”.",
-   "prompt": "What would help Relay most right now?",
-   "choices": [
-    {
-     "label": "A quick tour"
-    },
-    {
-     "label": "The state of each step in words"
-    },
-    {
-     "label": "Larger symbols"
-    },
-    {
-     "label": "A list of options with types"
-    }
-   ],
-   "answer": 1,
-   "explanation": "Relay needs meaning in words, not color, symbols or layout. The answer is there, but only for eyes.",
-   "review": true,
-   "pool": "journey",
-   "moral": "Say it in words, and everyone can pass it on.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0140",
-   "parts": [
-    {
-     "id": "ux-d-0140a",
-     "kind": "order",
-     "source": "order-problem",
-     "label": "Journey",
-     "concept": "journey",
-     "persona": {
-      "id": "sam",
-      "name": "Sam",
-      "who": "a research software engineer",
-      "kind": "human",
-      "role": "developer",
-      "level": "daily power user",
-      "goal": "Add support for a new file format to the tool.",
-      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-     },
-     "stage": "discover",
-     "artifactKind": "Journey",
-     "situation": "Sam meets a problem in tidyrun and ends up fixing it.",
-     "prompt": "Tap the steps in the order they happen.",
-     "choices": [
-      {
-       "label": "Opens a pull request that refers to the report"
-      },
-      {
-       "label": "Sees a wrong result"
-      },
-      {
-       "label": "Reports it with that file"
-      },
-      {
-       "label": "Finds the smallest file that shows it"
-      }
-     ],
-     "answer": [
-      1,
-      3,
-      2,
-      0
-     ],
-     "explanation": "Each step needs the one before it: Sees a wrong result; then Finds the smallest file that shows it; then Reports it with that file; then Opens a pull request that refers to the report.",
-     "review": false,
-     "pool": "journey",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0140b",
-     "kind": "now",
-     "source": "now-which-release",
-     "label": "What now",
-     "concept": "journey",
-     "persona": {
-      "id": "sam",
-      "name": "Sam",
-      "who": "a research software engineer",
-      "kind": "human",
-      "role": "developer",
-      "level": "daily power user",
-      "goal": "Add support for a new file format to the tool.",
-      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-     },
-     "stage": "get-help",
-     "artifactKind": "Situation",
-     "situation": "A user reports that merge drops columns. Sam cannot repeat it and suspects it depends on what they have installed.",
-     "prompt": "What would help Sam most right now?",
-     "choices": [
-      {
-       "label": "A list of which releases have the problem"
-      },
-      {
-       "label": "A friendlier report form"
-      },
-      {
-       "label": "A sample report"
-      },
-      {
-       "label": "A quicker way to install"
-      }
-     ],
-     "answer": 0,
-     "explanation": "Sam needs which version does what. Without knowing which release does what, Sam is guessing.",
-     "review": false,
-     "pool": "journey",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0140c",
-     "kind": "now",
-     "source": "now-first-hour",
-     "label": "What now",
-     "concept": "journey",
-     "persona": {
-      "id": "ana",
-      "name": "Ana",
-      "who": "a first-year grad student",
-      "kind": "human",
-      "role": "user",
-      "level": "first-timer",
-      "goal": "Get the tool running today for her advisor's project.",
-      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-     },
-     "stage": "first-run",
-     "artifactKind": "Situation",
-     "situation": "Ana has installed tidyrun and has an hour before class. She wants to know whether it will work for her at all.",
-     "prompt": "What would help Ana most right now?",
-     "choices": [
-      {
-       "label": "A chapter on how the file format works"
-      },
-      {
-       "label": "A command that runs on sample data and shows a result"
-      },
-      {
-       "label": "A way to run without any questions"
-      },
-      {
-       "label": "A note on which version added which command"
-      }
-     ],
-     "answer": 1,
-     "explanation": "Ana needs a quick first success. One working result now would tell her; everything else can wait.",
-     "review": false,
-     "pool": "journey",
-     "moral": "Every fix began as someone’s confusion.",
-     "maxAttempts": 2
-    }
-   ],
-   "difficulty": 8.3,
-   "difficultyInputs": {
-    "level": 8,
-    "personas": 1,
-    "problems": 3,
-    "stages": 1,
-    "agent": 0
-   },
-   "concept": "journey",
-   "capstone": true,
-   "date": "2027-04-11",
-   "level": "capstone",
-   "serial": 140
-  },
-  {
-   "id": "ux-d-0141",
-   "difficulty": 1.3,
-   "difficultyInputs": {
-    "level": 1,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "stakeholders",
-   "capstone": false,
-   "date": "2027-04-12",
-   "level": 1,
-   "serial": 141,
-   "kind": "who",
-   "source": "st-who-sponsor",
-   "label": "Who",
-   "stage": "discover",
-   "artifactKind": "One-page summary",
-   "text": "What changed: two labs finish in a day what took a week.\nIn everyday words: it finds faults in sensor data early.\nWhat we ask: approve year three by June 1.",
-   "prompt": "It serves one of these people well. Which one?",
-   "choices": [
-    {
-     "label": "Victor",
-     "persona": {
-      "id": "victor",
-      "name": "Victor",
-      "who": "the team’s line manager",
-      "kind": "human",
-      "role": "line manager",
-      "level": "reads every month",
-      "goal": "Keep the team healthy, and find help where it is missing.",
-      "constraints": "Looks after people on several projects. Doesn’t use the tool."
-     }
-    },
-    {
-     "label": "Imani",
-     "persona": {
-      "id": "imani",
-      "name": "Imani",
-      "who": "the project’s sponsor",
-      "kind": "human",
-      "role": "sponsor",
-      "level": "reads twice a year",
-      "goal": "Decide whether to keep funding the work, and explain why.",
-      "constraints": "Has ten minutes. Must be able to tell others what the money changed."
-     }
-    },
-    {
-     "label": "Mei",
-     "persona": {
-      "id": "mei",
-      "name": "Mei",
-      "who": "the project manager",
-      "kind": "human",
-      "role": "project manager",
-      "level": "reads every week",
-      "goal": "Know whether the next date will be met, and what could stop it.",
-      "constraints": "Plans several projects that depend on each other."
-     }
-    }
-   ],
-   "answer": 1,
-   "explanation": "It fits Imani's needs. Nothing on who has too much to do, which a line manager looks for. No schedule for a project manager.",
-   "review": true,
-   "pool": "stakeholders",
-   "moral": "A sponsor reads for the difference and the decision.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0142",
-   "difficulty": 2.3,
-   "difficultyInputs": {
-    "level": 2,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "stakeholders",
-   "capstone": false,
-   "date": "2027-04-13",
-   "level": 2,
-   "serial": 142,
-   "kind": "better",
-   "source": "st-ask",
-   "label": "Pick one",
-   "persona": {
-    "id": "imani",
-    "name": "Imani",
-    "who": "the project’s sponsor",
-    "kind": "human",
-    "role": "sponsor",
-    "level": "reads twice a year",
-    "goal": "Decide whether to keep funding the work, and explain why.",
-    "constraints": "Has ten minutes. Must be able to tell others what the money changed."
-   },
-   "stage": "daily-use",
-   "artifactKind": "Funding update",
-   "situation": "Two ways to end a funding update.",
-   "prompt": "Which version works better for Imani?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "Please decide by June 1: fund a third year at the same level, or\nclose the project in December.",
-     "version": 1
-    },
-    {
-     "label": "Version B",
-     "text": "We hope this conveys the value of the work, and look forward to a\nfruitful dialogue.",
-     "version": 0
-    }
-   ],
-   "answer": 0,
-   "explanation": "Imani needs the decision that is wanted, and by when. Version B: It asks for nothing that can be decided.",
-   "review": true,
-   "pool": "stakeholders",
-   "moral": "A decision needs a question and a date.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0143",
-   "difficulty": 3.3,
-   "difficultyInputs": {
-    "level": 3,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "stakeholders",
-   "capstone": false,
-   "date": "2027-04-14",
-   "level": 3,
-   "serial": 143,
-   "kind": "failure",
-   "source": "st-status",
-   "label": "Tap it",
-   "persona": {
-    "id": "mei",
-    "name": "Mei",
-    "who": "the project manager",
-    "kind": "human",
-    "role": "project manager",
-    "level": "reads every week",
-    "goal": "Know whether the next date will be met, and what could stop it.",
-    "constraints": "Plans several projects that depend on each other."
-   },
-   "stage": "daily-use",
-   "artifactKind": "Status report",
-   "prompt": "Tap the part that lets Mei down.",
-   "choices": [
-    {
-     "label": "cellcount: status for March"
-    },
-    {
-     "label": "Impact: the usual good things."
-    },
-    {
-     "label": "Team: everyone is as busy as ever."
-    },
-    {
-     "label": "Schedule: we are getting there."
-    },
-    {
-     "label": "Interfaces: some things other teams use have moved."
-    }
-   ],
-   "answer": 3,
-   "explanation": "Mei needs the next dates, and whether they will be met. A project manager needs the next date and whether it will be met. The part “Impact: the usual good things.” doesn't trouble Mei, though it would let Imani down.",
-   "review": true,
-   "pool": "stakeholders",
-   "moral": "A status report has several readers; give each a line.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0144",
-   "difficulty": 4.3,
-   "difficultyInputs": {
-    "level": 4,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "stakeholders",
-   "capstone": false,
-   "date": "2027-04-15",
-   "level": 4,
-   "serial": 144,
-   "kind": "failure",
-   "source": "st-roadmap",
-   "label": "Tap it",
-   "persona": {
-    "id": "grace",
-    "name": "Grace",
-    "who": "a teacher who found the project online",
-    "kind": "human",
-    "role": "external community",
-    "level": "new to it",
-    "goal": "See whether the class could use it, and lend a hand.",
-    "constraints": "Outside the field and the organization. Knows nobody on the team."
-   },
-   "stage": "discover",
-   "artifactKind": "Roadmap",
-   "prompt": "Tap the part that lets Grace down.",
-   "choices": [
-    {
-     "label": "cellcount: where we are going"
-    },
-    {
-     "label": "Next: a new engine, when it is ready."
-    },
-    {
-     "label": "Teams that build on us should keep an eye out."
-    },
-    {
-     "label": "Want to shape this? You know where to find us."
-    },
-    {
-     "label": "Why this engine: the benefits are clear."
-    }
-   ],
-   "answer": 3,
-   "explanation": "Grace needs how to take part. Someone outside does not know where to find you. The part “Next: a new engine, when it is ready.” doesn't trouble Grace, though it would let Mei down.",
-   "review": true,
-   "pool": "stakeholders",
-   "moral": "A roadmap without dates or doors is a wish list.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0145",
-   "difficulty": 5.3,
-   "difficultyInputs": {
-    "level": 5,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "stakeholders",
-   "capstone": false,
-   "date": "2027-04-16",
-   "level": 5,
-   "serial": 145,
-   "kind": "failure",
-   "source": "st-launch",
-   "label": "Tap it",
-   "persona": {
-    "id": "tomas",
-    "name": "Tomas",
-    "who": "a developer on a neighboring team",
-    "kind": "human",
-    "role": "internal community",
-    "level": "builds on it daily",
-    "goal": "Keep their own software working as this one changes.",
-    "constraints": "Finds out about changes when something breaks, unless told."
-   },
-   "stage": "discover",
-   "artifactKind": "Announcement",
-   "prompt": "Tap the part that lets Tomas down.",
-   "choices": [
-    {
-     "label": "gridmerge 3 is here"
-    },
-    {
-     "label": "It leverages a paradigm-shifting substrate."
-    },
-    {
-     "label": "Colleagues: adjust your pipelines as appropriate."
-    },
-    {
-     "label": "A follow-up release comes after the summer, or so."
-    },
-    {
-     "label": "Next steps from leadership would be appreciated."
-    }
-   ],
-   "answer": 2,
-   "explanation": "Tomas needs what changes for other teams. A neighboring team needs to know exactly what to adjust. The part “It leverages a paradigm-shifting substrate.” doesn't trouble Tomas, though it would let Grace down.",
-   "review": true,
-   "pool": "stakeholders",
-   "moral": "Announce it for the people who were not in the room.",
-   "maxAttempts": 2
-  },
-  {
-   "id": "ux-d-0146",
-   "difficulty": 6.3,
-   "difficultyInputs": {
-    "level": 6,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "stakeholders",
-   "capstone": false,
-   "date": "2027-04-17",
-   "level": 6,
-   "serial": 146,
    "kind": "gains",
    "source": "st-c-effect",
    "label": "Who gains",
@@ -9946,6 +9084,1062 @@ window.UDXFABLES_BANK = {
    "pool": "stakeholders",
    "moral": "Every reader of a report wants a different line of it.",
    "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0133",
+   "parts": [
+    {
+     "id": "ux-d-0133a",
+     "kind": "both",
+     "source": "tr-output",
+     "label": "For both",
+     "concept": "tradeoffs",
+     "personas": [
+      {
+       "id": "ana",
+       "name": "Ana",
+       "who": "a first-year grad student",
+       "kind": "human",
+       "role": "user",
+       "level": "first-timer",
+       "goal": "Get the tool running today for her advisor's project.",
+       "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+      },
+      {
+       "id": "relay",
+       "name": "Relay",
+       "who": "an AI coding agent working for a user",
+       "kind": "agent",
+       "role": "user",
+       "level": "daily power user",
+       "goal": "Run the tool for its user and report what happened.",
+       "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+      }
+     ],
+     "stage": "daily-use",
+     "artifactKind": "Command output",
+     "situation": "Three ways logsift could end a run.",
+     "prompt": "Which version works for both Ana and Relay?",
+     "choices": [
+      {
+       "label": "Version A",
+       "text": "{\"rows\":1204,\"skipped\":3,\"status\":3}",
+       "version": 0
+      },
+      {
+       "label": "Version B",
+       "text": "3 of 1,204 rows were skipped: they have no date. See skipped.csv.\n(For programs: --json. Exit status 3.)",
+       "version": 2
+      },
+      {
+       "label": "Version C",
+       "text": "All done! A few rows were skipped, no worries 🙂",
+       "version": 1
+      }
+     ],
+     "answer": 1,
+     "explanation": "Version A lets Ana down: Raw JSON is hard going for a newcomer. Version C lets Relay down: A program can’t get the count from this.",
+     "review": true,
+     "pool": "tradeoffs",
+     "maxAttempts": 1
+    },
+    {
+     "id": "ux-d-0133b",
+     "kind": "loses",
+     "source": "tr-output",
+     "label": "Who loses",
+     "concept": "tradeoffs",
+     "stage": "daily-use",
+     "artifactKind": "Command output",
+     "version": 0,
+     "situation": "Three ways logsift could end a run.",
+     "text": "{\"rows\":1204,\"skipped\":3,\"status\":3}",
+     "prompt": "Suppose this version is chosen. Who loses out?",
+     "choices": [
+      {
+       "label": "Ana",
+       "persona": {
+        "id": "ana",
+        "name": "Ana",
+        "who": "a first-year grad student",
+        "kind": "human",
+        "role": "user",
+        "level": "first-timer",
+        "goal": "Get the tool running today for her advisor's project.",
+        "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+       }
+      },
+      {
+       "label": "Sam",
+       "persona": {
+        "id": "sam",
+        "name": "Sam",
+        "who": "a research software engineer",
+        "kind": "human",
+        "role": "developer",
+        "level": "daily power user",
+        "goal": "Add support for a new file format to the tool.",
+        "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+       }
+      },
+      {
+       "label": "Relay",
+       "persona": {
+        "id": "relay",
+        "name": "Relay",
+        "who": "an AI coding agent working for a user",
+        "kind": "agent",
+        "role": "user",
+        "level": "daily power user",
+        "goal": "Run the tool for its user and report what happened.",
+        "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+       }
+      }
+     ],
+     "answer": 0,
+     "explanation": "Ana needs plain words, with any jargon explained. Raw JSON is hard going for a newcomer. The others get what they need from it.",
+     "review": true,
+     "pool": "tradeoffs",
+     "maxAttempts": 1
+    },
+    {
+     "id": "ux-d-0133c",
+     "kind": "both",
+     "source": "tr-output",
+     "label": "For both",
+     "concept": "tradeoffs",
+     "personas": [
+      {
+       "id": "leo",
+       "name": "Leo",
+       "who": "a lab scientist",
+       "kind": "human",
+       "role": "user",
+       "level": "occasional visitor",
+       "goal": "Rerun last spring's analysis on new data.",
+       "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+      },
+      {
+       "id": "sam",
+       "name": "Sam",
+       "who": "a research software engineer",
+       "kind": "human",
+       "role": "developer",
+       "level": "daily power user",
+       "goal": "Add support for a new file format to the tool.",
+       "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+      }
+     ],
+     "stage": "daily-use",
+     "artifactKind": "Command output",
+     "situation": "Three ways logsift could end a run.",
+     "prompt": "Which version works for both Leo and Sam?",
+     "choices": [
+      {
+       "label": "Version A",
+       "text": "{\"rows\":1204,\"skipped\":3,\"status\":3}",
+       "version": 0
+      },
+      {
+       "label": "Version B",
+       "text": "All done! A few rows were skipped, no worries 🙂",
+       "version": 1
+      },
+      {
+       "label": "Version C",
+       "text": "3 of 1,204 rows were skipped: they have no date. See skipped.csv.\n(For programs: --json. Exit status 3.)",
+       "version": 2
+      }
+     ],
+     "answer": 2,
+     "explanation": "Version A lets Leo down: Nothing is said first, in words. Version B lets Sam down: It doesn’t say why rows were skipped.",
+     "review": true,
+     "pool": "tradeoffs",
+     "moral": "Say it for people, and offer it for programs.",
+     "maxAttempts": 1
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 1,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": true,
+   "date": "2027-04-04",
+   "level": "capstone",
+   "serial": 133
+  },
+  {
+   "id": "ux-d-0134",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-04-05",
+   "level": 1,
+   "serial": 134,
+   "kind": "who",
+   "source": "migrate-json",
+   "label": "Who",
+   "stage": "upgrade",
+   "artifactKind": "Command output",
+   "text": "$ specfit migrate-settings --yes --json\n{\"from\": \"1.8\", \"to\": \"2.0\", \"moved\": 11, \"failed\": 1,\n \"error\": \"threads: expected a whole number, found many\",\n \"next\": \"set threads to a number, then run this again\"}\nexit status 3",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Relay",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     }
+    }
+   ],
+   "answer": 2,
+   "explanation": "It fits Relay's needs. Raw JSON and an exit status are hard going for Ana. Leo gets no example of a settings line that would work.",
+   "review": true,
+   "pool": "transitions",
+   "moral": "Output made for programs should say everything, and need no explaining to them.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0135",
+   "difficulty": 2.2,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-04-06",
+   "level": 2,
+   "serial": 135,
+   "kind": "better",
+   "source": "known-problems",
+   "label": "Pick one",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "get-help",
+   "artifactKind": "Known problems",
+   "situation": "Two lists of known problems.",
+   "prompt": "Which version works better for Sam?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "- fit can be slow.\n- merge sometimes loses a column.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "- fit is slow in 2.5 and 2.6; fixed in 2.7.\n- merge loses unnamed columns up to 2.6; fixed in 2.7.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Sam needs which version does what. Version A: It doesn't say which releases have these problems, or whether any is fixed.",
+   "review": false,
+   "pool": "community",
+   "moral": "A known problem needs a known version.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0136",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-04-07",
+   "level": 3,
+   "serial": 136,
+   "kind": "failure",
+   "source": "recover-window",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Error message",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Saving failed: the disk is full. Free some space and save again."
+    },
+    {
+     "label": "Or choose one of the fourteen ways to recover listed here."
+    },
+    {
+     "label": "Recovered files use the usual naming."
+    },
+    {
+     "label": "Nothing else runs until someone answers this message."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. A developer whose code looks for recovered files needs the exact pattern. The part “Or choose one of the fourteen ways to recover listed here.” doesn't trouble Sam, though it would let Ana and Leo down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "When things go wrong, offer one good way out.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0137",
+   "difficulty": 4.2,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-04-08",
+   "level": 4,
+   "serial": 137,
+   "kind": "failure",
+   "source": "roll-back",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Upgrade guide",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "## Going back to 1.x"
+    },
+    {
+     "label": "Roll back the environment in the normal way."
+    },
+    {
+     "label": "Runs made with 2.x can be opened in 1.x with a little work."
+    },
+    {
+     "label": "When the light on the status page turns green, the rollback is complete."
+    },
+    {
+     "label": "Rolling back never deletes results."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. For someone who has never rolled anything back there is no normal way, and nothing to copy. The part “Runs made with 2.x can be opened in 1.x with a little work.” doesn't trouble Ana, though it would let Leo down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "An upgrade you can’t undo is one people will put off.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0138",
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2027-04-09",
+   "level": 5,
+   "serial": 138,
+   "kind": "loses",
+   "source": "tr-alert",
+   "label": "Who loses",
+   "stage": "daily-use",
+   "artifactKind": "Alert",
+   "version": 1,
+   "situation": "Three ways to send an alert.",
+   "text": "{\"sensor\":14,\"code\":7}",
+   "prompt": "Suppose this version is chosen. Who loses out?",
+   "choices": [
+    {
+     "label": "Noor",
+     "persona": {
+      "id": "noor",
+      "name": "Noor",
+      "who": "a data analyst who uses a screen reader",
+      "kind": "human",
+      "role": "user",
+      "level": "weekly user",
+      "goal": "Check this week’s results before the team meeting.",
+      "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    },
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained. A newcomer can’t tell what happened. The others get what they need from it.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "An alert has to reach everyone it is for.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0139",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "builders",
+   "capstone": false,
+   "date": "2027-04-10",
+   "level": 6,
+   "serial": 139,
+   "kind": "gains",
+   "source": "ab-c-example",
+   "label": "Who gains",
+   "stage": "contribute",
+   "change": "Add a worked example to every how-to page.",
+   "prompt": "Who does this change help most?",
+   "choices": [
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Forge",
+     "persona": {
+      "id": "forge",
+      "name": "Forge",
+      "who": "an AI coding agent on the development team",
+      "kind": "agent",
+      "role": "developer",
+      "level": "daily contributor",
+      "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+      "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+     }
+    },
+    {
+     "label": "Relay",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "Leo needs a worked example. No one else here was missing that.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Agents build from what is written down; write it down.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0140",
+   "parts": [
+    {
+     "id": "ux-d-0140a",
+     "kind": "failure",
+     "source": "screen-delete",
+     "label": "Tap it",
+     "concept": "screens",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Screen",
+     "prompt": "Tap the part that lets Ana down.",
+     "choices": [
+      {
+       "label": "Clean up project",
+       "look": "title"
+      },
+      {
+       "label": "🗑 (a button with no name)",
+       "look": "icon"
+      },
+      {
+       "label": "This will purge stale derived artifacts",
+       "look": "text"
+      },
+      {
+       "label": "Keep the ones I usually keep",
+       "look": "check"
+      },
+      {
+       "label": "Not now",
+       "look": "button"
+      }
+     ],
+     "answer": 2,
+     "explanation": "Ana needs plain words, with any jargon explained. A newcomer can't tell whether their own data is about to go. The part “🗑 (a button with no name)” doesn't trouble Ana, though it would let Noor and Relay down.",
+     "review": true,
+     "pool": "screens",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0140b",
+     "kind": "failure",
+     "source": "screen-delete",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Screen",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "Clean up project",
+       "look": "title"
+      },
+      {
+       "label": "🗑 (a button with no name)",
+       "look": "icon"
+      },
+      {
+       "label": "This will purge stale derived artifacts",
+       "look": "text"
+      },
+      {
+       "label": "Keep the ones I usually keep",
+       "look": "check"
+      },
+      {
+       "label": "Not now",
+       "look": "button"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Relay needs a text label on every control and picture. With no name, a screen reader or an agent cannot tell what the button will do. The part “This will purge stale derived artifacts” doesn't trouble Relay, though it would let Ana down.",
+     "review": true,
+     "pool": "screens",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0140c",
+     "kind": "serves",
+     "source": "screen-delete#fix1",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "daily-use",
+     "change": "A fix for Relay's problem: Name the button: “Delete old results (14 files)”.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Noor, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 2,
+     "explanation": "It gives a text label on every control and picture (needed by Noor and Relay), and the most important thing first (needed by Ana and Leo and Noor).",
+     "review": true,
+     "artifactKind": "Screen",
+     "cast": [
+      "ana",
+      "leo",
+      "noor",
+      "sam",
+      "relay"
+     ],
+     "pool": "screens",
+     "moral": "A dangerous button should say what it does.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "screens",
+   "capstone": true,
+   "date": "2027-04-11",
+   "level": "capstone",
+   "serial": 140
+  },
+  {
+   "id": "ux-d-0141",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-04-12",
+   "level": 1,
+   "serial": 141,
+   "kind": "who",
+   "source": "alerts-json",
+   "label": "Who",
+   "stage": "daily-use",
+   "artifactKind": "Command output",
+   "text": "$ tidyrun alerts --json\n{\"alerts\": [{\"sensor\": 14, \"state\": \"failed\", \"cause\": \"no power\"},\n            {\"sensor\": 15, \"state\": \"failed\", \"cause\": \"no power\"}],\n \"next\": \"check the supply, then run tidyrun resume\", \"version\": \"2.4\"}",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    },
+    {
+     "label": "Relay",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     }
+    }
+   ],
+   "answer": 2,
+   "explanation": "It fits Relay's needs. No worked example for Leo. Raw JSON is hard going for Ana.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "One reader’s noise is another’s interface.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0142",
+   "difficulty": 2.2,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-04-13",
+   "level": 2,
+   "serial": 142,
+   "kind": "better",
+   "source": "deprecate-line",
+   "label": "Pick one",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Command output",
+   "situation": "Three ways logsift could warn about an option that is going away.",
+   "prompt": "Which version works better for Sam?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "warning: --fast is deprecated",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "warning: --fast stops working in 3.0; use --quick (added in 2.4)",
+     "version": 2
+    },
+    {
+     "label": "Version C",
+     "text": "warning: --fast is deprecated; use --quick",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Sam needs which version does what. Version A: It doesn't say when --fast stops working. Version C: It doesn't say when --fast stops working.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "A deprecation needs a date and a destination.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0143",
+   "difficulty": 3.2,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-04-14",
+   "level": 3,
+   "serial": 143,
+   "kind": "failure",
+   "source": "where-to-ask",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "get-help",
+   "artifactKind": "Support page",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "# Where to ask"
+    },
+    {
+     "label": "Ping the on-call triager on the community bridge."
+    },
+    {
+     "label": "Questions about a past analysis: phrase them as others have."
+    },
+    {
+     "label": "For live help, click the blue bubble at the bottom right."
+    },
+    {
+     "label": "Most questions are answered within two days."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained. A newcomer knows neither who a “triager” is nor what a “bridge” is. The part “Questions about a past analysis: phrase them as others have.” doesn't trouble Ana, though it would let Leo down.",
+   "review": false,
+   "pool": "community",
+   "moral": "Help that needs insider words only helps insiders.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0144",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-04-15",
+   "level": 4,
+   "serial": 144,
+   "kind": "failure",
+   "source": "results-page",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Results page",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "# Results, week 14"
+    },
+    {
+     "label": "[picture: chart1.png, no description]"
+    },
+    {
+     "label": "Show as: raw, smooth, masked, binned, stacked, ratio, residual, log, linear, polar, sum or mean"
+    },
+    {
+     "label": "The numbers are averaged in the customary way."
+    },
+    {
+     "label": "Updated every Monday at noon."
+    }
+   ],
+   "answer": 3,
+   "explanation": "Sam needs exact details: types, defaults, return values. A developer needs the exact method: which average, over how many rows. The part “[picture: chart1.png, no description]” doesn't trouble Sam, though it would let Noor and Relay down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "A chart without words is a chart for some.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0145",
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "screens",
+   "capstone": false,
+   "date": "2027-04-16",
+   "level": 5,
+   "serial": 145,
+   "kind": "failure",
+   "source": "screen-results",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Screen",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "Run 2026-03-14: results",
+     "look": "title"
+    },
+    {
+     "label": "chart.png (no description)",
+     "look": "picture"
+    },
+    {
+     "label": "View: raw, smooth, masked, binned, stacked, ratio, residual, log, polar, sum, mean, median",
+     "look": "menu"
+    },
+    {
+     "label": "Averages are worked out as usual",
+     "look": "text"
+    },
+    {
+     "label": "Download as CSV",
+     "look": "button"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Ana needs a few choices at a time. A dozen choices at once, for someone who came to see one result. The part “chart.png (no description)” doesn't trouble Ana, though it would let Noor and Relay down.",
+   "review": true,
+   "pool": "screens",
+   "moral": "Say the result; then draw it.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0146",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "journey",
+   "capstone": false,
+   "date": "2027-04-17",
+   "level": 6,
+   "serial": 146,
+   "kind": "now",
+   "source": "now-agent-asked",
+   "label": "What now",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Situation",
+   "situation": "Relay started a cleanup for its user. The tool is showing “Delete 52 files? [y/N]”.",
+   "prompt": "What would help Relay most right now?",
+   "choices": [
+    {
+     "label": "An option to go ahead without asking"
+    },
+    {
+     "label": "A clearer picture of the files"
+    },
+    {
+     "label": "A glossary"
+    },
+    {
+     "label": "A worked example"
+    }
+   ],
+   "answer": 0,
+   "explanation": "Relay needs a way to run without answering questions. It cannot answer, so nothing more will happen.",
+   "review": true,
+   "pool": "journey",
+   "moral": "A question needs someone to ask.",
+   "maxAttempts": 2
   },
   {
    "id": "ux-d-0147",
@@ -10108,72 +10302,72 @@ window.UDXFABLES_BANK = {
   },
   {
    "id": "ux-d-0148",
-   "difficulty": 1.3,
+   "difficulty": 1.2,
    "difficultyInputs": {
     "level": 1,
-    "personas": 1,
+    "personas": 0,
     "problems": 1,
     "stages": 1,
     "agent": 1
    },
-   "concept": "stakeholders",
+   "concept": "community",
    "capstone": false,
    "date": "2027-04-19",
    "level": 1,
    "serial": 148,
    "kind": "who",
-   "source": "st-who-plan",
+   "source": "ask-steps",
    "label": "Who",
-   "stage": "daily-use",
-   "artifactKind": "Plan",
-   "text": "May 12  freeze      at risk: the solver expert is away May 4-11\nMay 26  release\nJun 9   follow-up   fallback: ship without the plot tool",
+   "stage": "get-help",
+   "artifactKind": "Support page",
+   "text": "Getting help\n1. You need a free forum account: sign up at forum.example.org.\n2. Run this; it asks two questions and prints a short summary:\n    cellcount summary\n3. Paste the summary into a new post, and say what you expected.\nExample: “I expected 12 rows in all.csv and got 11.”",
    "prompt": "It serves one of these people well. Which one?",
    "choices": [
     {
-     "label": "Mei",
+     "label": "Leo",
      "persona": {
-      "id": "mei",
-      "name": "Mei",
-      "who": "the project manager",
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
       "kind": "human",
-      "role": "project manager",
-      "level": "reads every week",
-      "goal": "Know whether the next date will be met, and what could stop it.",
-      "constraints": "Plans several projects that depend on each other."
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
      }
     },
     {
-     "label": "Imani",
+     "label": "Sam",
      "persona": {
-      "id": "imani",
-      "name": "Imani",
-      "who": "the project’s sponsor",
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
       "kind": "human",
-      "role": "sponsor",
-      "level": "reads twice a year",
-      "goal": "Decide whether to keep funding the work, and explain why.",
-      "constraints": "Has ten minutes. Must be able to tell others what the money changed."
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
      }
     },
     {
-     "label": "Victor",
+     "label": "Relay",
      "persona": {
-      "id": "victor",
-      "name": "Victor",
-      "who": "the team’s line manager",
-      "kind": "human",
-      "role": "line manager",
-      "level": "reads every month",
-      "goal": "Keep the team healthy, and find help where it is missing.",
-      "constraints": "Looks after people on several projects. Doesn’t use the tool."
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
      }
     }
    ],
    "answer": 0,
-   "explanation": "It fits Mei's needs. A sponsor can’t tell what difference the release makes. It doesn’t show who is overloaded.",
+   "explanation": "It fits Leo's needs. None of the exact details, such as what the summary contains, that Sam would look for. The summary command asks questions, and Relay can't answer them.",
    "review": true,
-   "pool": "stakeholders",
-   "moral": "A plan is for the person who has to keep it.",
+   "pool": "community",
+   "moral": "Plain steps welcome the people who need help most.",
    "maxAttempts": 1
   },
   {
@@ -10186,155 +10380,155 @@ window.UDXFABLES_BANK = {
     "stages": 1,
     "agent": 1
    },
-   "concept": "stakeholders",
+   "concept": "accessibility",
    "capstone": false,
    "date": "2027-04-20",
    "level": 2,
    "serial": 149,
    "kind": "better",
-   "source": "st-neighbors",
+   "source": "status-words",
    "label": "Pick one",
    "persona": {
-    "id": "tomas",
-    "name": "Tomas",
-    "who": "a developer on a neighboring team",
+    "id": "noor",
+    "name": "Noor",
+    "who": "a data analyst who uses a screen reader",
     "kind": "human",
-    "role": "internal community",
-    "level": "builds on it daily",
-    "goal": "Keep their own software working as this one changes.",
-    "constraints": "Finds out about changes when something breaks, unless told."
+    "role": "user",
+    "level": "weekly user",
+    "goal": "Check this week’s results before the team meeting.",
+    "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
    },
-   "stage": "upgrade",
-   "artifactKind": "Message to other teams",
-   "situation": "Two messages to the teams that build on tracealign.",
-   "prompt": "Which version works better for Tomas?",
+   "stage": "daily-use",
+   "artifactKind": "Status page",
+   "situation": "Two ways to show which steps finished.",
+   "prompt": "Which version works better for Noor?",
    "choices": [
     {
      "label": "Version A",
-     "text": "Exciting changes are coming to our internals!",
+     "text": "ingest ●   clean ●   fit ●   (green is done, red is failed)",
      "version": 0
     },
     {
      "label": "Version B",
-     "text": "On July 1 load() needs a second argument. Until then both forms work.",
+     "text": "ingest: done   clean: done   fit: FAILED",
      "version": 1
     }
    ],
    "answer": 1,
-   "explanation": "Tomas needs what changes for other teams. Version A: It doesn’t say what the other teams will have to do.",
+   "explanation": "Noor needs meaning in words, not color, symbols or layout. Version A: The answer is only in the colors of the dots.",
    "review": true,
-   "pool": "stakeholders",
-   "moral": "Tell your neighbors before you move the fence.",
+   "pool": "accessibility",
+   "moral": "Color can help; it can’t be the only one talking.",
    "maxAttempts": 1
   },
   {
    "id": "ux-d-0150",
-   "difficulty": 3.3,
+   "difficulty": 3.2,
    "difficultyInputs": {
     "level": 3,
     "personas": 1,
     "problems": 1,
     "stages": 1,
-    "agent": 1
+    "agent": 0
    },
-   "concept": "stakeholders",
+   "concept": "transitions",
    "capstone": false,
    "date": "2027-04-21",
    "level": 3,
    "serial": 150,
    "kind": "failure",
-   "source": "st-launch",
+   "source": "plugin-check",
    "label": "Tap it",
    "persona": {
-    "id": "grace",
-    "name": "Grace",
-    "who": "a teacher who found the project online",
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
     "kind": "human",
-    "role": "external community",
-    "level": "new to it",
-    "goal": "See whether the class could use it, and lend a hand.",
-    "constraints": "Outside the field and the organization. Knows nobody on the team."
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
    },
-   "stage": "discover",
-   "artifactKind": "Announcement",
-   "prompt": "Tap the part that lets Grace down.",
+   "stage": "upgrade",
+   "artifactKind": "Command output",
+   "prompt": "Tap the part that lets Ana down.",
    "choices": [
     {
-     "label": "tidyrun 3 is here"
+     "label": "$ datapack plugins check"
     },
     {
-     "label": "It leverages a paradigm-shifting substrate."
+     "label": "spectra 1.2: ABI mismatch"
     },
     {
-     "label": "Colleagues: adjust your pipelines as appropriate."
+     "label": "plot 0.9: hook signature differs"
     },
     {
-     "label": "A follow-up release comes after the summer, or so."
+     "label": "Disable both and continue? [Y/n]"
     },
     {
-     "label": "Next steps from leadership would be appreciated."
+     "label": "maps 3.0: ok"
     }
    ],
    "answer": 1,
-   "explanation": "Grace needs what it is, in everyday words. Someone from outside the field can’t tell what it does. The part “Colleagues: adjust your pipelines as appropriate.” doesn't trouble Grace, though it would let Tomas down.",
-   "review": true,
-   "pool": "stakeholders",
-   "moral": "Announce it for the people who were not in the room.",
+   "explanation": "Ana needs plain words, with any jargon explained. “ABI mismatch” tells a newcomer nothing about what is wrong or which plugin version to get. The part “plot 0.9: hook signature differs” doesn't trouble Ana, though it would let Sam down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "A compatibility check should end with something to do.",
    "maxAttempts": 2
   },
   {
    "id": "ux-d-0151",
-   "difficulty": 4.3,
+   "difficulty": 4.2,
    "difficultyInputs": {
     "level": 4,
     "personas": 1,
     "problems": 1,
     "stages": 1,
-    "agent": 1
+    "agent": 0
    },
-   "concept": "stakeholders",
+   "concept": "community",
    "capstone": false,
    "date": "2027-04-22",
    "level": 4,
    "serial": 151,
    "kind": "failure",
-   "source": "st-funding",
+   "source": "list-digest",
    "label": "Tap it",
    "persona": {
-    "id": "victor",
-    "name": "Victor",
-    "who": "the team’s line manager",
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
     "kind": "human",
-    "role": "line manager",
-    "level": "reads every month",
-    "goal": "Keep the team healthy, and find help where it is missing.",
-    "constraints": "Looks after people on several projects. Doesn’t use the tool."
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
    },
-   "stage": "daily-use",
-   "artifactKind": "Funding update",
-   "prompt": "Tap the part that lets Victor down.",
+   "stage": "get-help",
+   "artifactKind": "Mailing list digest",
+   "prompt": "Tap the part that lets Ana down.",
    "choices": [
     {
-     "label": "tracealign: year two in review"
+     "label": "logsift users: this week on the list"
     },
     {
-     "label": "We would welcome your continued support in some form."
+     "label": "1. ABI bump lands in the spack recipe"
     },
     {
-     "label": "Risks: the normal ones for software."
+     "label": "2. How do I rerun last year’s fit? (Solved, thanks!)"
     },
     {
-     "label": "Staff: the plan needs about one more person’s effort, somehow."
+     "label": "3. Results of the poll: see the pie chart"
     },
     {
-     "label": "Outsiders can take part in the usual ways."
+     "label": "To leave the list, reply with the word STOP."
     }
    ],
-   "answer": 3,
-   "explanation": "Victor needs who has too much to do, and where help is missing. A line manager has to find that effort in someone’s week. The part “We would welcome your continued support in some form.” doesn't trouble Victor, though it would let Imani down.",
-   "review": true,
-   "pool": "stakeholders",
-   "moral": "End a request with the request.",
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained. A newcomer can't tell whether this is about them. The part “2. How do I rerun last year’s fit? (Solved, thanks!)” doesn't trouble Ana, though it would let Leo down.",
+   "review": false,
+   "pool": "community",
+   "moral": "“Solved, thanks!” solves it for one person.",
    "maxAttempts": 2
   },
   {
@@ -10402,11 +10596,1012 @@ window.UDXFABLES_BANK = {
     "stages": 1,
     "agent": 1
    },
-   "concept": "stakeholders",
+   "concept": "tradeoffs",
    "capstone": false,
    "date": "2027-04-24",
    "level": 6,
    "serial": 153,
+   "kind": "both",
+   "source": "tr-alert",
+   "label": "For both",
+   "personas": [
+    {
+     "id": "ana",
+     "name": "Ana",
+     "who": "a first-year grad student",
+     "kind": "human",
+     "role": "user",
+     "level": "first-timer",
+     "goal": "Get the tool running today for her advisor's project.",
+     "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+    },
+    {
+     "id": "noor",
+     "name": "Noor",
+     "who": "a data analyst who uses a screen reader",
+     "kind": "human",
+     "role": "user",
+     "level": "weekly user",
+     "goal": "Check this week’s results before the team meeting.",
+     "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+    }
+   ],
+   "stage": "daily-use",
+   "artifactKind": "Alert",
+   "situation": "Three ways to send an alert.",
+   "prompt": "Which version works for both Ana and Noor?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "{\"sensor\":14,\"code\":7}",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "Sensor 14 has no power (code 7). Check its plug, then press Resume.",
+     "version": 2
+    },
+    {
+     "label": "Version C",
+     "text": "[a red lamp blinks on the dashboard]",
+     "version": 0
+    }
+   ],
+   "answer": 1,
+   "explanation": "Version A lets Ana down: A newcomer can’t tell what happened. Version C lets Noor down: Only someone looking at the lamp, and able to see it, will know.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "An alert has to reach everyone it is for.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0154",
+   "parts": [
+    {
+     "id": "ux-d-0154a",
+     "kind": "failure",
+     "source": "ab-build",
+     "label": "Tap it",
+     "concept": "builders",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Build output",
+     "prompt": "Tap the part that lets Leo down.",
+     "choices": [
+      {
+       "label": "$ make check"
+      },
+      {
+       "label": "✓ ✓ ✗ ✓ ✓  (red means failed)"
+      },
+      {
+       "label": "Checks: lint, typecheck, then the unit suite."
+      },
+      {
+       "label": "To check one part only, do as you did last time."
+      }
+     ],
+     "answer": 3,
+     "explanation": "Leo needs a worked example. Someone back after months doesn’t remember last time. The part “✓ ✓ ✗ ✓ ✓  (red means failed)” doesn't trouble Leo, though it would let Forge and Relay down.",
+     "review": true,
+     "pool": "agent-builders",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0154b",
+     "kind": "failure",
+     "source": "ab-build",
+     "label": "Tap it",
+     "concept": "builders",
+     "persona": {
+      "id": "forge",
+      "name": "Forge",
+      "who": "an AI coding agent on the development team",
+      "kind": "agent",
+      "role": "developer",
+      "level": "daily contributor",
+      "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+      "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Build output",
+     "prompt": "Tap the part that lets Forge down.",
+     "choices": [
+      {
+       "label": "$ make check"
+      },
+      {
+       "label": "✓ ✓ ✗ ✓ ✓  (red means failed)"
+      },
+      {
+       "label": "Checks: lint, typecheck, then the unit suite."
+      },
+      {
+       "label": "To check one part only, do as you did last time."
+      }
+     ],
+     "answer": 1,
+     "explanation": "Forge needs meaning in words, not color, symbols or layout. Symbols and a color: an agent can’t tell from this which check failed. The part “Checks: lint, typecheck, then the unit suite.” doesn't trouble Forge, though it would let Ana down.",
+     "review": true,
+     "pool": "agent-builders",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0154c",
+     "kind": "gains",
+     "source": "ab-build#fix1",
+     "label": "Who gains",
+     "concept": "builders",
+     "stage": "daily-use",
+     "change": "A fix: Print “4 passed, 1 failed: lint” and exit with status 1.",
+     "prompt": "Who does this change help most?",
+     "choices": [
+      {
+       "label": "Leo",
+       "persona": {
+        "id": "leo",
+        "name": "Leo",
+        "who": "a lab scientist",
+        "kind": "human",
+        "role": "user",
+        "level": "occasional visitor",
+        "goal": "Rerun last spring's analysis on new data.",
+        "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+       }
+      },
+      {
+       "label": "Ana",
+       "persona": {
+        "id": "ana",
+        "name": "Ana",
+        "who": "a first-year grad student",
+        "kind": "human",
+        "role": "user",
+        "level": "first-timer",
+        "goal": "Get the tool running today for her advisor's project.",
+        "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+       }
+      },
+      {
+       "label": "Forge",
+       "persona": {
+        "id": "forge",
+        "name": "Forge",
+        "who": "an AI coding agent on the development team",
+        "kind": "agent",
+        "role": "developer",
+        "level": "daily contributor",
+        "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+        "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+       }
+      }
+     ],
+     "answer": 2,
+     "explanation": "Forge needs meaning in words, not color, symbols or layout. No one else here was missing that.",
+     "review": true,
+     "pool": "agent-builders",
+     "moral": "Say in words what happened, and say it in the exit status too.",
+     "maxAttempts": 1
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 1,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "builders",
+   "capstone": true,
+   "date": "2027-04-25",
+   "level": "capstone",
+   "serial": 154
+  },
+  {
+   "id": "ux-d-0155",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-04-26",
+   "level": 1,
+   "serial": 155,
+   "kind": "who",
+   "source": "removal-table",
+   "label": "Who",
+   "stage": "upgrade",
+   "artifactKind": "Upgrade guide",
+   "text": "Removed in 3.0         Since  Use instead\nfit_model(data, k: int) 2.4   fit(data, degree: int = 1) -> Fit\nread_raw(path: str)     2.6   load(path: str, strict: bool = True) -> Table\nCalls to a removed name exit with status 2 and name the replacement.",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Relay",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "It fits Relay's needs. Signatures and exit statuses mean nothing to a newcomer like Ana. No worked call for Leo to copy.",
+   "review": true,
+   "pool": "transitions",
+   "moral": "A precise table is a gift to some readers and a wall to others.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0156",
+   "difficulty": 2.2,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-04-27",
+   "level": 2,
+   "serial": 156,
+   "kind": "better",
+   "source": "contribute-story",
+   "label": "Pick one",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "contribute",
+   "artifactKind": "Contributing guide",
+   "situation": "Two ways to explain how to add a file format.",
+   "prompt": "Which version works better for Sam?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "We love new formats! Look at how the others are done, use your\njudgment, and we’ll work out the details together in review.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "Add formats/NAME.py with:\n    read(path: str) -> Table\n    can_read(path: str) -> bool\nRaise FormatError if the file is not recognized.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Sam needs exact details: types, defaults, return values. Version A: No names, types or return values to write against.",
+   "review": false,
+   "pool": "community",
+   "moral": "Contributors build against an interface, not an attitude.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0157",
+   "difficulty": 3.2,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-04-28",
+   "level": 3,
+   "serial": 157,
+   "kind": "failure",
+   "source": "retire-notice",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Deprecation notice",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "The report command is being retired. Its last release is 2.9, in June."
+    },
+    {
+     "label": "It is superseded by the declarative templating layer."
+    },
+    {
+     "label": "The new output has roughly the same fields."
+    },
+    {
+     "label": "Until June, report prints a decorative banner around the table."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. “Roughly” is no use to someone whose code reads those fields. The part “It is superseded by the declarative templating layer.” doesn't trouble Sam, though it would let Ana down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "Retiring something is a promise to say what comes next.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0158",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-04-29",
+   "level": 4,
+   "serial": 158,
+   "kind": "failure",
+   "source": "plot-editor",
+   "label": "Tap it",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Plot editor",
+   "prompt": "Tap the part that lets Leo down.",
+   "choices": [
+    {
+     "label": "Edit your plot"
+    },
+    {
+     "label": "To move a label, drag it with the mouse. There is no other way."
+    },
+    {
+     "label": "For the house style, set it up as you normally would."
+    },
+    {
+     "label": "The file format of a saved plot: see the code."
+    },
+    {
+     "label": "Saved plots are kept next to the data."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Leo needs a worked example. Someone who was last here in spring has no “normally”. One example would help. The part “To move a label, drag it with the mouse. There is no other way.” doesn't trouble Leo, though it would let Noor and Relay down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Not everyone holds a mouse.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0159",
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "builders",
+   "capstone": false,
+   "date": "2027-04-30",
+   "level": 5,
+   "serial": 159,
+   "kind": "both",
+   "source": "ab-b-both",
+   "label": "For both",
+   "personas": [
+    {
+     "id": "ana",
+     "name": "Ana",
+     "who": "a first-year grad student",
+     "kind": "human",
+     "role": "user",
+     "level": "first-timer",
+     "goal": "Get the tool running today for her advisor's project.",
+     "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+    },
+    {
+     "id": "forge",
+     "name": "Forge",
+     "who": "an AI coding agent on the development team",
+     "kind": "agent",
+     "role": "developer",
+     "level": "daily contributor",
+     "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+     "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+    }
+   ],
+   "stage": "daily-use",
+   "artifactKind": "Documentation",
+   "situation": "Three ways to document the run command.",
+   "prompt": "Which version works for both Ana and Forge?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "To run an analysis, give it your data file:\n    meshprep run data.csv\nIt writes the results next to the file.\nFor programs: run.schema.json lists every option, type and default.",
+     "version": 2
+    },
+    {
+     "label": "Version B",
+     "text": "run.schema.json\n  { \"input\": \"string\", \"threads\": \"integer (default 4)\", \"returns\": \"path\" }",
+     "version": 0
+    },
+    {
+     "label": "Version C",
+     "text": "To run an analysis, give it your data file:\n    meshprep run data.csv\nIt writes the results next to the file.",
+     "version": 1
+    }
+   ],
+   "answer": 0,
+   "explanation": "Version B lets Ana down: A schema alone is hard going for a newcomer. Version C lets Forge down: Nothing a program can read.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Write it for people, and publish it for programs.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0160",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-05-01",
+   "level": 6,
+   "serial": 160,
+   "kind": "better",
+   "source": "screen-empty",
+   "label": "Pick one",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "first-run",
+   "artifactKind": "Screen",
+   "situation": "Two versions of the first screen of a new project.",
+   "prompt": "Which version works better for Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "[ Projects ]\n\n   No projects yet.\n   [ Try the sample project ]",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "[ Projects ]\n\n   (nothing here)",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Relay needs a next step after an error. Version B: Nothing says what comes next.",
+   "review": true,
+   "pool": "screens",
+   "moral": "An empty screen is a chance to say what comes first.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0161",
+   "parts": [
+    {
+     "id": "ux-d-0161a",
+     "kind": "order",
+     "source": "order-problem",
+     "label": "Journey",
+     "concept": "journey",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     },
+     "stage": "discover",
+     "artifactKind": "Journey",
+     "situation": "Sam meets a problem in tidyrun and ends up fixing it.",
+     "prompt": "Tap the steps in the order they happen.",
+     "choices": [
+      {
+       "label": "Opens a pull request that refers to the report"
+      },
+      {
+       "label": "Sees a wrong result"
+      },
+      {
+       "label": "Reports it with that file"
+      },
+      {
+       "label": "Finds the smallest file that shows it"
+      }
+     ],
+     "answer": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "explanation": "Each step needs the one before it: Sees a wrong result; then Finds the smallest file that shows it; then Reports it with that file; then Opens a pull request that refers to the report.",
+     "review": false,
+     "pool": "journey",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0161b",
+     "kind": "now",
+     "source": "now-which-release",
+     "label": "What now",
+     "concept": "journey",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     },
+     "stage": "get-help",
+     "artifactKind": "Situation",
+     "situation": "A user reports that merge drops columns. Sam cannot repeat it and suspects it depends on what they have installed.",
+     "prompt": "What would help Sam most right now?",
+     "choices": [
+      {
+       "label": "A list of which releases have the problem"
+      },
+      {
+       "label": "A friendlier report form"
+      },
+      {
+       "label": "A sample report"
+      },
+      {
+       "label": "A quicker way to install"
+      }
+     ],
+     "answer": 0,
+     "explanation": "Sam needs which version does what. Without knowing which release does what, Sam is guessing.",
+     "review": false,
+     "pool": "journey",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0161c",
+     "kind": "now",
+     "source": "now-first-hour",
+     "label": "What now",
+     "concept": "journey",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     },
+     "stage": "first-run",
+     "artifactKind": "Situation",
+     "situation": "Ana has installed tidyrun and has an hour before class. She wants to know whether it will work for her at all.",
+     "prompt": "What would help Ana most right now?",
+     "choices": [
+      {
+       "label": "A chapter on how the file format works"
+      },
+      {
+       "label": "A command that runs on sample data and shows a result"
+      },
+      {
+       "label": "A way to run without any questions"
+      },
+      {
+       "label": "A note on which version added which command"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Ana needs a quick first success. One working result now would tell her; everything else can wait.",
+     "review": false,
+     "pool": "journey",
+     "moral": "Every fix began as someone’s confusion.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.3,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 1,
+    "problems": 3,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "journey",
+   "capstone": true,
+   "date": "2027-05-02",
+   "level": "capstone",
+   "serial": 161
+  },
+  {
+   "id": "ux-d-0162",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-05-03",
+   "level": 1,
+   "serial": 162,
+   "kind": "who",
+   "source": "key-table",
+   "label": "Who",
+   "stage": "daily-use",
+   "artifactKind": "Keyboard reference",
+   "text": "Key   Action          Argument            Default  Since\nS     skip_row        row: int            current  2.1\nP     plot            style: str          \"line\"   2.0\nG     goto            row: int            1        2.4\n(38 more keys on this page. Any error is reported with its cause.)",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "It fits Sam's needs. Arguments and types are jargon to Ana. Forty-one keys at once is too much for Leo, who needs two of them.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "A dense reference is a good tool in the right hands.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0163",
+   "difficulty": 2.2,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-05-04",
+   "level": 2,
+   "serial": 163,
+   "kind": "better",
+   "source": "upgrade-order",
+   "label": "Pick one",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Release note",
+   "situation": "The top of a release announcement, written two ways.",
+   "prompt": "Which version works better for Ana?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "gridmerge 3.0 has a new logo, a faster parser and a tidier website!\nMany thanks to everyone who helped.\n[...]\nOld project files must be converted before you open them.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "Before you open old projects in gridmerge 3.0, convert them:\n    gridmerge convert-old my-project\nAlso new: a faster parser.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs the most important thing first. Version A: The one thing every user must do comes last, after the celebration.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "Put what breaks before what shines.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0164",
+   "difficulty": 3.2,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-05-05",
+   "level": 3,
+   "serial": 164,
+   "kind": "failure",
+   "source": "forum-answer",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "get-help",
+   "artifactKind": "Forum answer",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "Question: merge drops my last column. What can I do?"
+    },
+    {
+     "label": "Answer: rebuild from HEAD with the trailing-delim patch."
+    },
+    {
+     "label": "Or use the option that changes how columns are read."
+    },
+    {
+     "label": "Then press OK in the window that asks if it is fixed."
+    },
+    {
+     "label": "The fix reached everyone in release 2.7."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. The asker gets jargon and nothing to type. The part “Or use the option that changes how columns are read.” doesn't trouble Ana, though it would let Sam down.",
+   "review": false,
+   "pool": "community",
+   "moral": "An answer is written for the person who asked, and everyone after.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0165",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-05-06",
+   "level": 4,
+   "serial": 165,
+   "kind": "failure",
+   "source": "first-form",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "first-run",
+   "artifactKind": "Sign-up form",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "Create your logsift project"
+    },
+    {
+     "label": "Fill in all 31 labeled fields, required or not, before the first run."
+    },
+    {
+     "label": "To copy an earlier project, follow the same steps as for that one."
+    },
+    {
+     "label": "A program that creates a project gets a styled web page as its answer."
+    },
+    {
+     "label": "You can rename the project at any time."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs a few choices at a time. Thirty-one questions at once, when two would be enough to start. The part “To copy an earlier project, follow the same steps as for that one.” doesn't trouble Ana, though it would let Leo down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Every field is a reason to stop.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0166",
+   "difficulty": 5.2,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "journey",
+   "capstone": false,
+   "date": "2027-05-07",
+   "level": 5,
+   "serial": 166,
+   "kind": "order",
+   "source": "order-contribute",
+   "label": "Journey",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "discover",
+   "artifactKind": "Journey",
+   "situation": "From newcomer to contributor.",
+   "prompt": "Tap the steps in the order they happen.",
+   "choices": [
+    {
+     "label": "Is thanked in the release notes for that correction"
+    },
+    {
+     "label": "Answers a newcomer’s question"
+    },
+    {
+     "label": "Corrects the page that confused them both"
+    },
+    {
+     "label": "Uses it every week and knows her way around"
+    }
+   ],
+   "answer": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "explanation": "Each step needs the one before it: Uses it every week and knows her way around; then Answers a newcomer’s question; then Corrects the page that confused them both; then Is thanked in the release notes for that correction.",
+   "review": false,
+   "pool": "journey",
+   "moral": "Contributors are grown from users.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0167",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": false,
+   "date": "2027-05-08",
+   "level": 6,
+   "serial": 167,
    "kind": "gains",
    "source": "st-c-dates",
    "label": "Who gains",
@@ -10459,1189 +11654,6 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "stakeholders",
    "moral": "Every reader of a report wants a different line of it.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0154",
-   "parts": [
-    {
-     "id": "ux-d-0154a",
-     "kind": "failure",
-     "source": "st-status",
-     "label": "Tap it",
-     "concept": "stakeholders",
-     "persona": {
-      "id": "imani",
-      "name": "Imani",
-      "who": "the project’s sponsor",
-      "kind": "human",
-      "role": "sponsor",
-      "level": "reads twice a year",
-      "goal": "Decide whether to keep funding the work, and explain why.",
-      "constraints": "Has ten minutes. Must be able to tell others what the money changed."
-     },
-     "stage": "daily-use",
-     "artifactKind": "Status report",
-     "prompt": "Tap the part that lets Imani down.",
-     "choices": [
-      {
-       "label": "meshprep: status for March"
-      },
-      {
-       "label": "Impact: the usual good things."
-      },
-      {
-       "label": "Team: everyone is as busy as ever."
-      },
-      {
-       "label": "Schedule: we are getting there."
-      },
-      {
-       "label": "Interfaces: some things other teams use have moved."
-      }
-     ],
-     "answer": 1,
-     "explanation": "Imani needs what the work changed, and for whom. A sponsor has to be able to say what the money changed, and for whom. The part “Team: everyone is as busy as ever.” doesn't trouble Imani, though it would let Victor down.",
-     "review": true,
-     "pool": "stakeholders",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0154b",
-     "kind": "failure",
-     "source": "st-status",
-     "label": "Tap it",
-     "concept": "stakeholders",
-     "persona": {
-      "id": "victor",
-      "name": "Victor",
-      "who": "the team’s line manager",
-      "kind": "human",
-      "role": "line manager",
-      "level": "reads every month",
-      "goal": "Keep the team healthy, and find help where it is missing.",
-      "constraints": "Looks after people on several projects. Doesn’t use the tool."
-     },
-     "stage": "daily-use",
-     "artifactKind": "Status report",
-     "prompt": "Tap the part that lets Victor down.",
-     "choices": [
-      {
-       "label": "meshprep: status for March"
-      },
-      {
-       "label": "Impact: the usual good things."
-      },
-      {
-       "label": "Team: everyone is as busy as ever."
-      },
-      {
-       "label": "Schedule: we are getting there."
-      },
-      {
-       "label": "Interfaces: some things other teams use have moved."
-      }
-     ],
-     "answer": 2,
-     "explanation": "Victor needs who has too much to do, and where help is missing. A line manager needs to see who has too much to do, and where help is missing. The part “Impact: the usual good things.” doesn't trouble Victor, though it would let Imani down.",
-     "review": true,
-     "pool": "stakeholders",
-     "maxAttempts": 2
-    },
-    {
-     "id": "ux-d-0154c",
-     "kind": "gains",
-     "source": "st-status#fix4",
-     "label": "Who gains",
-     "concept": "stakeholders",
-     "stage": "daily-use",
-     "change": "A fix: List it: “load() moved to the reader package; the old name works until June.”",
-     "prompt": "Who does this change help most?",
-     "choices": [
-      {
-       "label": "Mei",
-       "persona": {
-        "id": "mei",
-        "name": "Mei",
-        "who": "the project manager",
-        "kind": "human",
-        "role": "project manager",
-        "level": "reads every week",
-        "goal": "Know whether the next date will be met, and what could stop it.",
-        "constraints": "Plans several projects that depend on each other."
-       }
-      },
-      {
-       "label": "Tomas",
-       "persona": {
-        "id": "tomas",
-        "name": "Tomas",
-        "who": "a developer on a neighboring team",
-        "kind": "human",
-        "role": "internal community",
-        "level": "builds on it daily",
-        "goal": "Keep their own software working as this one changes.",
-        "constraints": "Finds out about changes when something breaks, unless told."
-       }
-      },
-      {
-       "label": "Grace",
-       "persona": {
-        "id": "grace",
-        "name": "Grace",
-        "who": "a teacher who found the project online",
-        "kind": "human",
-        "role": "external community",
-        "level": "new to it",
-        "goal": "See whether the class could use it, and lend a hand.",
-        "constraints": "Outside the field and the organization. Knows nobody on the team."
-       }
-      }
-     ],
-     "answer": 1,
-     "explanation": "Tomas needs what changes for other teams. No one else here was missing that.",
-     "review": true,
-     "pool": "stakeholders",
-     "moral": "A status report has several readers; give each a line.",
-     "maxAttempts": 1
-    }
-   ],
-   "difficulty": 8.4,
-   "difficultyInputs": {
-    "level": 8,
-    "personas": 1,
-    "problems": 3,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "stakeholders",
-   "capstone": true,
-   "date": "2027-04-25",
-   "level": "capstone",
-   "serial": 154
-  },
-  {
-   "id": "ux-d-0155",
-   "difficulty": 1.3,
-   "difficultyInputs": {
-    "level": 1,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "tradeoffs",
-   "capstone": false,
-   "date": "2027-04-26",
-   "level": 1,
-   "serial": 155,
-   "kind": "loses",
-   "source": "tr-docs",
-   "label": "Who loses",
-   "stage": "daily-use",
-   "artifactKind": "Documentation",
-   "version": 1,
-   "situation": "Three ways to document replay.",
-   "text": "Try it:\n    cellcount replay run-2026-03-14",
-   "prompt": "Suppose this version is chosen. Who loses out?",
-   "choices": [
-    {
-     "label": "Ana",
-     "persona": {
-      "id": "ana",
-      "name": "Ana",
-      "who": "a first-year grad student",
-      "kind": "human",
-      "role": "user",
-      "level": "first-timer",
-      "goal": "Get the tool running today for her advisor's project.",
-      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-     }
-    },
-    {
-     "label": "Leo",
-     "persona": {
-      "id": "leo",
-      "name": "Leo",
-      "who": "a lab scientist",
-      "kind": "human",
-      "role": "user",
-      "level": "occasional visitor",
-      "goal": "Rerun last spring's analysis on new data.",
-      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-     }
-    },
-    {
-     "label": "Sam",
-     "persona": {
-      "id": "sam",
-      "name": "Sam",
-      "who": "a research software engineer",
-      "kind": "human",
-      "role": "developer",
-      "level": "daily power user",
-      "goal": "Add support for a new file format to the tool.",
-      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-     }
-    }
-   ],
-   "answer": 2,
-   "explanation": "Sam needs exact details: types, defaults, return values. No types, defaults or return value. The others get what they need from it.",
-   "review": true,
-   "pool": "tradeoffs",
-   "moral": "One example and one signature: room for both.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0156",
-   "difficulty": 2.3,
-   "difficultyInputs": {
-    "level": 2,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "tradeoffs",
-   "capstone": false,
-   "date": "2027-04-27",
-   "level": 2,
-   "serial": 156,
-   "kind": "both",
-   "source": "tr-rename",
-   "label": "For both",
-   "personas": [
-    {
-     "id": "leo",
-     "name": "Leo",
-     "who": "a lab scientist",
-     "kind": "human",
-     "role": "user",
-     "level": "occasional visitor",
-     "goal": "Rerun last spring's analysis on new data.",
-     "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-    },
-    {
-     "id": "sam",
-     "name": "Sam",
-     "who": "a research software engineer",
-     "kind": "human",
-     "role": "developer",
-     "level": "daily power user",
-     "goal": "Add support for a new file format to the tool.",
-     "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-    }
-   ],
-   "stage": "upgrade",
-   "artifactKind": "Release note",
-   "situation": "Three ways to rename an option.",
-   "prompt": "Which version works for both Leo and Sam?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "Since 3.0, --out FILE replaces --output. The old name works until 4.0.",
-     "version": 2
-    },
-    {
-     "label": "Version B",
-     "text": "--output is now --out. The old name stops working today.",
-     "version": 0
-    },
-    {
-     "label": "Version C",
-     "text": "--output stays. We will not say what --out is for.",
-     "version": 1
-    }
-   ],
-   "answer": 0,
-   "explanation": "Version B lets Leo and Sam down: Everything that uses the old name breaks today. Version C lets Sam down: A developer can’t tell what the new option does.",
-   "review": true,
-   "pool": "tradeoffs",
-   "moral": "Move forward and leave a bridge.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0157",
-   "difficulty": 3.3,
-   "difficultyInputs": {
-    "level": 3,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "tradeoffs",
-   "capstone": false,
-   "date": "2027-04-28",
-   "level": 3,
-   "serial": 157,
-   "kind": "loses",
-   "source": "tr-install",
-   "label": "Who loses",
-   "stage": "install",
-   "artifactKind": "Install steps",
-   "version": 1,
-   "situation": "Three install sections.",
-   "text": "Just run the magic installer! It picks everything for you.",
-   "prompt": "Suppose this version is chosen. Who loses out?",
-   "choices": [
-    {
-     "label": "Sam",
-     "persona": {
-      "id": "sam",
-      "name": "Sam",
-      "who": "a research software engineer",
-      "kind": "human",
-      "role": "developer",
-      "level": "daily power user",
-      "goal": "Add support for a new file format to the tool.",
-      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-     }
-    },
-    {
-     "label": "Ana",
-     "persona": {
-      "id": "ana",
-      "name": "Ana",
-      "who": "a first-year grad student",
-      "kind": "human",
-      "role": "user",
-      "level": "first-timer",
-      "goal": "Get the tool running today for her advisor's project.",
-      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-     }
-    },
-    {
-     "label": "Leo",
-     "persona": {
-      "id": "leo",
-      "name": "Leo",
-      "who": "a lab scientist",
-      "kind": "human",
-      "role": "user",
-      "level": "occasional visitor",
-      "goal": "Rerun last spring's analysis on new data.",
-      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-     }
-    }
-   ],
-   "answer": 0,
-   "explanation": "Sam needs which version does what. It doesn’t say which versions it installs. The others get what they need from it.",
-   "review": true,
-   "pool": "tradeoffs",
-   "moral": "Lead with the common case; link the rest.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0158",
-   "difficulty": 4.3,
-   "difficultyInputs": {
-    "level": 4,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "tradeoffs",
-   "capstone": false,
-   "date": "2027-04-29",
-   "level": 4,
-   "serial": 158,
-   "kind": "both",
-   "source": "tr-error",
-   "label": "For both",
-   "personas": [
-    {
-     "id": "ana",
-     "name": "Ana",
-     "who": "a first-year grad student",
-     "kind": "human",
-     "role": "user",
-     "level": "first-timer",
-     "goal": "Get the tool running today for her advisor's project.",
-     "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-    },
-    {
-     "id": "sam",
-     "name": "Sam",
-     "who": "a research software engineer",
-     "kind": "human",
-     "role": "developer",
-     "level": "daily power user",
-     "goal": "Add support for a new file format to the tool.",
-     "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-    }
-   ],
-   "stage": "daily-use",
-   "artifactKind": "Error message",
-   "situation": "Three ways specfit could report a bad file.",
-   "prompt": "Which version works for both Ana and Sam?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "Line 14 of samples.csv has 5 values; the first line names 6.\nAdd the missing value, then run this again. (Error 17)",
-     "version": 2
-    },
-    {
-     "label": "Version B",
-     "text": "Error 17: header arity 6 != row arity 5 (parser.c:212)",
-     "version": 0
-    },
-    {
-     "label": "Version C",
-     "text": "Oops! Something is off with your file. Please fix it and try again.",
-     "version": 1
-    }
-   ],
-   "answer": 0,
-   "explanation": "Version B lets Ana down: A newcomer can’t tell what is wrong with the file. Version C lets Sam down: It names no cause.",
-   "review": true,
-   "pool": "tradeoffs",
-   "moral": "Plain and exact can share a line.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0159",
-   "difficulty": 5.3,
-   "difficultyInputs": {
-    "level": 5,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "tradeoffs",
-   "capstone": false,
-   "date": "2027-04-30",
-   "level": 5,
-   "serial": 159,
-   "kind": "loses",
-   "source": "tr-alert",
-   "label": "Who loses",
-   "stage": "daily-use",
-   "artifactKind": "Alert",
-   "version": 1,
-   "situation": "Three ways to send an alert.",
-   "text": "{\"sensor\":14,\"code\":7}",
-   "prompt": "Suppose this version is chosen. Who loses out?",
-   "choices": [
-    {
-     "label": "Noor",
-     "persona": {
-      "id": "noor",
-      "name": "Noor",
-      "who": "a data analyst who uses a screen reader",
-      "kind": "human",
-      "role": "user",
-      "level": "weekly user",
-      "goal": "Check this week’s results before the team meeting.",
-      "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
-     }
-    },
-    {
-     "label": "Ana",
-     "persona": {
-      "id": "ana",
-      "name": "Ana",
-      "who": "a first-year grad student",
-      "kind": "human",
-      "role": "user",
-      "level": "first-timer",
-      "goal": "Get the tool running today for her advisor's project.",
-      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-     }
-    },
-    {
-     "label": "Sam",
-     "persona": {
-      "id": "sam",
-      "name": "Sam",
-      "who": "a research software engineer",
-      "kind": "human",
-      "role": "developer",
-      "level": "daily power user",
-      "goal": "Add support for a new file format to the tool.",
-      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-     }
-    }
-   ],
-   "answer": 1,
-   "explanation": "Ana needs plain words, with any jargon explained. A newcomer can’t tell what happened. The others get what they need from it.",
-   "review": true,
-   "pool": "tradeoffs",
-   "moral": "An alert has to reach everyone it is for.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0160",
-   "difficulty": 6.3,
-   "difficultyInputs": {
-    "level": 6,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "tradeoffs",
-   "capstone": false,
-   "date": "2027-05-01",
-   "level": 6,
-   "serial": 160,
-   "kind": "both",
-   "source": "tr-confirm",
-   "label": "For both",
-   "personas": [
-    {
-     "id": "ana",
-     "name": "Ana",
-     "who": "a first-year grad student",
-     "kind": "human",
-     "role": "user",
-     "level": "first-timer",
-     "goal": "Get the tool running today for her advisor's project.",
-     "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-    },
-    {
-     "id": "relay",
-     "name": "Relay",
-     "who": "an AI coding agent working for a user",
-     "kind": "agent",
-     "role": "user",
-     "level": "daily power user",
-     "goal": "Run the tool for its user and report what happened.",
-     "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-    }
-   ],
-   "stage": "daily-use",
-   "artifactKind": "Command output",
-   "situation": "Three ways meshprep could delete old results.",
-   "prompt": "Which version works for both Ana and Relay?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "$ meshprep clean\nReally delete 52 files? Type the project name: ",
-     "version": 0
-    },
-    {
-     "label": "Version B",
-     "text": "$ meshprep clean\n(done)",
-     "version": 1
-    },
-    {
-     "label": "Version C",
-     "text": "$ meshprep clean\nMoved 52 old results to trash/. To bring them back: meshprep restore",
-     "version": 2
-    }
-   ],
-   "answer": 2,
-   "explanation": "Version A lets Relay down: An agent can’t answer, so it can’t clean up. Version B lets Ana and Relay down: It doesn’t say first what was deleted. Nothing says how to get the files back.",
-   "review": true,
-   "pool": "tradeoffs",
-   "moral": "Guard the person without locking out the program.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0161",
-   "parts": [
-    {
-     "id": "ux-d-0161a",
-     "kind": "both",
-     "source": "tr-output",
-     "label": "For both",
-     "concept": "tradeoffs",
-     "personas": [
-      {
-       "id": "ana",
-       "name": "Ana",
-       "who": "a first-year grad student",
-       "kind": "human",
-       "role": "user",
-       "level": "first-timer",
-       "goal": "Get the tool running today for her advisor's project.",
-       "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-      },
-      {
-       "id": "relay",
-       "name": "Relay",
-       "who": "an AI coding agent working for a user",
-       "kind": "agent",
-       "role": "user",
-       "level": "daily power user",
-       "goal": "Run the tool for its user and report what happened.",
-       "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-      }
-     ],
-     "stage": "daily-use",
-     "artifactKind": "Command output",
-     "situation": "Three ways logsift could end a run.",
-     "prompt": "Which version works for both Ana and Relay?",
-     "choices": [
-      {
-       "label": "Version A",
-       "text": "{\"rows\":1204,\"skipped\":3,\"status\":3}",
-       "version": 0
-      },
-      {
-       "label": "Version B",
-       "text": "3 of 1,204 rows were skipped: they have no date. See skipped.csv.\n(For programs: --json. Exit status 3.)",
-       "version": 2
-      },
-      {
-       "label": "Version C",
-       "text": "All done! A few rows were skipped, no worries 🙂",
-       "version": 1
-      }
-     ],
-     "answer": 1,
-     "explanation": "Version A lets Ana down: Raw JSON is hard going for a newcomer. Version C lets Relay down: A program can’t get the count from this.",
-     "review": true,
-     "pool": "tradeoffs",
-     "maxAttempts": 1
-    },
-    {
-     "id": "ux-d-0161b",
-     "kind": "loses",
-     "source": "tr-output",
-     "label": "Who loses",
-     "concept": "tradeoffs",
-     "stage": "daily-use",
-     "artifactKind": "Command output",
-     "version": 0,
-     "situation": "Three ways logsift could end a run.",
-     "text": "{\"rows\":1204,\"skipped\":3,\"status\":3}",
-     "prompt": "Suppose this version is chosen. Who loses out?",
-     "choices": [
-      {
-       "label": "Ana",
-       "persona": {
-        "id": "ana",
-        "name": "Ana",
-        "who": "a first-year grad student",
-        "kind": "human",
-        "role": "user",
-        "level": "first-timer",
-        "goal": "Get the tool running today for her advisor's project.",
-        "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-       }
-      },
-      {
-       "label": "Sam",
-       "persona": {
-        "id": "sam",
-        "name": "Sam",
-        "who": "a research software engineer",
-        "kind": "human",
-        "role": "developer",
-        "level": "daily power user",
-        "goal": "Add support for a new file format to the tool.",
-        "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-       }
-      },
-      {
-       "label": "Relay",
-       "persona": {
-        "id": "relay",
-        "name": "Relay",
-        "who": "an AI coding agent working for a user",
-        "kind": "agent",
-        "role": "user",
-        "level": "daily power user",
-        "goal": "Run the tool for its user and report what happened.",
-        "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-       }
-      }
-     ],
-     "answer": 0,
-     "explanation": "Ana needs plain words, with any jargon explained. Raw JSON is hard going for a newcomer. The others get what they need from it.",
-     "review": true,
-     "pool": "tradeoffs",
-     "maxAttempts": 1
-    },
-    {
-     "id": "ux-d-0161c",
-     "kind": "both",
-     "source": "tr-output",
-     "label": "For both",
-     "concept": "tradeoffs",
-     "personas": [
-      {
-       "id": "leo",
-       "name": "Leo",
-       "who": "a lab scientist",
-       "kind": "human",
-       "role": "user",
-       "level": "occasional visitor",
-       "goal": "Rerun last spring's analysis on new data.",
-       "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-      },
-      {
-       "id": "sam",
-       "name": "Sam",
-       "who": "a research software engineer",
-       "kind": "human",
-       "role": "developer",
-       "level": "daily power user",
-       "goal": "Add support for a new file format to the tool.",
-       "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-      }
-     ],
-     "stage": "daily-use",
-     "artifactKind": "Command output",
-     "situation": "Three ways logsift could end a run.",
-     "prompt": "Which version works for both Leo and Sam?",
-     "choices": [
-      {
-       "label": "Version A",
-       "text": "{\"rows\":1204,\"skipped\":3,\"status\":3}",
-       "version": 0
-      },
-      {
-       "label": "Version B",
-       "text": "All done! A few rows were skipped, no worries 🙂",
-       "version": 1
-      },
-      {
-       "label": "Version C",
-       "text": "3 of 1,204 rows were skipped: they have no date. See skipped.csv.\n(For programs: --json. Exit status 3.)",
-       "version": 2
-      }
-     ],
-     "answer": 2,
-     "explanation": "Version A lets Leo down: Nothing is said first, in words. Version B lets Sam down: It doesn’t say why rows were skipped.",
-     "review": true,
-     "pool": "tradeoffs",
-     "moral": "Say it for people, and offer it for programs.",
-     "maxAttempts": 1
-    }
-   ],
-   "difficulty": 8.4,
-   "difficultyInputs": {
-    "level": 8,
-    "personas": 1,
-    "problems": 3,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "tradeoffs",
-   "capstone": true,
-   "date": "2027-05-02",
-   "level": "capstone",
-   "serial": 161
-  },
-  {
-   "id": "ux-d-0162",
-   "difficulty": 1.3,
-   "difficultyInputs": {
-    "level": 1,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "tradeoffs",
-   "capstone": false,
-   "date": "2027-05-03",
-   "level": 1,
-   "serial": 162,
-   "kind": "loses",
-   "source": "tr-confirm",
-   "label": "Who loses",
-   "stage": "daily-use",
-   "artifactKind": "Command output",
-   "version": 0,
-   "situation": "Three ways tracealign could delete old results.",
-   "text": "$ tracealign clean\nReally delete 52 files? Type the project name: ",
-   "prompt": "Suppose this version is chosen. Who loses out?",
-   "choices": [
-    {
-     "label": "Relay",
-     "persona": {
-      "id": "relay",
-      "name": "Relay",
-      "who": "an AI coding agent working for a user",
-      "kind": "agent",
-      "role": "user",
-      "level": "daily power user",
-      "goal": "Run the tool for its user and report what happened.",
-      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
-     }
-    },
-    {
-     "label": "Leo",
-     "persona": {
-      "id": "leo",
-      "name": "Leo",
-      "who": "a lab scientist",
-      "kind": "human",
-      "role": "user",
-      "level": "occasional visitor",
-      "goal": "Rerun last spring's analysis on new data.",
-      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-     }
-    },
-    {
-     "label": "Ana",
-     "persona": {
-      "id": "ana",
-      "name": "Ana",
-      "who": "a first-year grad student",
-      "kind": "human",
-      "role": "user",
-      "level": "first-timer",
-      "goal": "Get the tool running today for her advisor's project.",
-      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-     }
-    }
-   ],
-   "answer": 0,
-   "explanation": "Relay needs a way to run without answering questions. An agent can’t answer, so it can’t clean up. The others get what they need from it.",
-   "review": true,
-   "pool": "tradeoffs",
-   "moral": "Guard the person without locking out the program.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0163",
-   "difficulty": 2.3,
-   "difficultyInputs": {
-    "level": 2,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "tradeoffs",
-   "capstone": false,
-   "date": "2027-05-04",
-   "level": 2,
-   "serial": 163,
-   "kind": "both",
-   "source": "tr-install",
-   "label": "For both",
-   "personas": [
-    {
-     "id": "ana",
-     "name": "Ana",
-     "who": "a first-year grad student",
-     "kind": "human",
-     "role": "user",
-     "level": "first-timer",
-     "goal": "Get the tool running today for her advisor's project.",
-     "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-    },
-    {
-     "id": "sam",
-     "name": "Sam",
-     "who": "a research software engineer",
-     "kind": "human",
-     "role": "developer",
-     "level": "daily power user",
-     "goal": "Add support for a new file format to the tool.",
-     "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-    }
-   ],
-   "stage": "install",
-   "artifactKind": "Install steps",
-   "situation": "Three install sections.",
-   "prompt": "Which version works for both Ana and Sam?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "Just run the magic installer! It picks everything for you.",
-     "version": 1
-    },
-    {
-     "label": "Version B",
-     "text": "Needs Python 3.10 or later. Then:\n    pip install meshprep\nExact versions of every dependency: versions.txt",
-     "version": 2
-    },
-    {
-     "label": "Version C",
-     "text": "See the 40-page guide for your platform, compiler and library versions.",
-     "version": 0
-    }
-   ],
-   "answer": 1,
-   "explanation": "Version A lets Sam down: It doesn’t say which versions it installs. Version C lets Ana down: A newcomer is far from a first result.",
-   "review": true,
-   "pool": "tradeoffs",
-   "moral": "Lead with the common case; link the rest.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0164",
-   "difficulty": 3.3,
-   "difficultyInputs": {
-    "level": 3,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "tradeoffs",
-   "capstone": false,
-   "date": "2027-05-05",
-   "level": 3,
-   "serial": 164,
-   "kind": "loses",
-   "source": "tr-rename",
-   "label": "Who loses",
-   "stage": "upgrade",
-   "artifactKind": "Release note",
-   "version": 1,
-   "situation": "Three ways to rename an option.",
-   "text": "--output stays. We will not say what --out is for.",
-   "prompt": "Suppose this version is chosen. Who loses out?",
-   "choices": [
-    {
-     "label": "Leo",
-     "persona": {
-      "id": "leo",
-      "name": "Leo",
-      "who": "a lab scientist",
-      "kind": "human",
-      "role": "user",
-      "level": "occasional visitor",
-      "goal": "Rerun last spring's analysis on new data.",
-      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-     }
-    },
-    {
-     "label": "Sam",
-     "persona": {
-      "id": "sam",
-      "name": "Sam",
-      "who": "a research software engineer",
-      "kind": "human",
-      "role": "developer",
-      "level": "daily power user",
-      "goal": "Add support for a new file format to the tool.",
-      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-     }
-    },
-    {
-     "label": "Ana",
-     "persona": {
-      "id": "ana",
-      "name": "Ana",
-      "who": "a first-year grad student",
-      "kind": "human",
-      "role": "user",
-      "level": "first-timer",
-      "goal": "Get the tool running today for her advisor's project.",
-      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-     }
-    }
-   ],
-   "answer": 1,
-   "explanation": "Sam needs exact details: types, defaults, return values. A developer can’t tell what the new option does. The others get what they need from it.",
-   "review": true,
-   "pool": "tradeoffs",
-   "moral": "Move forward and leave a bridge.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0165",
-   "difficulty": 4.3,
-   "difficultyInputs": {
-    "level": 4,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "tradeoffs",
-   "capstone": false,
-   "date": "2027-05-06",
-   "level": 4,
-   "serial": 165,
-   "kind": "both",
-   "source": "tr-docs",
-   "label": "For both",
-   "personas": [
-    {
-     "id": "leo",
-     "name": "Leo",
-     "who": "a lab scientist",
-     "kind": "human",
-     "role": "user",
-     "level": "occasional visitor",
-     "goal": "Rerun last spring's analysis on new data.",
-     "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-    },
-    {
-     "id": "sam",
-     "name": "Sam",
-     "who": "a research software engineer",
-     "kind": "human",
-     "role": "developer",
-     "level": "daily power user",
-     "goal": "Add support for a new file format to the tool.",
-     "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-    }
-   ],
-   "stage": "daily-use",
-   "artifactKind": "Documentation",
-   "situation": "Three ways to document replay.",
-   "prompt": "Which version works for both Leo and Sam?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "Try it:\n    datapack replay run-2026-03-14\nreplay(run_id: str, data_dir: Path = \"./data\") -> Path",
-     "version": 2
-    },
-    {
-     "label": "Version B",
-     "text": "replay(run_id: str, data_dir: Path = \"./data\") -> Path",
-     "version": 0
-    },
-    {
-     "label": "Version C",
-     "text": "Try it:\n    datapack replay run-2026-03-14",
-     "version": 1
-    }
-   ],
-   "answer": 0,
-   "explanation": "Version B lets Leo down: No worked example to copy. Version C lets Sam down: No types, defaults or return value.",
-   "review": true,
-   "pool": "tradeoffs",
-   "moral": "One example and one signature: room for both.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0166",
-   "difficulty": 5.3,
-   "difficultyInputs": {
-    "level": 5,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "tradeoffs",
-   "capstone": false,
-   "date": "2027-05-07",
-   "level": 5,
-   "serial": 166,
-   "kind": "both",
-   "source": "tr-menu",
-   "label": "For both",
-   "personas": [
-    {
-     "id": "leo",
-     "name": "Leo",
-     "who": "a lab scientist",
-     "kind": "human",
-     "role": "user",
-     "level": "occasional visitor",
-     "goal": "Rerun last spring's analysis on new data.",
-     "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
-    },
-    {
-     "id": "sam",
-     "name": "Sam",
-     "who": "a research software engineer",
-     "kind": "human",
-     "role": "developer",
-     "level": "daily power user",
-     "goal": "Add support for a new file format to the tool.",
-     "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
-    }
-   ],
-   "stage": "daily-use",
-   "artifactKind": "Command-line help",
-   "situation": "Three versions of the main help text.",
-   "prompt": "Which version works for both Leo and Sam?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "All 64 commands, with every option, in one list:\n  audit, bin, cast, clean, convert, copy, ... (12 more screens)",
-     "version": 0
-    },
-    {
-     "label": "Version B",
-     "text": "open, fit, plot. (That’s all you need!)",
-     "version": 1
-    },
-    {
-     "label": "Version C",
-     "text": "Most used: open, fit, plot.\nAll 64, with types and defaults: tidyrun help --all",
-     "version": 2
-    }
-   ],
-   "answer": 2,
-   "explanation": "Version A lets Leo down: Sixty-four commands at once, for someone who needs one. Version B lets Sam down: The other 61 commands are nowhere to be found.",
-   "review": true,
-   "pool": "tradeoffs",
-   "moral": "Show a little, and keep the rest one step away.",
-   "maxAttempts": 1
-  },
-  {
-   "id": "ux-d-0167",
-   "difficulty": 6.3,
-   "difficultyInputs": {
-    "level": 6,
-    "personas": 1,
-    "problems": 1,
-    "stages": 1,
-    "agent": 1
-   },
-   "concept": "tradeoffs",
-   "capstone": false,
-   "date": "2027-05-08",
-   "level": 6,
-   "serial": 167,
-   "kind": "both",
-   "source": "tr-alert",
-   "label": "For both",
-   "personas": [
-    {
-     "id": "ana",
-     "name": "Ana",
-     "who": "a first-year grad student",
-     "kind": "human",
-     "role": "user",
-     "level": "first-timer",
-     "goal": "Get the tool running today for her advisor's project.",
-     "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
-    },
-    {
-     "id": "noor",
-     "name": "Noor",
-     "who": "a data analyst who uses a screen reader",
-     "kind": "human",
-     "role": "user",
-     "level": "weekly user",
-     "goal": "Check this week’s results before the team meeting.",
-     "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
-    }
-   ],
-   "stage": "daily-use",
-   "artifactKind": "Alert",
-   "situation": "Three ways to send an alert.",
-   "prompt": "Which version works for both Ana and Noor?",
-   "choices": [
-    {
-     "label": "Version A",
-     "text": "{\"sensor\":14,\"code\":7}",
-     "version": 1
-    },
-    {
-     "label": "Version B",
-     "text": "Sensor 14 has no power (code 7). Check its plug, then press Resume.",
-     "version": 2
-    },
-    {
-     "label": "Version C",
-     "text": "[a red lamp blinks on the dashboard]",
-     "version": 0
-    }
-   ],
-   "answer": 1,
-   "explanation": "Version A lets Ana down: A newcomer can’t tell what happened. Version C lets Noor down: Only someone looking at the lamp, and able to see it, will know.",
-   "review": true,
-   "pool": "tradeoffs",
-   "moral": "An alert has to reach everyone it is for.",
    "maxAttempts": 1
   },
   {
@@ -11835,6 +11847,1013 @@ window.UDXFABLES_BANK = {
    "date": "2027-05-09",
    "level": "capstone",
    "serial": 168
+  },
+  {
+   "id": "ux-d-0169",
+   "difficulty": 1.2,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-05-10",
+   "level": 1,
+   "serial": 169,
+   "kind": "who",
+   "source": "spoken-summary",
+   "label": "Who",
+   "stage": "daily-use",
+   "artifactKind": "Results page",
+   "text": "Summary, read first: two sensors failed on Tuesday; flux fell from 8.1 to 3.4.\nEvery picture is described. Press S for sensors, P for plots.\nFiles: results.csv (opening it asks you to confirm).",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Noor",
+     "persona": {
+      "id": "noor",
+      "name": "Noor",
+      "who": "a data analyst who uses a screen reader",
+      "kind": "human",
+      "role": "user",
+      "level": "weekly user",
+      "goal": "Check this week’s results before the team meeting.",
+      "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "It fits Noor's needs. Leo gets no worked command for rerunning it. “Flux” and “sensors” are never explained for Ana.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Words in order serve anyone who listens.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0170",
+   "difficulty": 2.2,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-05-11",
+   "level": 2,
+   "serial": 170,
+   "kind": "better",
+   "source": "faq-answer",
+   "label": "Pick one",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "get-help",
+   "artifactKind": "Frequently asked question",
+   "situation": "Two answers to “How do I repeat an old analysis?”",
+   "prompt": "Which version works better for Leo?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Pass the identifier of the earlier run through the source option.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "List your runs, then repeat one:\n    meshprep runs\n    meshprep run --from run-2026-03-14",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Leo needs a worked example. Version A: It never shows the command.",
+   "review": false,
+   "pool": "community",
+   "moral": "Show it once, and nobody has to ask twice.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0171",
+   "difficulty": 3.2,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-05-12",
+   "level": 3,
+   "serial": 171,
+   "kind": "failure",
+   "source": "plugin-check",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Command output",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "$ cellcount plugins check"
+    },
+    {
+     "label": "spectra 1.2: ABI mismatch"
+    },
+    {
+     "label": "plot 0.9: hook signature differs"
+    },
+    {
+     "label": "Disable both and continue? [Y/n]"
+    },
+    {
+     "label": "maps 3.0: ok"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. Differs how? The plugin’s developer needs the expected signature and the one found. The part “spectra 1.2: ABI mismatch” doesn't trouble Sam, though it would let Ana down.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "A compatibility check should end with something to do.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0172",
+   "difficulty": 4.2,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-05-13",
+   "level": 4,
+   "serial": 172,
+   "kind": "failure",
+   "source": "issue-form",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "get-help",
+   "artifactKind": "Problem report form",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "## Report a problem with cellcount"
+    },
+    {
+     "label": "Attach a minimal reproducer and a backtrace."
+    },
+    {
+     "label": "Set the severity on our usual scale."
+    },
+    {
+     "label": "Drag a picture of your screen onto the dotted box."
+    },
+    {
+     "label": "A maintainer replies within a week."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. The scale is never given. A developer filing this needs its values and what each one means. The part “Attach a minimal reproducer and a backtrace.” doesn't trouble Sam, though it would let Ana down.",
+   "review": false,
+   "pool": "community",
+   "moral": "Ask for what you need in words the reporter knows.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0173",
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "tradeoffs",
+   "capstone": false,
+   "date": "2027-05-14",
+   "level": 5,
+   "serial": 173,
+   "kind": "both",
+   "source": "tr-menu",
+   "label": "For both",
+   "personas": [
+    {
+     "id": "leo",
+     "name": "Leo",
+     "who": "a lab scientist",
+     "kind": "human",
+     "role": "user",
+     "level": "occasional visitor",
+     "goal": "Rerun last spring's analysis on new data.",
+     "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+    },
+    {
+     "id": "sam",
+     "name": "Sam",
+     "who": "a research software engineer",
+     "kind": "human",
+     "role": "developer",
+     "level": "daily power user",
+     "goal": "Add support for a new file format to the tool.",
+     "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+    }
+   ],
+   "stage": "daily-use",
+   "artifactKind": "Command-line help",
+   "situation": "Three versions of the main help text.",
+   "prompt": "Which version works for both Leo and Sam?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "All 64 commands, with every option, in one list:\n  audit, bin, cast, clean, convert, copy, ... (12 more screens)",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "open, fit, plot. (That’s all you need!)",
+     "version": 1
+    },
+    {
+     "label": "Version C",
+     "text": "Most used: open, fit, plot.\nAll 64, with types and defaults: tidyrun help --all",
+     "version": 2
+    }
+   ],
+   "answer": 2,
+   "explanation": "Version A lets Leo down: Sixty-four commands at once, for someone who needs one. Version B lets Sam down: The other 61 commands are nowhere to be found.",
+   "review": true,
+   "pool": "tradeoffs",
+   "moral": "Show a little, and keep the rest one step away.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0174",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-05-15",
+   "level": 6,
+   "serial": 174,
+   "kind": "failure",
+   "source": "ab-listing",
+   "label": "Tap it",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "discover",
+   "artifactKind": "Package listing",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "datapack on the package index"
+    },
+    {
+     "label": "Description: “A synergistic pipeline orchestration substrate.”"
+    },
+    {
+     "label": "No agent skill or tool description is published. An agent asked to use datapack has to guess how."
+    },
+    {
+     "label": "Install: pip install datapack"
+    },
+    {
+     "label": "The example notebook was removed."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Relay needs written instructions for agents, such as an AGENTS.md file or an agent skill. Agents look for a skill or a tool description; without one they guess at commands. The part “Description: “A synergistic pipeline orchestration substrate.”” doesn't trouble Relay, though it would let Ana down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "A tool that agents can’t find is a tool their users won’t use.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0175",
+   "parts": [
+    {
+     "id": "ux-d-0175a",
+     "kind": "failure",
+     "source": "screen-jobs",
+     "label": "Tap it",
+     "concept": "screens",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Web page",
+     "prompt": "Tap the part that lets Ana down.",
+     "choices": [
+      {
+       "label": "Your jobs",
+       "look": "title"
+      },
+      {
+       "label": "Showing all 1,240 jobs since 2019",
+       "look": "text"
+      },
+      {
+       "label": "Start a job like last time",
+       "look": "link"
+      },
+      {
+       "label": "For programs: save this page as a picture",
+       "look": "text"
+      },
+      {
+       "label": "Stop job 1240",
+       "look": "button"
+      }
+     ],
+     "answer": 1,
+     "explanation": "Ana needs a few choices at a time. Everything ever run, when the question is how today’s run went. The part “Start a job like last time” doesn't trouble Ana, though it would let Leo down.",
+     "review": true,
+     "pool": "screens",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0175b",
+     "kind": "failure",
+     "source": "screen-jobs",
+     "label": "Tap it",
+     "concept": "agent",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Web page",
+     "prompt": "Tap the part that lets Relay down.",
+     "choices": [
+      {
+       "label": "Your jobs",
+       "look": "title"
+      },
+      {
+       "label": "Showing all 1,240 jobs since 2019",
+       "look": "text"
+      },
+      {
+       "label": "Start a job like last time",
+       "look": "link"
+      },
+      {
+       "label": "For programs: save this page as a picture",
+       "look": "text"
+      },
+      {
+       "label": "Stop job 1240",
+       "look": "button"
+      }
+     ],
+     "answer": 3,
+     "explanation": "Relay needs output a program can read. A program cannot read job states out of a picture. The part “Showing all 1,240 jobs since 2019” doesn't trouble Relay, though it would let Ana and Leo down.",
+     "review": true,
+     "pool": "screens",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0175c",
+     "kind": "serves",
+     "source": "screen-jobs#fix3",
+     "label": "Who gains",
+     "concept": "agent",
+     "stage": "daily-use",
+     "change": "A fix for Relay's problem: Offer the list as JSON at /jobs.json.",
+     "prompt": "Who in the cast does this change serve?",
+     "choices": [
+      {
+       "label": "The people: Ana, Leo, Noor, Sam"
+      },
+      {
+       "label": "The agent: Relay"
+      },
+      {
+       "label": "Both"
+      },
+      {
+       "label": "Neither"
+      }
+     ],
+     "answer": 1,
+     "explanation": "It gives output a program can read (needed by Relay).",
+     "review": true,
+     "artifactKind": "Web page",
+     "cast": [
+      "ana",
+      "leo",
+      "noor",
+      "sam",
+      "relay"
+     ],
+     "pool": "screens",
+     "moral": "Make the list short and the state plain.",
+     "maxAttempts": 2
+    }
+   ],
+   "difficulty": 8.5,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 2,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "screens",
+   "capstone": true,
+   "date": "2027-05-16",
+   "level": "capstone",
+   "serial": 175
+  },
+  {
+   "id": "ux-d-0176",
+   "difficulty": 1.1,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 0,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-05-17",
+   "level": 1,
+   "serial": 176,
+   "kind": "who",
+   "source": "before-now",
+   "label": "Who",
+   "stage": "upgrade",
+   "artifactKind": "Upgrade guide",
+   "text": "If you last used logsift a year ago:\n    before:  logsift replay run-2025-06-10\n    now:     logsift run --from run-2025-06-10\n    before:  logsift report\n    now:     logsift page",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "It fits Leo's needs. Commands only: none of the types or return values Sam needs. It assumes the new version is installed and working, so Ana would be stuck at the start.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "Returning users need a bridge from what they remember.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0177",
+   "difficulty": 2.2,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "transitions",
+   "capstone": false,
+   "date": "2027-05-18",
+   "level": 2,
+   "serial": 177,
+   "kind": "better",
+   "source": "changes-table",
+   "label": "Pick one",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "upgrade",
+   "artifactKind": "Upgrade guide",
+   "situation": "Two ways to list what changed in the programming interface.",
+   "prompt": "Which version works better for Sam?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "load(path) -> list            becomes  load(path, strict=True) -> Table\nsave(rows, path, mode=\"w\")    becomes  save(table, path)",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "We rethought how loading works. It is now simpler and more flexible,\nand most code will need only small changes.",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Sam needs exact details: types, defaults, return values. Version B: No names, types or defaults to change code against.",
+   "review": false,
+   "pool": "transitions",
+   "moral": "Developers upgrade from a list, not a story.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0178",
+   "difficulty": 3.2,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 0
+   },
+   "concept": "community",
+   "capstone": false,
+   "date": "2027-05-19",
+   "level": 3,
+   "serial": 178,
+   "kind": "failure",
+   "source": "issue-page",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "get-help",
+   "artifactKind": "Issue page",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Issue 214: fit gives different results each time"
+    },
+    {
+     "label": "State: triaged, won’t-fix, upstream"
+    },
+    {
+     "label": "Affects: fit, with some inputs"
+    },
+    {
+     "label": "Priority: see the color of the card"
+    },
+    {
+     "label": "Opened 12 May. Last reply 14 May."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. Which inputs? A developer needs the exact condition to work around it. The part “State: triaged, won’t-fix, upstream” doesn't trouble Sam, though it would let Ana down.",
+   "review": false,
+   "pool": "community",
+   "moral": "Status should say what it means for the person waiting.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0179",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "accessibility",
+   "capstone": false,
+   "date": "2027-05-20",
+   "level": 4,
+   "serial": 179,
+   "kind": "failure",
+   "source": "lesson-pages",
+   "label": "Tap it",
+   "persona": {
+    "id": "sam",
+    "name": "Sam",
+    "who": "a research software engineer",
+    "kind": "human",
+    "role": "developer",
+    "level": "daily power user",
+    "goal": "Add support for a new file format to the tool.",
+    "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+   },
+   "stage": "first-run",
+   "artifactKind": "Tutorial",
+   "prompt": "Tap the part that lets Sam down.",
+   "choices": [
+    {
+     "label": "Learn tidyrun in an hour"
+    },
+    {
+     "label": "Page 1 introduces all nine commands and their options together."
+    },
+    {
+     "label": "What each command returns is left as an exercise."
+    },
+    {
+     "label": "Each page waits for a quiz answer before the next one loads."
+    },
+    {
+     "label": "The whole text can be read from the keyboard."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Sam needs exact details: types, defaults, return values. A developer wants the return values stated. The part “Page 1 introduces all nine commands and their options together.” doesn't trouble Sam, though it would let Ana and Leo down.",
+   "review": true,
+   "pool": "accessibility",
+   "moral": "Teach one thing, then the next.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0180",
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "screens",
+   "capstone": false,
+   "date": "2027-05-21",
+   "level": 5,
+   "serial": 180,
+   "kind": "failure",
+   "source": "screen-upload",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "first-run",
+   "artifactKind": "Screen",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "Upload your data",
+     "look": "title"
+    },
+    {
+     "label": "Drop files onto this picture of a cloud (there is no other way)",
+     "look": "picture"
+    },
+    {
+     "label": "Only HDF5 stacks with a valid manifest",
+     "look": "text"
+    },
+    {
+     "label": "Upload limits: ask around",
+     "look": "link"
+    },
+    {
+     "label": "Cancel",
+     "look": "button"
+    }
+   ],
+   "answer": 2,
+   "explanation": "Ana needs plain words, with any jargon explained. Two unexplained terms stand between a newcomer and a first upload. The part “Drop files onto this picture of a cloud (there is no other way)” doesn't trouble Ana, though it would let Noor and Relay down.",
+   "review": true,
+   "pool": "screens",
+   "moral": "If the only way in is a drag, some people stay outside.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0181",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "journey",
+   "capstone": false,
+   "date": "2027-05-22",
+   "level": 6,
+   "serial": 181,
+   "kind": "now",
+   "source": "now-agent-symbols",
+   "label": "What now",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Situation",
+   "situation": "Relay has to tell its user which step failed. The tool printed “● ● ○ ●”.",
+   "prompt": "What would help Relay most right now?",
+   "choices": [
+    {
+     "label": "A quick tour"
+    },
+    {
+     "label": "The state of each step in words"
+    },
+    {
+     "label": "Larger symbols"
+    },
+    {
+     "label": "A list of options with types"
+    }
+   ],
+   "answer": 1,
+   "explanation": "Relay needs meaning in words, not color, symbols or layout. The answer is there, but only for eyes.",
+   "review": true,
+   "pool": "journey",
+   "moral": "Say it in words, and everyone can pass it on.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0182",
+   "parts": [
+    {
+     "id": "ux-d-0182a",
+     "kind": "failure",
+     "source": "st-status",
+     "label": "Tap it",
+     "concept": "stakeholders",
+     "persona": {
+      "id": "imani",
+      "name": "Imani",
+      "who": "the project’s sponsor",
+      "kind": "human",
+      "role": "sponsor",
+      "level": "reads twice a year",
+      "goal": "Decide whether to keep funding the work, and explain why.",
+      "constraints": "Has ten minutes. Must be able to tell others what the money changed."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Status report",
+     "prompt": "Tap the part that lets Imani down.",
+     "choices": [
+      {
+       "label": "meshprep: status for March"
+      },
+      {
+       "label": "Impact: the usual good things."
+      },
+      {
+       "label": "Team: everyone is as busy as ever."
+      },
+      {
+       "label": "Schedule: we are getting there."
+      },
+      {
+       "label": "Interfaces: some things other teams use have moved."
+      }
+     ],
+     "answer": 1,
+     "explanation": "Imani needs what the work changed, and for whom. A sponsor has to be able to say what the money changed, and for whom. The part “Team: everyone is as busy as ever.” doesn't trouble Imani, though it would let Victor down.",
+     "review": true,
+     "pool": "stakeholders",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0182b",
+     "kind": "failure",
+     "source": "st-status",
+     "label": "Tap it",
+     "concept": "stakeholders",
+     "persona": {
+      "id": "victor",
+      "name": "Victor",
+      "who": "the team’s line manager",
+      "kind": "human",
+      "role": "line manager",
+      "level": "reads every month",
+      "goal": "Keep the team healthy, and find help where it is missing.",
+      "constraints": "Looks after people on several projects. Doesn’t use the tool."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Status report",
+     "prompt": "Tap the part that lets Victor down.",
+     "choices": [
+      {
+       "label": "meshprep: status for March"
+      },
+      {
+       "label": "Impact: the usual good things."
+      },
+      {
+       "label": "Team: everyone is as busy as ever."
+      },
+      {
+       "label": "Schedule: we are getting there."
+      },
+      {
+       "label": "Interfaces: some things other teams use have moved."
+      }
+     ],
+     "answer": 2,
+     "explanation": "Victor needs who has too much to do, and where help is missing. A line manager needs to see who has too much to do, and where help is missing. The part “Impact: the usual good things.” doesn't trouble Victor, though it would let Imani down.",
+     "review": true,
+     "pool": "stakeholders",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0182c",
+     "kind": "gains",
+     "source": "st-status#fix4",
+     "label": "Who gains",
+     "concept": "stakeholders",
+     "stage": "daily-use",
+     "change": "A fix: List it: “load() moved to the reader package; the old name works until June.”",
+     "prompt": "Who does this change help most?",
+     "choices": [
+      {
+       "label": "Mei",
+       "persona": {
+        "id": "mei",
+        "name": "Mei",
+        "who": "the project manager",
+        "kind": "human",
+        "role": "project manager",
+        "level": "reads every week",
+        "goal": "Know whether the next date will be met, and what could stop it.",
+        "constraints": "Plans several projects that depend on each other."
+       }
+      },
+      {
+       "label": "Tomas",
+       "persona": {
+        "id": "tomas",
+        "name": "Tomas",
+        "who": "a developer on a neighboring team",
+        "kind": "human",
+        "role": "internal community",
+        "level": "builds on it daily",
+        "goal": "Keep their own software working as this one changes.",
+        "constraints": "Finds out about changes when something breaks, unless told."
+       }
+      },
+      {
+       "label": "Grace",
+       "persona": {
+        "id": "grace",
+        "name": "Grace",
+        "who": "a teacher who found the project online",
+        "kind": "human",
+        "role": "external community",
+        "level": "new to it",
+        "goal": "See whether the class could use it, and lend a hand.",
+        "constraints": "Outside the field and the organization. Knows nobody on the team."
+       }
+      }
+     ],
+     "answer": 1,
+     "explanation": "Tomas needs what changes for other teams. No one else here was missing that.",
+     "review": true,
+     "pool": "stakeholders",
+     "moral": "A status report has several readers; give each a line.",
+     "maxAttempts": 1
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 1,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "stakeholders",
+   "capstone": true,
+   "date": "2027-05-23",
+   "level": "capstone",
+   "serial": 182
   }
  ],
  "unlimited": [
@@ -18256,6 +19275,637 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 145,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0146",
+   "kind": "failure",
+   "source": "ab-tests",
+   "label": "Tap it",
+   "concept": "builders",
+   "persona": {
+    "id": "forge",
+    "name": "Forge",
+    "who": "an AI coding agent on the development team",
+    "kind": "agent",
+    "role": "developer",
+    "level": "daily contributor",
+    "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+    "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+   },
+   "stage": "contribute",
+   "artifactKind": "Test guide",
+   "prompt": "Tap the part that lets Forge down.",
+   "choices": [
+    {
+     "label": "## Running the tests"
+    },
+    {
+     "label": "Open the test dashboard and check that every bar is green."
+    },
+    {
+     "label": "The suite is hermetic and runs under the fixture harness."
+    },
+    {
+     "label": "Write new tests the way the old ones are written."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Forge needs meaning in words, not color, symbols or layout and a test command whose result it can read. Colored bars on a dashboard are no result for an agent: it needs a command, and an answer in words and in the exit status. The part “The suite is hermetic and runs under the fixture harness.” doesn't trouble Forge, though it would let Ana down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "A test result has to reach whoever made the change, in a form they can read.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 146,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0147",
+   "kind": "failure",
+   "source": "ab-api",
+   "label": "Tap it",
+   "concept": "builders",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "daily-use",
+   "artifactKind": "API documentation",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "gridmerge web API"
+    },
+    {
+     "label": "Documented only as web pages, with diagrams."
+    },
+    {
+     "label": "Every endpoint is described in the vocabulary of its designers."
+    },
+    {
+     "label": "No sample request is shown."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Ana needs plain words, with any jargon explained. A newcomer can’t tell what an endpoint is for. The part “Documented only as web pages, with diagrams.” doesn't trouble Ana, though it would let Forge and Relay down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Document an interface twice: once for people, once for programs.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 147,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0148",
+   "kind": "failure",
+   "source": "ab-ticket",
+   "label": "Tap it",
+   "concept": "builders",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "contribute",
+   "artifactKind": "Ticket",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "Ticket 412: export is slow"
+    },
+    {
+     "label": "Make it faster, as we discussed in the meeting."
+    },
+    {
+     "label": "Background: the exporter flushes through the buffered sink of the IO layer."
+    },
+    {
+     "label": "Last time this happened, someone fixed it somehow."
+    },
+    {
+     "label": "Assigned to: the export team."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Ana needs plain words, with any jargon explained. Unexplained internals, so a newcomer can’t follow the background. The part “Make it faster, as we discussed in the meeting.” doesn't trouble Ana, though it would let Forge down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "A ticket says what to build only when it says what done means.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 148,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0149",
+   "kind": "failure",
+   "source": "ab-design",
+   "label": "Tap it",
+   "concept": "builders",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "contribute",
+   "artifactKind": "Design document",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "# Design: a cache for repeat queries"
+    },
+    {
+     "label": "Goal: make things better for users."
+    },
+    {
+     "label": "It uses LRU eviction with write-through."
+    },
+    {
+     "label": "How much faster a typical query gets is left for you to try."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Ana needs plain words, with any jargon explained. Jargon a newcomer can’t unpack. The part “Goal: make things better for users.” doesn't trouble Ana, though it would let Forge down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "A goal you can’t test is a wish.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 149,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0150",
+   "kind": "failure",
+   "source": "ab-help",
+   "label": "Tap it",
+   "concept": "builders",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Command-line help",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "$ tracealign --help"
+    },
+    {
+     "label": "All 40 commands, in one long list, in no particular order."
+    },
+    {
+     "label": "There is no help a program can read: no JSON, no list of commands and options."
+    },
+    {
+     "label": "Run tracealign help COMMAND for the details of one command."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs a few choices at a time. Forty commands at once, when most people need four. The part “There is no help a program can read: no JSON, no list of commands and options.” doesn't trouble Ana, though it would let Forge and Relay down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Let a program ask a tool what it can do.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 150,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0151",
+   "kind": "failure",
+   "source": "ab-listing",
+   "label": "Tap it",
+   "concept": "builders",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "discover",
+   "artifactKind": "Package listing",
+   "prompt": "Tap the part that lets Leo down.",
+   "choices": [
+    {
+     "label": "meshprep on the package index"
+    },
+    {
+     "label": "Description: “A synergistic pipeline orchestration substrate.”"
+    },
+    {
+     "label": "No agent skill or tool description is published. An agent asked to use meshprep has to guess how."
+    },
+    {
+     "label": "Install: pip install meshprep"
+    },
+    {
+     "label": "The example notebook was removed."
+    }
+   ],
+   "answer": 4,
+   "explanation": "Leo needs a worked example. An occasional user loses the one worked example there was. The part “Description: “A synergistic pipeline orchestration substrate.”” doesn't trouble Leo, though it would let Ana down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "A tool that agents can’t find is a tool their users won’t use.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 151,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0152",
+   "kind": "failure",
+   "source": "ab-build",
+   "label": "Tap it",
+   "concept": "builders",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Build output",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "$ make check"
+    },
+    {
+     "label": "✓ ✓ ✗ ✓ ✓  (red means failed)"
+    },
+    {
+     "label": "Checks: lint, typecheck, then the unit suite."
+    },
+    {
+     "label": "To check one part only, do as you did last time."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Ana needs plain words, with any jargon explained. A newcomer can’t tell what each check is for. The part “✓ ✓ ✗ ✓ ✓  (red means failed)” doesn't trouble Ana, though it would let Forge and Relay down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Say in words what happened, and say it in the exit status too.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 152,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0153",
+   "kind": "better",
+   "source": "ab-b-config",
+   "label": "Pick one",
+   "concept": "builders",
+   "persona": {
+    "id": "forge",
+    "name": "Forge",
+    "who": "an AI coding agent on the development team",
+    "kind": "agent",
+    "role": "developer",
+    "level": "daily contributor",
+    "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+    "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Documentation",
+   "situation": "Two ways to document the settings file.",
+   "prompt": "Which version works better for Forge?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Settings live in datapack.toml. Most are what you would expect,\nand the defaults are sensible.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "datapack.schema.json describes every setting:\n  { \"threads\": { \"type\": \"integer\", \"default\": 4, \"minimum\": 1 },\n    \"out\":     { \"type\": \"string\",  \"default\": \"results/\" } }",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Forge needs documentation a program can read, such as a JSON schema or an OpenAPI file. Version A: There is nothing a program can read to know the settings, their types or defaults.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "A schema is documentation a program can check.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 153,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0154",
+   "kind": "better",
+   "source": "ab-b-skill",
+   "label": "Pick one",
+   "concept": "agent",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "discover",
+   "artifactKind": "Package listing",
+   "situation": "Two ways to help agents use tidyrun.",
+   "prompt": "Which version works better for Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Agents: see our website for everything you need.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "skills/tidyrun/SKILL.md\n  Use tidyrun to turn instrument files into tables.\n  Commands: tidyrun convert FILE, tidyrun merge A B --out C\n  Results: a CSV file; exit status 0 on success.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Relay needs written instructions for agents, such as an AGENTS.md file or an agent skill. Version A: A website made for people, with nothing written for agents to find and follow.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Make the tool easy to find for those who search by reading.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 154,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0155",
+   "kind": "gains",
+   "source": "ab-c-openapi",
+   "label": "Who gains",
+   "concept": "builders",
+   "stage": "contribute",
+   "change": "Publish openapi.json for the web API.",
+   "prompt": "Who does this change help most?",
+   "choices": [
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Forge",
+     "persona": {
+      "id": "forge",
+      "name": "Forge",
+      "who": "an AI coding agent on the development team",
+      "kind": "agent",
+      "role": "developer",
+      "level": "daily contributor",
+      "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+      "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "Forge needs documentation a program can read, such as a JSON schema or an OpenAPI file. No one else here was missing that.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Agents build from what is written down; write it down.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 155,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0156",
+   "kind": "gains",
+   "source": "ab-c-done",
+   "label": "Who gains",
+   "concept": "builders",
+   "stage": "contribute",
+   "change": "Write in every ticket what “done” means, with the test that checks it.",
+   "prompt": "Who does this change help most?",
+   "choices": [
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Forge",
+     "persona": {
+      "id": "forge",
+      "name": "Forge",
+      "who": "an AI coding agent on the development team",
+      "kind": "agent",
+      "role": "developer",
+      "level": "daily contributor",
+      "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+      "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "Forge needs a written specification, with what “done” means. No one else here was missing that.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Agents build from what is written down; write it down.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 156,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0157",
+   "kind": "gains",
+   "source": "ab-c-agentsmd",
+   "label": "Who gains",
+   "concept": "builders",
+   "stage": "contribute",
+   "change": "Add an AGENTS.md with the setup, test and style commands.",
+   "prompt": "Who does this change help most?",
+   "choices": [
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Forge",
+     "persona": {
+      "id": "forge",
+      "name": "Forge",
+      "who": "an AI coding agent on the development team",
+      "kind": "agent",
+      "role": "developer",
+      "level": "daily contributor",
+      "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+      "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "Forge needs written instructions for agents, such as an AGENTS.md file or an agent skill. No one else here was missing that.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Agents build from what is written down; write it down.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 157,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0158",
+   "kind": "gains",
+   "source": "ab-c-skill",
+   "label": "Who gains",
+   "concept": "builders",
+   "stage": "contribute",
+   "change": "Publish an agent skill that explains when and how to use the tool.",
+   "prompt": "Who does this change help most?",
+   "choices": [
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Relay",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "Relay needs written instructions for agents, such as an AGENTS.md file or an agent skill. No one else here was missing that.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Agents build from what is written down; write it down.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 158,
    "maxAttempts": 1
   }
  ]
