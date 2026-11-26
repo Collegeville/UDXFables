@@ -56,6 +56,16 @@ window.UDXFABLES_BANK = {
    "constraints": "Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too."
   },
   {
+   "id": "forge",
+   "name": "Forge",
+   "who": "an AI coding agent on the development team",
+   "kind": "agent",
+   "role": "developer",
+   "level": "daily contributor",
+   "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+   "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+  },
+  {
    "id": "imani",
    "name": "Imani",
    "who": "the project’s sponsor",
@@ -11835,6 +11845,1015 @@ window.UDXFABLES_BANK = {
    "date": "2027-05-09",
    "level": "capstone",
    "serial": 168
+  },
+  {
+   "id": "ux-d-0169",
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "builders",
+   "capstone": false,
+   "date": "2027-05-10",
+   "level": 1,
+   "serial": 169,
+   "kind": "who",
+   "source": "ab-w-agentsmd",
+   "label": "Who",
+   "stage": "contribute",
+   "artifactKind": "Repository file",
+   "text": "AGENTS.md\n  Setup: make setup.  Test: make test (exit 0 = pass; failures name the test).\n  Interfaces: see api/openapi.json and tracealign.schema.json.\n  Done means: the ticket’s tests pass and make lint is clean.",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Forge",
+     "persona": {
+      "id": "forge",
+      "name": "Forge",
+      "who": "an AI coding agent on the development team",
+      "kind": "agent",
+      "role": "developer",
+      "level": "daily contributor",
+      "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+      "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "It fits Forge's needs. No worked example for Leo. Commands, exit statuses and file names with no explanation: hard going for Ana.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Instructions for agents are a new kind of documentation, with its own readers.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0170",
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "builders",
+   "capstone": false,
+   "date": "2027-05-11",
+   "level": 2,
+   "serial": 170,
+   "kind": "better",
+   "source": "ab-b-ticket",
+   "label": "Pick one",
+   "persona": {
+    "id": "forge",
+    "name": "Forge",
+    "who": "an AI coding agent on the development team",
+    "kind": "agent",
+    "role": "developer",
+    "level": "daily contributor",
+    "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+    "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+   },
+   "stage": "contribute",
+   "artifactKind": "Ticket",
+   "situation": "Two tickets for the same work.",
+   "prompt": "Which version works better for Forge?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Import: accept .tsv files as well as .csv.\nDone when tests/test_import_tsv.py passes and the docs list .tsv.",
+     "version": 1
+    },
+    {
+     "label": "Version B",
+     "text": "Improve the import.",
+     "version": 0
+    }
+   ],
+   "answer": 0,
+   "explanation": "Forge needs a written specification, with what “done” means and a test command whose result it can read. Version B: Improve how, and when is it finished? Nothing says how the work would be checked.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Done is a test, not a feeling.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0171",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "builders",
+   "capstone": false,
+   "date": "2027-05-12",
+   "level": 3,
+   "serial": 171,
+   "kind": "failure",
+   "source": "ab-ticket",
+   "label": "Tap it",
+   "persona": {
+    "id": "forge",
+    "name": "Forge",
+    "who": "an AI coding agent on the development team",
+    "kind": "agent",
+    "role": "developer",
+    "level": "daily contributor",
+    "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+    "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+   },
+   "stage": "contribute",
+   "artifactKind": "Ticket",
+   "prompt": "Tap the part that lets Forge down.",
+   "choices": [
+    {
+     "label": "Ticket 412: export is slow"
+    },
+    {
+     "label": "Make it faster, as we discussed in the meeting."
+    },
+    {
+     "label": "Background: the exporter flushes through the buffered sink of the IO layer."
+    },
+    {
+     "label": "Last time this happened, someone fixed it somehow."
+    },
+    {
+     "label": "Assigned to: the export team."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Forge needs a written specification, with what “done” means. The meeting isn’t in the ticket. Nothing says how fast is fast enough, or how anyone would check. The part “Background: the exporter flushes through the buffered sink of the IO layer.” doesn't trouble Forge, though it would let Ana down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "A ticket says what to build only when it says what done means.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0172",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "builders",
+   "capstone": false,
+   "date": "2027-05-13",
+   "level": 4,
+   "serial": 172,
+   "kind": "failure",
+   "source": "ab-tests",
+   "label": "Tap it",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "contribute",
+   "artifactKind": "Test guide",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "## Running the tests"
+    },
+    {
+     "label": "Open the test dashboard and check that every bar is green."
+    },
+    {
+     "label": "The suite is hermetic and runs under the fixture harness."
+    },
+    {
+     "label": "Write new tests the way the old ones are written."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Ana needs plain words, with any jargon explained. A newcomer can’t tell what that means for them. The part “Open the test dashboard and check that every bar is green.” doesn't trouble Ana, though it would let Forge and Relay down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "A test result has to reach whoever made the change, in a form they can read.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0173",
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "builders",
+   "capstone": false,
+   "date": "2027-05-14",
+   "level": 5,
+   "serial": 173,
+   "kind": "failure",
+   "source": "ab-api",
+   "label": "Tap it",
+   "persona": {
+    "id": "forge",
+    "name": "Forge",
+    "who": "an AI coding agent on the development team",
+    "kind": "agent",
+    "role": "developer",
+    "level": "daily contributor",
+    "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+    "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+   },
+   "stage": "daily-use",
+   "artifactKind": "API documentation",
+   "prompt": "Tap the part that lets Forge down.",
+   "choices": [
+    {
+     "label": "datapack web API"
+    },
+    {
+     "label": "Documented only as web pages, with diagrams."
+    },
+    {
+     "label": "Every endpoint is described in the vocabulary of its designers."
+    },
+    {
+     "label": "No sample request is shown."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Forge needs documentation a program can read, such as a JSON schema or an OpenAPI file. An agent writing code against the API has to scrape pages and guess at types. The part “Every endpoint is described in the vocabulary of its designers.” doesn't trouble Forge, though it would let Ana down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Document an interface twice: once for people, once for programs.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0174",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "builders",
+   "capstone": false,
+   "date": "2027-05-15",
+   "level": 6,
+   "serial": 174,
+   "kind": "gains",
+   "source": "ab-c-example",
+   "label": "Who gains",
+   "stage": "contribute",
+   "change": "Add a worked example to every how-to page.",
+   "prompt": "Who does this change help most?",
+   "choices": [
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Forge",
+     "persona": {
+      "id": "forge",
+      "name": "Forge",
+      "who": "an AI coding agent on the development team",
+      "kind": "agent",
+      "role": "developer",
+      "level": "daily contributor",
+      "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+      "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+     }
+    },
+    {
+     "label": "Relay",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     }
+    }
+   ],
+   "answer": 0,
+   "explanation": "Leo needs a worked example. No one else here was missing that.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Agents build from what is written down; write it down.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0175",
+   "parts": [
+    {
+     "id": "ux-d-0175a",
+     "kind": "failure",
+     "source": "ab-contributing",
+     "label": "Tap it",
+     "concept": "builders",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     },
+     "stage": "contribute",
+     "artifactKind": "Contributing guide",
+     "prompt": "Tap the part that lets Ana down.",
+     "choices": [
+      {
+       "label": "# Contributing to cellcount"
+      },
+      {
+       "label": "Architecture: an idempotent DAG of stages behind a thin shim."
+      },
+      {
+       "label": "Coding agents: there are no instructions for you. Do what the people do."
+      },
+      {
+       "label": "To see how a past fix was done, search the history yourself."
+      },
+      {
+       "label": "Pull requests need one approving review."
+      }
+     ],
+     "answer": 1,
+     "explanation": "Ana needs plain words, with any jargon explained. Four unexplained terms in one line: a newcomer can’t tell how the parts fit. The part “Coding agents: there are no instructions for you. Do what the people do.” doesn't trouble Ana, though it would let Forge and Relay down.",
+     "review": true,
+     "pool": "agent-builders",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0175b",
+     "kind": "failure",
+     "source": "ab-contributing",
+     "label": "Tap it",
+     "concept": "builders",
+     "persona": {
+      "id": "forge",
+      "name": "Forge",
+      "who": "an AI coding agent on the development team",
+      "kind": "agent",
+      "role": "developer",
+      "level": "daily contributor",
+      "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+      "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+     },
+     "stage": "contribute",
+     "artifactKind": "Contributing guide",
+     "prompt": "Tap the part that lets Forge down.",
+     "choices": [
+      {
+       "label": "# Contributing to cellcount"
+      },
+      {
+       "label": "Architecture: an idempotent DAG of stages behind a thin shim."
+      },
+      {
+       "label": "Coding agents: there are no instructions for you. Do what the people do."
+      },
+      {
+       "label": "To see how a past fix was done, search the history yourself."
+      },
+      {
+       "label": "Pull requests need one approving review."
+      }
+     ],
+     "answer": 2,
+     "explanation": "Forge needs written instructions for agents, such as an AGENTS.md file or an agent skill. An agent can’t watch the people. Setup, tests and conventions have to be written where agents look. The part “Architecture: an idempotent DAG of stages behind a thin shim.” doesn't trouble Forge, though it would let Ana down.",
+     "review": true,
+     "pool": "agent-builders",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0175c",
+     "kind": "gains",
+     "source": "ab-contributing#fix2",
+     "label": "Who gains",
+     "concept": "builders",
+     "stage": "contribute",
+     "change": "A fix: Add an AGENTS.md file: the setup command, the test command, the style check, and what never to edit by hand.",
+     "prompt": "Who does this change help most?",
+     "choices": [
+      {
+       "label": "Leo",
+       "persona": {
+        "id": "leo",
+        "name": "Leo",
+        "who": "a lab scientist",
+        "kind": "human",
+        "role": "user",
+        "level": "occasional visitor",
+        "goal": "Rerun last spring's analysis on new data.",
+        "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+       }
+      },
+      {
+       "label": "Forge",
+       "persona": {
+        "id": "forge",
+        "name": "Forge",
+        "who": "an AI coding agent on the development team",
+        "kind": "agent",
+        "role": "developer",
+        "level": "daily contributor",
+        "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+        "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+       }
+      },
+      {
+       "label": "Sam",
+       "persona": {
+        "id": "sam",
+        "name": "Sam",
+        "who": "a research software engineer",
+        "kind": "human",
+        "role": "developer",
+        "level": "daily power user",
+        "goal": "Add support for a new file format to the tool.",
+        "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+       }
+      }
+     ],
+     "answer": 1,
+     "explanation": "Forge needs written instructions for agents, such as an AGENTS.md file or an agent skill. No one else here was missing that.",
+     "review": true,
+     "pool": "agent-builders",
+     "moral": "Write the house rules where every new contributor will look, agents included.",
+     "maxAttempts": 1
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 1,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "builders",
+   "capstone": true,
+   "date": "2027-05-16",
+   "level": "capstone",
+   "serial": 175
+  },
+  {
+   "id": "ux-d-0176",
+   "difficulty": 1.3,
+   "difficultyInputs": {
+    "level": 1,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "builders",
+   "capstone": false,
+   "date": "2027-05-17",
+   "level": 1,
+   "serial": 176,
+   "kind": "who",
+   "source": "ab-w-tour",
+   "label": "Who",
+   "stage": "first-run",
+   "artifactKind": "Getting started guide",
+   "text": "Welcome! Here’s a quick tour.\n  [picture: the main window, with the Run button circled]\nClick Run, and watch the bar turn green.\nExample: open sample.csv, click Run, and you’ll see 12 rows.",
+   "prompt": "It serves one of these people well. Which one?",
+   "choices": [
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Forge",
+     "persona": {
+      "id": "forge",
+      "name": "Forge",
+      "who": "an AI coding agent on the development team",
+      "kind": "agent",
+      "role": "developer",
+      "level": "daily contributor",
+      "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+      "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    }
+   ],
+   "answer": 2,
+   "explanation": "It fits Ana's needs. No exact details for Sam. The tour is pictures and colors, which Forge and Relay can’t see.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "A friendly tour can leave out everyone who can’t see it.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0177",
+   "difficulty": 2.3,
+   "difficultyInputs": {
+    "level": 2,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "builders",
+   "capstone": false,
+   "date": "2027-05-18",
+   "level": 2,
+   "serial": 177,
+   "kind": "better",
+   "source": "ab-b-agents",
+   "label": "Pick one",
+   "persona": {
+    "id": "forge",
+    "name": "Forge",
+    "who": "an AI coding agent on the development team",
+    "kind": "agent",
+    "role": "developer",
+    "level": "daily contributor",
+    "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+    "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+   },
+   "stage": "contribute",
+   "artifactKind": "Repository file",
+   "situation": "Two ways to tell coding agents how to work in this repository.",
+   "prompt": "Which version works better for Forge?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "(Nothing for agents. They read the README written for people,\nwhich starts with the project’s history.)",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "AGENTS.md\n  Setup:   make setup\n  Test:    make test   (exit 0 means everything passed)\n  Style:   make lint before every commit\n  Never edit files in generated/ by hand.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Forge needs written instructions for agents, such as an AGENTS.md file or an agent skill. Version A: Nothing is written for agents, so setup, tests and conventions are guesses.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Agents read what is written for them.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0178",
+   "difficulty": 3.3,
+   "difficultyInputs": {
+    "level": 3,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "builders",
+   "capstone": false,
+   "date": "2027-05-19",
+   "level": 3,
+   "serial": 178,
+   "kind": "failure",
+   "source": "ab-design",
+   "label": "Tap it",
+   "persona": {
+    "id": "forge",
+    "name": "Forge",
+    "who": "an AI coding agent on the development team",
+    "kind": "agent",
+    "role": "developer",
+    "level": "daily contributor",
+    "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+    "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+   },
+   "stage": "contribute",
+   "artifactKind": "Design document",
+   "prompt": "Tap the part that lets Forge down.",
+   "choices": [
+    {
+     "label": "# Design: a cache for repeat queries"
+    },
+    {
+     "label": "Goal: make things better for users."
+    },
+    {
+     "label": "It uses LRU eviction with write-through."
+    },
+    {
+     "label": "How much faster a typical query gets is left for you to try."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Forge needs a written specification, with what “done” means. Nothing in it could be built to, or checked. The part “It uses LRU eviction with write-through.” doesn't trouble Forge, though it would let Ana down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "A goal you can’t test is a wish.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0179",
+   "difficulty": 4.3,
+   "difficultyInputs": {
+    "level": 4,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-05-20",
+   "level": 4,
+   "serial": 179,
+   "kind": "failure",
+   "source": "ab-help",
+   "label": "Tap it",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Command-line help",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "$ gridmerge --help"
+    },
+    {
+     "label": "All 40 commands, in one long list, in no particular order."
+    },
+    {
+     "label": "There is no help a program can read: no JSON, no list of commands and options."
+    },
+    {
+     "label": "Run gridmerge help COMMAND for the details of one command."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Relay needs documentation a program can read, such as a JSON schema or an OpenAPI file. An agent using the tool has to parse prose meant for people. The part “All 40 commands, in one long list, in no particular order.” doesn't trouble Relay, though it would let Ana and Leo down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Let a program ask a tool what it can do.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0180",
+   "difficulty": 5.3,
+   "difficultyInputs": {
+    "level": 5,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "builders",
+   "capstone": false,
+   "date": "2027-05-21",
+   "level": 5,
+   "serial": 180,
+   "kind": "both",
+   "source": "ab-b-both",
+   "label": "For both",
+   "personas": [
+    {
+     "id": "ana",
+     "name": "Ana",
+     "who": "a first-year grad student",
+     "kind": "human",
+     "role": "user",
+     "level": "first-timer",
+     "goal": "Get the tool running today for her advisor's project.",
+     "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+    },
+    {
+     "id": "forge",
+     "name": "Forge",
+     "who": "an AI coding agent on the development team",
+     "kind": "agent",
+     "role": "developer",
+     "level": "daily contributor",
+     "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+     "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+    }
+   ],
+   "stage": "daily-use",
+   "artifactKind": "Documentation",
+   "situation": "Three ways to document the run command.",
+   "prompt": "Which version works for both Ana and Forge?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "To run an analysis, give it your data file:\n    meshprep run data.csv\nIt writes the results next to the file.\nFor programs: run.schema.json lists every option, type and default.",
+     "version": 2
+    },
+    {
+     "label": "Version B",
+     "text": "run.schema.json\n  { \"input\": \"string\", \"threads\": \"integer (default 4)\", \"returns\": \"path\" }",
+     "version": 0
+    },
+    {
+     "label": "Version C",
+     "text": "To run an analysis, give it your data file:\n    meshprep run data.csv\nIt writes the results next to the file.",
+     "version": 1
+    }
+   ],
+   "answer": 0,
+   "explanation": "Version B lets Ana down: A schema alone is hard going for a newcomer. Version C lets Forge down: Nothing a program can read.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Write it for people, and publish it for programs.",
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-d-0181",
+   "difficulty": 6.3,
+   "difficultyInputs": {
+    "level": 6,
+    "personas": 1,
+    "problems": 1,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "agent",
+   "capstone": false,
+   "date": "2027-05-22",
+   "level": 6,
+   "serial": 181,
+   "kind": "failure",
+   "source": "ab-listing",
+   "label": "Tap it",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "discover",
+   "artifactKind": "Package listing",
+   "prompt": "Tap the part that lets Relay down.",
+   "choices": [
+    {
+     "label": "datapack on the package index"
+    },
+    {
+     "label": "Description: “A synergistic pipeline orchestration substrate.”"
+    },
+    {
+     "label": "No agent skill or tool description is published. An agent asked to use datapack has to guess how."
+    },
+    {
+     "label": "Install: pip install datapack"
+    },
+    {
+     "label": "The example notebook was removed."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Relay needs written instructions for agents, such as an AGENTS.md file or an agent skill. Agents look for a skill or a tool description; without one they guess at commands. The part “Description: “A synergistic pipeline orchestration substrate.”” doesn't trouble Relay, though it would let Ana down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "A tool that agents can’t find is a tool their users won’t use.",
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-d-0182",
+   "parts": [
+    {
+     "id": "ux-d-0182a",
+     "kind": "failure",
+     "source": "ab-build",
+     "label": "Tap it",
+     "concept": "builders",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Build output",
+     "prompt": "Tap the part that lets Leo down.",
+     "choices": [
+      {
+       "label": "$ make check"
+      },
+      {
+       "label": "✓ ✓ ✗ ✓ ✓  (red means failed)"
+      },
+      {
+       "label": "Checks: lint, typecheck, then the unit suite."
+      },
+      {
+       "label": "To check one part only, do as you did last time."
+      }
+     ],
+     "answer": 3,
+     "explanation": "Leo needs a worked example. Someone back after months doesn’t remember last time. The part “✓ ✓ ✗ ✓ ✓  (red means failed)” doesn't trouble Leo, though it would let Forge and Relay down.",
+     "review": true,
+     "pool": "agent-builders",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0182b",
+     "kind": "failure",
+     "source": "ab-build",
+     "label": "Tap it",
+     "concept": "builders",
+     "persona": {
+      "id": "forge",
+      "name": "Forge",
+      "who": "an AI coding agent on the development team",
+      "kind": "agent",
+      "role": "developer",
+      "level": "daily contributor",
+      "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+      "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+     },
+     "stage": "daily-use",
+     "artifactKind": "Build output",
+     "prompt": "Tap the part that lets Forge down.",
+     "choices": [
+      {
+       "label": "$ make check"
+      },
+      {
+       "label": "✓ ✓ ✗ ✓ ✓  (red means failed)"
+      },
+      {
+       "label": "Checks: lint, typecheck, then the unit suite."
+      },
+      {
+       "label": "To check one part only, do as you did last time."
+      }
+     ],
+     "answer": 1,
+     "explanation": "Forge needs meaning in words, not color, symbols or layout. Symbols and a color: an agent can’t tell from this which check failed. The part “Checks: lint, typecheck, then the unit suite.” doesn't trouble Forge, though it would let Ana down.",
+     "review": true,
+     "pool": "agent-builders",
+     "maxAttempts": 2
+    },
+    {
+     "id": "ux-d-0182c",
+     "kind": "gains",
+     "source": "ab-build#fix1",
+     "label": "Who gains",
+     "concept": "builders",
+     "stage": "daily-use",
+     "change": "A fix: Print “4 passed, 1 failed: lint” and exit with status 1.",
+     "prompt": "Who does this change help most?",
+     "choices": [
+      {
+       "label": "Leo",
+       "persona": {
+        "id": "leo",
+        "name": "Leo",
+        "who": "a lab scientist",
+        "kind": "human",
+        "role": "user",
+        "level": "occasional visitor",
+        "goal": "Rerun last spring's analysis on new data.",
+        "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+       }
+      },
+      {
+       "label": "Ana",
+       "persona": {
+        "id": "ana",
+        "name": "Ana",
+        "who": "a first-year grad student",
+        "kind": "human",
+        "role": "user",
+        "level": "first-timer",
+        "goal": "Get the tool running today for her advisor's project.",
+        "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+       }
+      },
+      {
+       "label": "Forge",
+       "persona": {
+        "id": "forge",
+        "name": "Forge",
+        "who": "an AI coding agent on the development team",
+        "kind": "agent",
+        "role": "developer",
+        "level": "daily contributor",
+        "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+        "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+       }
+      }
+     ],
+     "answer": 2,
+     "explanation": "Forge needs meaning in words, not color, symbols or layout. No one else here was missing that.",
+     "review": true,
+     "pool": "agent-builders",
+     "moral": "Say in words what happened, and say it in the exit status too.",
+     "maxAttempts": 1
+    }
+   ],
+   "difficulty": 8.4,
+   "difficultyInputs": {
+    "level": 8,
+    "personas": 1,
+    "problems": 3,
+    "stages": 1,
+    "agent": 1
+   },
+   "concept": "builders",
+   "capstone": true,
+   "date": "2027-05-23",
+   "level": "capstone",
+   "serial": 182
   }
  ],
  "unlimited": [
@@ -18256,6 +19275,637 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 145,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0146",
+   "kind": "failure",
+   "source": "ab-tests",
+   "label": "Tap it",
+   "concept": "builders",
+   "persona": {
+    "id": "forge",
+    "name": "Forge",
+    "who": "an AI coding agent on the development team",
+    "kind": "agent",
+    "role": "developer",
+    "level": "daily contributor",
+    "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+    "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+   },
+   "stage": "contribute",
+   "artifactKind": "Test guide",
+   "prompt": "Tap the part that lets Forge down.",
+   "choices": [
+    {
+     "label": "## Running the tests"
+    },
+    {
+     "label": "Open the test dashboard and check that every bar is green."
+    },
+    {
+     "label": "The suite is hermetic and runs under the fixture harness."
+    },
+    {
+     "label": "Write new tests the way the old ones are written."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Forge needs meaning in words, not color, symbols or layout and a test command whose result it can read. Colored bars on a dashboard are no result for an agent: it needs a command, and an answer in words and in the exit status. The part “The suite is hermetic and runs under the fixture harness.” doesn't trouble Forge, though it would let Ana down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "A test result has to reach whoever made the change, in a form they can read.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 146,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0147",
+   "kind": "failure",
+   "source": "ab-api",
+   "label": "Tap it",
+   "concept": "builders",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "daily-use",
+   "artifactKind": "API documentation",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "gridmerge web API"
+    },
+    {
+     "label": "Documented only as web pages, with diagrams."
+    },
+    {
+     "label": "Every endpoint is described in the vocabulary of its designers."
+    },
+    {
+     "label": "No sample request is shown."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Ana needs plain words, with any jargon explained. A newcomer can’t tell what an endpoint is for. The part “Documented only as web pages, with diagrams.” doesn't trouble Ana, though it would let Forge and Relay down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Document an interface twice: once for people, once for programs.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 147,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0148",
+   "kind": "failure",
+   "source": "ab-ticket",
+   "label": "Tap it",
+   "concept": "builders",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "contribute",
+   "artifactKind": "Ticket",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "Ticket 412: export is slow"
+    },
+    {
+     "label": "Make it faster, as we discussed in the meeting."
+    },
+    {
+     "label": "Background: the exporter flushes through the buffered sink of the IO layer."
+    },
+    {
+     "label": "Last time this happened, someone fixed it somehow."
+    },
+    {
+     "label": "Assigned to: the export team."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Ana needs plain words, with any jargon explained. Unexplained internals, so a newcomer can’t follow the background. The part “Make it faster, as we discussed in the meeting.” doesn't trouble Ana, though it would let Forge down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "A ticket says what to build only when it says what done means.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 148,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0149",
+   "kind": "failure",
+   "source": "ab-design",
+   "label": "Tap it",
+   "concept": "builders",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "contribute",
+   "artifactKind": "Design document",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "# Design: a cache for repeat queries"
+    },
+    {
+     "label": "Goal: make things better for users."
+    },
+    {
+     "label": "It uses LRU eviction with write-through."
+    },
+    {
+     "label": "How much faster a typical query gets is left for you to try."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Ana needs plain words, with any jargon explained. Jargon a newcomer can’t unpack. The part “Goal: make things better for users.” doesn't trouble Ana, though it would let Forge down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "A goal you can’t test is a wish.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 149,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0150",
+   "kind": "failure",
+   "source": "ab-help",
+   "label": "Tap it",
+   "concept": "builders",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Command-line help",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "$ tracealign --help"
+    },
+    {
+     "label": "All 40 commands, in one long list, in no particular order."
+    },
+    {
+     "label": "There is no help a program can read: no JSON, no list of commands and options."
+    },
+    {
+     "label": "Run tracealign help COMMAND for the details of one command."
+    }
+   ],
+   "answer": 1,
+   "explanation": "Ana needs a few choices at a time. Forty commands at once, when most people need four. The part “There is no help a program can read: no JSON, no list of commands and options.” doesn't trouble Ana, though it would let Forge and Relay down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Let a program ask a tool what it can do.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 150,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0151",
+   "kind": "failure",
+   "source": "ab-listing",
+   "label": "Tap it",
+   "concept": "builders",
+   "persona": {
+    "id": "leo",
+    "name": "Leo",
+    "who": "a lab scientist",
+    "kind": "human",
+    "role": "user",
+    "level": "occasional visitor",
+    "goal": "Rerun last spring's analysis on new data.",
+    "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+   },
+   "stage": "discover",
+   "artifactKind": "Package listing",
+   "prompt": "Tap the part that lets Leo down.",
+   "choices": [
+    {
+     "label": "meshprep on the package index"
+    },
+    {
+     "label": "Description: “A synergistic pipeline orchestration substrate.”"
+    },
+    {
+     "label": "No agent skill or tool description is published. An agent asked to use meshprep has to guess how."
+    },
+    {
+     "label": "Install: pip install meshprep"
+    },
+    {
+     "label": "The example notebook was removed."
+    }
+   ],
+   "answer": 4,
+   "explanation": "Leo needs a worked example. An occasional user loses the one worked example there was. The part “Description: “A synergistic pipeline orchestration substrate.”” doesn't trouble Leo, though it would let Ana down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "A tool that agents can’t find is a tool their users won’t use.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 151,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0152",
+   "kind": "failure",
+   "source": "ab-build",
+   "label": "Tap it",
+   "concept": "builders",
+   "persona": {
+    "id": "ana",
+    "name": "Ana",
+    "who": "a first-year grad student",
+    "kind": "human",
+    "role": "user",
+    "level": "first-timer",
+    "goal": "Get the tool running today for her advisor's project.",
+    "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Build output",
+   "prompt": "Tap the part that lets Ana down.",
+   "choices": [
+    {
+     "label": "$ make check"
+    },
+    {
+     "label": "✓ ✓ ✗ ✓ ✓  (red means failed)"
+    },
+    {
+     "label": "Checks: lint, typecheck, then the unit suite."
+    },
+    {
+     "label": "To check one part only, do as you did last time."
+    }
+   ],
+   "answer": 2,
+   "explanation": "Ana needs plain words, with any jargon explained. A newcomer can’t tell what each check is for. The part “✓ ✓ ✗ ✓ ✓  (red means failed)” doesn't trouble Ana, though it would let Forge and Relay down.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Say in words what happened, and say it in the exit status too.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 152,
+   "maxAttempts": 2
+  },
+  {
+   "id": "ux-u-0153",
+   "kind": "better",
+   "source": "ab-b-config",
+   "label": "Pick one",
+   "concept": "builders",
+   "persona": {
+    "id": "forge",
+    "name": "Forge",
+    "who": "an AI coding agent on the development team",
+    "kind": "agent",
+    "role": "developer",
+    "level": "daily contributor",
+    "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+    "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+   },
+   "stage": "daily-use",
+   "artifactKind": "Documentation",
+   "situation": "Two ways to document the settings file.",
+   "prompt": "Which version works better for Forge?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Settings live in datapack.toml. Most are what you would expect,\nand the defaults are sensible.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "datapack.schema.json describes every setting:\n  { \"threads\": { \"type\": \"integer\", \"default\": 4, \"minimum\": 1 },\n    \"out\":     { \"type\": \"string\",  \"default\": \"results/\" } }",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Forge needs documentation a program can read, such as a JSON schema or an OpenAPI file. Version A: There is nothing a program can read to know the settings, their types or defaults.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "A schema is documentation a program can check.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 153,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0154",
+   "kind": "better",
+   "source": "ab-b-skill",
+   "label": "Pick one",
+   "concept": "agent",
+   "persona": {
+    "id": "relay",
+    "name": "Relay",
+    "who": "an AI coding agent working for a user",
+    "kind": "agent",
+    "role": "user",
+    "level": "daily power user",
+    "goal": "Run the tool for its user and report what happened.",
+    "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+   },
+   "stage": "discover",
+   "artifactKind": "Package listing",
+   "situation": "Two ways to help agents use tidyrun.",
+   "prompt": "Which version works better for Relay?",
+   "choices": [
+    {
+     "label": "Version A",
+     "text": "Agents: see our website for everything you need.",
+     "version": 0
+    },
+    {
+     "label": "Version B",
+     "text": "skills/tidyrun/SKILL.md\n  Use tidyrun to turn instrument files into tables.\n  Commands: tidyrun convert FILE, tidyrun merge A B --out C\n  Results: a CSV file; exit status 0 on success.",
+     "version": 1
+    }
+   ],
+   "answer": 1,
+   "explanation": "Relay needs written instructions for agents, such as an AGENTS.md file or an agent skill. Version A: A website made for people, with nothing written for agents to find and follow.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Make the tool easy to find for those who search by reading.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 154,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0155",
+   "kind": "gains",
+   "source": "ab-c-openapi",
+   "label": "Who gains",
+   "concept": "builders",
+   "stage": "contribute",
+   "change": "Publish openapi.json for the web API.",
+   "prompt": "Who does this change help most?",
+   "choices": [
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Forge",
+     "persona": {
+      "id": "forge",
+      "name": "Forge",
+      "who": "an AI coding agent on the development team",
+      "kind": "agent",
+      "role": "developer",
+      "level": "daily contributor",
+      "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+      "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+     }
+    },
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "Forge needs documentation a program can read, such as a JSON schema or an OpenAPI file. No one else here was missing that.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Agents build from what is written down; write it down.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 155,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0156",
+   "kind": "gains",
+   "source": "ab-c-done",
+   "label": "Who gains",
+   "concept": "builders",
+   "stage": "contribute",
+   "change": "Write in every ticket what “done” means, with the test that checks it.",
+   "prompt": "Who does this change help most?",
+   "choices": [
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Forge",
+     "persona": {
+      "id": "forge",
+      "name": "Forge",
+      "who": "an AI coding agent on the development team",
+      "kind": "agent",
+      "role": "developer",
+      "level": "daily contributor",
+      "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+      "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "Forge needs a written specification, with what “done” means. No one else here was missing that.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Agents build from what is written down; write it down.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 156,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0157",
+   "kind": "gains",
+   "source": "ab-c-agentsmd",
+   "label": "Who gains",
+   "concept": "builders",
+   "stage": "contribute",
+   "change": "Add an AGENTS.md with the setup, test and style commands.",
+   "prompt": "Who does this change help most?",
+   "choices": [
+    {
+     "label": "Leo",
+     "persona": {
+      "id": "leo",
+      "name": "Leo",
+      "who": "a lab scientist",
+      "kind": "human",
+      "role": "user",
+      "level": "occasional visitor",
+      "goal": "Rerun last spring's analysis on new data.",
+      "constraints": "Uses the tool a few times a year and forgets the details between visits. At home on the command line, but not a programmer."
+     }
+    },
+    {
+     "label": "Forge",
+     "persona": {
+      "id": "forge",
+      "name": "Forge",
+      "who": "an AI coding agent on the development team",
+      "kind": "agent",
+      "role": "developer",
+      "level": "daily contributor",
+      "goal": "Build and fix features from the team’s tickets, and open changes for review.",
+      "constraints": "Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "Forge needs written instructions for agents, such as an AGENTS.md file or an agent skill. No one else here was missing that.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Agents build from what is written down; write it down.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 157,
+   "maxAttempts": 1
+  },
+  {
+   "id": "ux-u-0158",
+   "kind": "gains",
+   "source": "ab-c-skill",
+   "label": "Who gains",
+   "concept": "builders",
+   "stage": "contribute",
+   "change": "Publish an agent skill that explains when and how to use the tool.",
+   "prompt": "Who does this change help most?",
+   "choices": [
+    {
+     "label": "Sam",
+     "persona": {
+      "id": "sam",
+      "name": "Sam",
+      "who": "a research software engineer",
+      "kind": "human",
+      "role": "developer",
+      "level": "daily power user",
+      "goal": "Add support for a new file format to the tool.",
+      "constraints": "Knows Python and the domain well, and reads the code. Needs exact behavior: types, defaults, return values, versions."
+     }
+    },
+    {
+     "label": "Relay",
+     "persona": {
+      "id": "relay",
+      "name": "Relay",
+      "who": "an AI coding agent working for a user",
+      "kind": "agent",
+      "role": "user",
+      "level": "daily power user",
+      "goal": "Run the tool for its user and report what happened.",
+      "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
+     }
+    },
+    {
+     "label": "Ana",
+     "persona": {
+      "id": "ana",
+      "name": "Ana",
+      "who": "a first-year grad student",
+      "kind": "human",
+      "role": "user",
+      "level": "first-timer",
+      "goal": "Get the tool running today for her advisor's project.",
+      "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
+     }
+    }
+   ],
+   "answer": 1,
+   "explanation": "Relay needs written instructions for agents, such as an AGENTS.md file or an agent skill. No one else here was missing that.",
+   "review": true,
+   "pool": "agent-builders",
+   "moral": "Agents build from what is written down; write it down.",
+   "level": 3,
+   "difficulty": 3,
+   "serial": 158,
    "maxAttempts": 1
   }
  ]

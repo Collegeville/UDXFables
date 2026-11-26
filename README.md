@@ -26,7 +26,7 @@ Each puzzle shows a journey stage: Discover, Install, First run, Daily use, Get 
 - **Sam**, a research software engineer: a person, a developer, a daily power user.
 - **Relay**, an AI coding agent working for a user: an agent, a user, a daily power user.
 
-Pools add **Noor**, a data analyst who uses a screen reader, and five stakeholders: a sponsor, a line manager, a project manager, a developer on a neighboring team and a teacher from outside.
+Pools add **Noor**, a data analyst who uses a screen reader, **Forge**, an AI coding agent on the development team, and five stakeholders: a sponsor, a line manager, a project manager, a developer on a neighboring team and a teacher from outside.
 
 ## Nothing is a matter of taste: every answer follows from the cast
 
@@ -47,6 +47,7 @@ Later material comes in **pools**, one file each in `tools/pools/` and listed in
 5. **Journey:** what someone needs at this moment, and the order of the steps. Two weeks.
 6. **Stakeholders:** status reports, roadmaps, funding updates and announcements, read by a sponsor, a line manager, a project manager, and people on neighboring teams and outside. Adds five people to the cast. Two weeks, marked for review.
 7. **Tradeoffs:** versions that serve one person at another’s cost, and the one that serves both. Two weeks, marked for review.
+8. **Agents that build:** **Forge**, an AI coding agent on the development team, needs a written specification with what “done” means, tests it can run and read, documentation a program can read (a JSON schema, an OpenAPI file) and instructions written for agents (an AGENTS.md file, an agent skill). The last two also help Relay find and use a tool. Two weeks, marked for review.
 
 ## Phases
 

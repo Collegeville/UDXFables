@@ -36,6 +36,11 @@ const NEEDS = {
   affects: { label: 'what changes for other teams' },
   everyday: { label: 'what it is, in everyday words' },
   join: { label: 'how to take part' },
+  // What an agent needs to build software, and to find and use a tool, beyond what people need.
+  spec: { label: 'a written specification, with what “done” means' },
+  checkable: { label: 'a test command whose result it can read' },
+  'machine-docs': { label: 'documentation a program can read, such as a JSON schema or an OpenAPI file' },
+  'agent-guide': { label: 'written instructions for agents, such as an AGENTS.md file or an agent skill' },
 };
 
 const PERSONAS = {
@@ -69,7 +74,7 @@ const PERSONAS = {
     kind: 'agent', role: 'user', level: 'daily power user',
     goal: 'Run the tool for its user and report what happened.',
     constraints: "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down.",
-    needs: ['machine', 'no-prompt', 'not-visual', 'next-step', 'cause', 'stable', 'version', 'labels', 'keyboard'],
+    needs: ['machine', 'no-prompt', 'not-visual', 'next-step', 'cause', 'stable', 'version', 'labels', 'keyboard', 'machine-docs', 'agent-guide'],
   },
   noor: {
     name: 'Noor',
@@ -78,6 +83,16 @@ const PERSONAS = {
     goal: 'Check this week’s results before the team meeting.',
     constraints: 'Hears the page read aloud, and works from the keyboard, not a mouse. Knows the tool well. A picture, a color or an unlabeled button says nothing unless words say it too.',
     needs: ['not-visual', 'labels', 'keyboard', 'upfront'],
+  },
+  // An agent on the development side. It shares every need an agent has as a user, since it reads
+  // text and works unattended too.
+  forge: {
+    name: 'Forge',
+    who: 'an AI coding agent on the development team',
+    kind: 'agent', role: 'developer', level: 'daily contributor',
+    goal: 'Build and fix features from the team’s tickets, and open changes for review.',
+    constraints: 'Works from what is written in the repository and the ticket. Runs commands and reads their output, but can’t ask a colleague mid-task. Finds tools and conventions only where agents look for them.',
+    needs: ['spec', 'checkable', 'machine-docs', 'agent-guide', 'reference', 'cause', 'stable', 'version', 'machine', 'no-prompt', 'not-visual', 'labels', 'keyboard'],
   },
   // Stakeholders: the people a project answers to and works with.
   imani: {

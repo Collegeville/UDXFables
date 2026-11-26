@@ -149,6 +149,7 @@
         journey: 'The journey',
         stakeholders: 'Stakeholders',
         tradeoffs: 'Tradeoffs',
+        builders: 'Agents that build',
       },
       help: `
         <h2>How to play</h2>

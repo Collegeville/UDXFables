@@ -75,13 +75,13 @@ const Q = {
       .map((x) => ({ x, who: cast.filter((q) => hits(x.fails, q).length) }))
       .filter((o) => o.who.length);
     const aside = others.length ? ` The part ${quote(fill(others[0].x.text, tool))} doesn't trouble ${p.name}, though it would let ${others[0].who.map((q) => PERSONAS[q].name).join(' and ')} down.` : '';
-    const concept = persona === 'relay' ? 'agent' : needs.includes('stable') ? 'consistency' : a.concept;
+    const concept = PERSONAS[persona].kind === 'agent' && persona === 'relay' ? 'agent' : needs.includes('stable') ? 'consistency' : a.concept;
     return {
       kind: 'failure', source: a.key, label: 'Tap it', concept, persona: personaCard(persona), stage: a.stage, artifactKind: a.kind,
       prompt: `Tap the part that lets ${p.name} down.`,
       choices: a.parts.map((x) => ({ label: fill(x.text, tool), ...(x.look && { look: x.look }) })), answer,
       explanation: `${p.name} needs ${needList(needs)}. ${fill(a.parts[answer].note, tool)}${aside}`,
-      review: persona === 'relay', failsNeeds: needs,
+      review: PERSONAS[persona].kind === 'agent', failsNeeds: needs,
     };
   },
 
@@ -99,7 +99,7 @@ const Q = {
       prompt: `Which version works better for ${p.name}?`,
       choices: order.map((v, k) => ({ label: `Version ${LETTERS[k]}`, text: fill(b.versions[v].text, tool), version: v })), answer,
       explanation: `${p.name} needs ${needList(p.needs.filter((n) => order.some((v) => b.versions[v].fails[n])))}. ${why.join(' ')}`,
-      review: persona === 'relay',
+      review: PERSONAS[persona].kind === 'agent',
     };
   },
 
@@ -117,7 +117,7 @@ const Q = {
       prompt: 'It serves one of these people well. Which one?',
       choices: order.map((q) => ({ label: PERSONAS[q].name, persona: personaCard(q) })), answer: order.indexOf(target),
       explanation: `It fits ${PERSONAS[target].name}'s needs. ${why.join(' ')}`,
-      review: order.includes('relay'),
+      review: order.some((q) => PERSONAS[q].kind === 'agent'),
     };
   },
 
@@ -186,7 +186,7 @@ Object.assign(Q, {
       kind: 'both', source: b.key, label: 'For both', concept: 'tradeoffs', personas: pair.map(personaCard), stage: b.stage, artifactKind: b.kind,
       situation: fill(b.situation, tool), prompt: `Which version works for both ${names.join(' and ')}?`,
       choices: order.map((v, k) => ({ label: `Version ${LETTERS[k]}`, text: fill(b.versions[v].text, tool), version: v })), answer: order.indexOf(ok[0][0]),
-      explanation: why.join(' '), review: pair.includes('relay'),
+      explanation: why.join(' '), review: pair.some((q) => PERSONAS[q].kind === 'agent'),
     };
   },
   // One version: who of these does it let down?
@@ -199,7 +199,7 @@ Object.assign(Q, {
       kind: 'loses', source: b.key, label: 'Who loses', concept: 'tradeoffs', stage: b.stage, artifactKind: b.kind, version: v,
       situation: fill(b.situation, tool), text: fill(b.versions[v].text, tool), prompt: 'Suppose this version is chosen. Who loses out?',
       choices: order.map((p) => ({ label: PERSONAS[p].name, persona: personaCard(p) })), answer: order.indexOf(down[0]),
-      explanation: `${PERSONAS[down[0]].name} needs ${NEEDS[need].label}. ${fill(b.versions[v].fails[need], tool)} The others get what they need from it.`, review: people.includes('relay'),
+      explanation: `${PERSONAS[down[0]].name} needs ${NEEDS[need].label}. ${fill(b.versions[v].fails[need], tool)} The others get what they need from it.`, review: people.some((q) => PERSONAS[q].kind === 'agent'),
     };
   },
   // A change, and several people: whose need does it meet?
@@ -211,7 +211,7 @@ Object.assign(Q, {
     return {
       kind: 'gains', source: c.key, label: 'Who gains', concept: 'stakeholders', stage: 'daily-use', change: fill(c.text, tool), prompt: 'Who does this change help most?',
       choices: order.map((p) => ({ label: PERSONAS[p].name, persona: personaCard(p) })), answer: order.indexOf(up[0]),
-      explanation: `${PERSONAS[up[0]].name} needs ${NEEDS[need].label}. No one else here was missing that.`, review: people.includes('relay'), ...extra,
+      explanation: `${PERSONAS[up[0]].name} needs ${NEEDS[need].label}. No one else here was missing that.`, review: people.some((q) => PERSONAS[q].kind === 'agent'), ...extra,
     };
   },
 });
