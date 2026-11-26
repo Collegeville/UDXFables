@@ -573,8 +573,21 @@ function build() {
   const numberedUnlimited = Fables.assignSerials([...unlimited, ...poolUnlimiteds]).map((p) => ({ id: `ux-u-${String(p.serial).padStart(4, '0')}`, ...tidy(p), maxAttempts: Math.max(1, Math.min(2, p.choices.length - 2)) }));
   const everyone = Object.keys(PERSONAS).map(personaCard);
   const bank = { game: 'UDXFables', seed: SEED, generator: 'build-bank.js v2', firstDay: FIRST_MONDAY, cast: everyone, stages: STAGES, daily: numberedDaily, unlimited: numberedUnlimited };
-  Fables.assertBank(bank);
-  return bank;
+  // Puzzle versions: compared with the bank being replaced, a puzzle whose content changed goes up one.
+  const versioned = Fables.versionPuzzles(bank, committedBank());
+  Fables.assertBank(versioned);
+  return versioned;
+}
+
+// The bank in puzzles/bank.js now, or null before the first build.
+function committedBank() {
+  try {
+    const sandbox = {};
+    new Function('window', require('node:fs').readFileSync(join(ROOT, 'puzzles', 'bank.js'), 'utf8'))(sandbox);
+    return sandbox.UDXFABLES_BANK ?? null;
+  } catch {
+    return null;
+  }
 }
 
 module.exports = { build, Q, CANDIDATES, CAPSTONES, withCast, poolCandidates };

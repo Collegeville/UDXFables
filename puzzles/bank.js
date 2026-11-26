@@ -193,7 +193,8 @@ window.UDXFABLES_BANK = {
    "explanation": "It fits Sam's needs. No example of the new usage for Leo to copy. Version numbers, issue numbers and “breaking” assume you already know the tool; Ana doesn't yet.",
    "review": false,
    "moral": "Good depends on who it is for.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0002",
@@ -243,7 +244,8 @@ window.UDXFABLES_BANK = {
    "explanation": "Ana needs what to have before starting. Version A: It doesn't say which Python is needed; on an old Python the install fails with a confusing error.",
    "review": false,
    "moral": "The first five minutes decide whether there is a sixth.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0003",
@@ -294,7 +296,8 @@ window.UDXFABLES_BANK = {
    "explanation": "Ana needs plain words, with any jargon explained and a next step after an error. A bare code. It doesn't say that the access token has expired, or how to get a new one.",
    "review": false,
    "moral": "An error message is help at the moment it is needed most.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0004",
@@ -348,7 +351,8 @@ window.UDXFABLES_BANK = {
    "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. “The usual dependencies” is not a list, and there's no exact command to run. The part “If it works you'll see a green check ✔.” doesn't trouble Ana, though it would let Relay down.",
    "review": false,
    "moral": "Tell newcomers exactly what to type, and tell agents in words when it worked.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0005",
@@ -399,7 +403,8 @@ window.UDXFABLES_BANK = {
    "explanation": "Leo needs names and behavior that stay the same. The same flag means “overwrite” in one command and “delete the raw data too” in another: a surprise that can destroy data.",
    "review": false,
    "moral": "Every surprise costs someone a guess.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0006",
@@ -449,7 +454,8 @@ window.UDXFABLES_BANK = {
    "explanation": "Relay needs which version does what. Version B: You can't tell whether the bug you hit is fixed, or whether anything you rely on changed.",
    "review": true,
    "moral": "An agent can only act on what is written down.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0007",
@@ -579,7 +585,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2026-11-29",
    "level": "capstone",
-   "serial": 7
+   "serial": 7,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0008",
@@ -648,7 +655,8 @@ window.UDXFABLES_BANK = {
    "explanation": "It fits Sam's needs. No worked example: Leo, back after months away, has to work out the call from the signature. Type hints and exception names are jargon to a first-timer like Ana.",
    "review": false,
    "moral": "Good depends on who it is for.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0009",
@@ -703,7 +711,8 @@ window.UDXFABLES_BANK = {
    "explanation": "Leo needs a next step after an error. Version B: It gives no next step. Version C: It finds the problem but gives no next step.",
    "review": false,
    "moral": "An error message is help at the moment it is needed most.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0010",
@@ -754,7 +763,8 @@ window.UDXFABLES_BANK = {
    "explanation": "Leo needs a next step after an error. A bare code. It doesn't say that the access token has expired, or how to get a new one.",
    "review": false,
    "moral": "An error message is help at the moment it is needed most.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0011",
@@ -808,7 +818,8 @@ window.UDXFABLES_BANK = {
    "explanation": "Ana needs a quick first success. A newcomer wants one working result first. Three documents before the first command buries it.",
    "review": false,
    "moral": "The first five minutes decide whether there is a sixth.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0012",
@@ -859,7 +870,8 @@ window.UDXFABLES_BANK = {
    "explanation": "Leo needs names and behavior that stay the same. --quiet changed meaning between releases. Scripts and agents that relied on it now get output they did not expect. The part “The run command now writes a table; it used to write a list.” doesn't trouble Leo, though it would let Sam and Relay down.",
    "review": false,
    "moral": "Every surprise costs someone a guess.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0013",
@@ -907,7 +919,8 @@ window.UDXFABLES_BANK = {
    "explanation": "Relay needs meaning in words, not color, symbols or layout. Status carried by symbols laid out across a line: an agent can't reliably tell which step failed.",
    "review": true,
    "moral": "An agent can only act on what is written down.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0014",
@@ -1025,7 +1038,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2026-12-06",
    "level": "capstone",
-   "serial": 14
+   "serial": 14,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0015",
@@ -1081,7 +1095,8 @@ window.UDXFABLES_BANK = {
    "explanation": "It fits Leo's needs. Raw JSON with no explanation is hard going for a newcomer like Ana.",
    "review": false,
    "moral": "An agent can only act on what is written down.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0016",
@@ -1131,7 +1146,8 @@ window.UDXFABLES_BANK = {
    "explanation": "Sam needs which version does what. Version B: You can't tell whether the bug you hit is fixed, or whether anything you rely on changed.",
    "review": false,
    "moral": "Every surprise costs someone a guess.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0017",
@@ -1182,7 +1198,8 @@ window.UDXFABLES_BANK = {
    "explanation": "Ana needs a next step after an error. It names no cause and no next step, and trying again will fail the same way. The part “exit status 0” doesn't trouble Ana, though it would let Relay down.",
    "review": false,
    "moral": "An error message is help at the moment it is needed most.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0018",
@@ -1233,7 +1250,8 @@ window.UDXFABLES_BANK = {
    "explanation": "Ana needs what to have before starting. It assumes a C compiler and make are already installed, and never says so. A newcomer gets “command not found” here. The part “4. Answer the setup questions (y/n) to finish.” doesn't trouble Ana, though it would let Relay down.",
    "review": false,
    "moral": "Every unstated prerequisite is a newcomer stuck on step two.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0019",
@@ -1284,7 +1302,8 @@ window.UDXFABLES_BANK = {
    "explanation": "Sam needs names and behavior that stay the same. The same flag means “overwrite” in one command and “delete the raw data too” in another: a surprise that can destroy data.",
    "review": false,
    "moral": "Every surprise costs someone a guess.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0020",
@@ -1334,7 +1353,8 @@ window.UDXFABLES_BANK = {
    "explanation": "Relay needs output a program can read. Version B: A sentence with an emoji: a program has to guess how to pull the numbers out.",
    "review": true,
    "moral": "An agent can only act on what is written down.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0021",
@@ -1464,7 +1484,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2026-12-13",
    "level": "capstone",
-   "serial": 21
+   "serial": 21,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0022",
@@ -1533,7 +1554,8 @@ window.UDXFABLES_BANK = {
    "explanation": "It fits Leo's needs. Nothing on what to install first, so Ana would be stuck before the first line. No types, defaults or return values, which Sam needs to extend the tool.",
    "review": false,
    "moral": "Good depends on who it is for.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0023",
@@ -1583,7 +1605,8 @@ window.UDXFABLES_BANK = {
    "explanation": "Sam needs names and behavior that stay the same. Version A: Three spellings for one idea: whoever learned one will guess wrong on the others.",
    "review": false,
    "moral": "Every surprise costs someone a guess.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0024",
@@ -1634,7 +1657,8 @@ window.UDXFABLES_BANK = {
    "explanation": "Sam needs the cause of an error. It doesn't say which value, on which line, or what was expected.",
    "review": false,
    "moral": "An error message is help at the moment it is needed most.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0025",
@@ -1685,7 +1709,8 @@ window.UDXFABLES_BANK = {
    "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. Which folder, which “path”, and how? A newcomer has nothing concrete to do.",
    "review": false,
    "moral": "The first five minutes decide whether there is a sixth.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0026",
@@ -1736,7 +1761,8 @@ window.UDXFABLES_BANK = {
    "explanation": "Leo needs names and behavior that stay the same. One command says --out and the next says --output for the same thing. A returning user, or an agent, will guess wrong.",
    "review": false,
    "moral": "Every surprise costs someone a guess.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0027",
@@ -1784,7 +1810,8 @@ window.UDXFABLES_BANK = {
    "explanation": "Relay needs output a program can read. An HTML page with a picture: a program calling the API needs data it can read.",
    "review": true,
    "moral": "An agent can only act on what is written down.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0028",
@@ -1914,7 +1941,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2026-12-20",
    "level": "capstone",
-   "serial": 28
+   "serial": 28,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0029",
@@ -1984,7 +2012,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "community",
    "moral": "Structured answers are for structured readers.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0030",
@@ -2035,7 +2064,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "Choices cost attention.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0031",
@@ -2095,7 +2125,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "screens",
    "moral": "If the only way in is a drag, some people stay outside.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0032",
@@ -2148,7 +2179,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "journey",
    "moral": "“Try again” is not a reason.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0033",
@@ -2203,7 +2235,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "stakeholders",
    "moral": "Announce it for the people who were not in the room.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0034",
@@ -2271,7 +2304,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "tradeoffs",
    "moral": "Guard the person without locking out the program.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0035",
@@ -2430,7 +2464,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2026-12-27",
    "level": "capstone",
-   "serial": 35
+   "serial": 35,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0036",
@@ -2483,7 +2518,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "journey",
    "moral": "If they can’t tell what it is, they can’t tell it is for them.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0037",
@@ -2534,7 +2570,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "stakeholders",
    "moral": "A decision needs a question and a date.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0038",
@@ -2606,7 +2643,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "tradeoffs",
    "moral": "Lead with the common case; link the rest.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0039",
@@ -2658,7 +2696,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "agent-builders",
    "moral": "A test result has to reach whoever made the change, in a form they can read.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0040",
@@ -2713,7 +2752,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "community",
    "moral": "Feedback that cannot be acted on is only a verdict.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0041",
@@ -2768,7 +2808,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "Every field is a reason to stop.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0042",
@@ -2907,7 +2948,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2027-01-03",
    "level": "capstone",
-   "serial": 42
+   "serial": 42,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0043",
@@ -2977,7 +3019,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "stakeholders",
    "moral": "A sponsor reads for the difference and the decision.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0044",
@@ -3045,7 +3088,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "tradeoffs",
    "moral": "Move forward and leave a bridge.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0045",
@@ -3100,7 +3144,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "agent-builders",
    "moral": "A ticket says what to build only when it says what done means.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0046",
@@ -3155,7 +3200,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "community",
    "moral": "A “good first issue” is one a first-timer can start.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0047",
@@ -3207,7 +3253,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "When things go wrong, offer one good way out.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0048",
@@ -3267,7 +3314,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "screens",
    "moral": "An update screen has one question to answer: what now?",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0049",
@@ -3400,7 +3448,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2027-01-10",
    "level": "capstone",
-   "serial": 49
+   "serial": 49,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0050",
@@ -3472,7 +3521,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "tradeoffs",
    "moral": "One example and one signature: room for both.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0051",
@@ -3523,7 +3573,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "agent-builders",
    "moral": "Done is a test, not a feeling.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0052",
@@ -3583,7 +3634,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "screens",
    "moral": "An update screen has one question to answer: what now?",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0053",
@@ -3636,7 +3688,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "journey",
    "moral": "Examples start a plugin; a reference finishes it.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0054",
@@ -3691,7 +3744,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "community",
    "moral": "An answer is written for the person who asked, and everyone after.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0055",
@@ -3746,7 +3800,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "Start small, and let people ask for more.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0056",
@@ -3885,7 +3940,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2027-01-17",
    "level": "capstone",
-   "serial": 56
+   "serial": 56,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0057",
@@ -3955,7 +4011,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "transitions",
    "moral": "Short steps serve the person who only wants to get back to work.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0058",
@@ -4006,7 +4063,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "screens",
    "moral": "A picture of a thing is not its name.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0059",
@@ -4064,7 +4122,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "journey",
    "moral": "People arrive one step at a time.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0060",
@@ -4119,7 +4178,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "stakeholders",
    "moral": "A roadmap without dates or doors is a wish list.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0061",
@@ -4174,7 +4234,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "community",
    "moral": "Feedback that cannot be acted on is only a verdict.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0062",
@@ -4225,7 +4286,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "Give every action a key.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0063",
@@ -4364,7 +4426,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2027-01-24",
    "level": "capstone",
-   "serial": 63
+   "serial": 63,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0064",
@@ -4417,7 +4480,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "journey",
    "moral": "Before the first step comes step zero.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0065",
@@ -4468,7 +4532,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "stakeholders",
    "moral": "Tell your neighbors before you move the fence.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0066",
@@ -4540,7 +4605,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "tradeoffs",
    "moral": "Move forward and leave a bridge.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0067",
@@ -4592,7 +4658,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "agent-builders",
    "moral": "Let a program ask a tool what it can do.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0068",
@@ -4644,7 +4711,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "transitions",
    "moral": "Retiring something is a promise to say what comes next.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0069",
@@ -4699,7 +4767,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "community",
    "moral": "Ask for what you need in words the reporter knows.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0070",
@@ -4839,7 +4908,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2027-01-31",
    "level": "capstone",
-   "serial": 70
+   "serial": 70,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0071",
@@ -4909,7 +4979,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "stakeholders",
    "moral": "A plan is for the person who has to keep it.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0072",
@@ -4977,7 +5048,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "tradeoffs",
    "moral": "Lead with the common case; link the rest.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0073",
@@ -5029,7 +5101,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "agent-builders",
    "moral": "A goal you can’t test is a wish.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0074",
@@ -5089,7 +5162,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "screens",
    "moral": "Ask for one thing, then the next.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0075",
@@ -5144,7 +5218,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "transitions",
    "moral": "An upgrade you can’t undo is one people will put off.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0076",
@@ -5195,7 +5270,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "community",
    "moral": "Make reporting something a script can do.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0077",
@@ -5335,7 +5411,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2027-02-07",
    "level": "capstone",
-   "serial": 77
+   "serial": 77,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0078",
@@ -5405,7 +5482,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "community",
    "moral": "A specification speaks clearly to those who need one.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0079",
@@ -5456,7 +5534,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "Start with one thing.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0080",
@@ -5514,7 +5593,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "journey",
    "moral": "Trust is the last step, not the first.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0081",
@@ -5574,7 +5654,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "screens",
    "moral": "Ask for one thing, then the next.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0082",
@@ -5626,7 +5707,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "transitions",
    "moral": "Silence that looks like success is the costliest kind of change.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0083",
@@ -5682,7 +5764,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "community",
    "moral": "A reply is finished when the person knows what to do.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0084",
@@ -5822,7 +5905,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2027-02-14",
    "level": "capstone",
-   "serial": 84
+   "serial": 84,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0085",
@@ -5892,7 +5976,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "screens",
    "moral": "One question to a screen is a guide rail for a beginner.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0086",
@@ -5943,7 +6028,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "agent-builders",
    "moral": "Agents read what is written for them.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0087",
@@ -5998,7 +6084,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "stakeholders",
    "moral": "A status report has several readers; give each a line.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0088",
@@ -6066,7 +6153,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "tradeoffs",
    "moral": "Plain and exact can share a line.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0089",
@@ -6121,7 +6209,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "community",
    "moral": "Every reply should leave the person able to take the next step.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0090",
@@ -6176,7 +6265,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "transitions",
    "moral": "Old data is part of the product.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0091",
@@ -6316,7 +6406,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2027-02-21",
    "level": "capstone",
-   "serial": 91
+   "serial": 91,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0092",
@@ -6386,7 +6477,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "agent-builders",
    "moral": "Instructions for agents are a new kind of documentation, with its own readers.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0093",
@@ -6439,7 +6531,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "journey",
    "moral": "A returning user needs a reminder, not a course.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0094",
@@ -6494,7 +6587,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "stakeholders",
    "moral": "Announce it for the people who were not in the room.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0095",
@@ -6549,7 +6643,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "transitions",
    "moral": "A migration guide that skips the mapping is only an announcement.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0096",
@@ -6604,7 +6699,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "A control with no name is a wall.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0097",
@@ -6659,7 +6755,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "transitions",
    "moral": "A warning is only useful to someone who can tell what it warns about.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0098",
@@ -6798,7 +6895,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2027-02-28",
    "level": "capstone",
-   "serial": 98
+   "serial": 98,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0099",
@@ -6868,7 +6966,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "screens",
    "moral": "A screen made for an expert should be found by experts only.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0100",
@@ -6921,7 +7020,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "journey",
    "moral": "A diagnosis is not a treatment.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0101",
@@ -6976,7 +7076,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "Teach one thing, then the next.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0102",
@@ -7044,7 +7145,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "tradeoffs",
    "moral": "One example and one signature: room for both.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0103",
@@ -7099,7 +7201,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "transitions",
    "moral": "A warning is only useful to someone who can tell what it warns about.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0104",
@@ -7150,7 +7253,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "Say what the picture says.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0105",
@@ -7289,7 +7393,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2027-03-07",
    "level": "capstone",
-   "serial": 105
+   "serial": 105,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0106",
@@ -7359,7 +7464,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "agent-builders",
    "moral": "A friendly tour can leave out everyone who can’t see it.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0107",
@@ -7410,7 +7516,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "screens",
    "moral": "Put the news where reading starts.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0108",
@@ -7465,7 +7572,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "community",
    "moral": "A good FAQ answers the question in the asker’s words.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0109",
@@ -7520,7 +7628,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "stakeholders",
    "moral": "End a request with the request.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0110",
@@ -7575,7 +7684,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "Start small, and let people ask for more.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0111",
@@ -7626,7 +7736,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "transitions",
    "moral": "“Recent” is not a version number.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0112",
@@ -7765,7 +7876,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2027-03-14",
    "level": "capstone",
-   "serial": 112
+   "serial": 112,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0113",
@@ -7837,7 +7949,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "tradeoffs",
    "moral": "Guard the person without locking out the program.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0114",
@@ -7888,7 +8001,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "community",
    "moral": "Lead with what people must do.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0115",
@@ -7943,7 +8057,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "Make the simple request simple.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0116",
@@ -7998,7 +8113,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "transitions",
    "moral": "Help for a tangled setup has to untangle it, not name the knots.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0117",
@@ -8053,7 +8169,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "Not everyone holds a mouse.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0118",
@@ -8104,7 +8221,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "transitions",
    "moral": "Unattended means nobody is there to say yes.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0119",
@@ -8243,7 +8361,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2027-03-21",
    "level": "capstone",
-   "serial": 119
+   "serial": 119,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0120",
@@ -8313,7 +8432,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "One step at a time is a kindness to a beginner.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0121",
@@ -8364,7 +8484,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "transitions",
    "moral": "One line before and one line after beats a paragraph.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0122",
@@ -8419,7 +8540,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "The fastest path should not be the only path.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0123",
@@ -8474,7 +8596,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "transitions",
    "moral": "The step that says “as needed” is the step nobody can follow.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0124",
@@ -8526,7 +8649,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "agent-builders",
    "moral": "Document an interface twice: once for people, once for programs.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0125",
@@ -8581,7 +8705,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "community",
    "moral": "A good FAQ answers the question in the asker’s words.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0126",
@@ -8725,7 +8850,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2027-03-28",
    "level": "capstone",
-   "serial": 126
+   "serial": 126,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0127",
@@ -8795,7 +8921,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "community",
    "moral": "Recipes serve the cook who comes back twice a year.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0128",
@@ -8846,7 +8973,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "What is heard first matters most.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0129",
@@ -8901,7 +9029,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "transitions",
    "moral": "“Modernized” is what it meant to the author, not to the reader.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0130",
@@ -8956,7 +9085,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "community",
    "moral": "“Solved, thanks!” solves it for one person.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0131",
@@ -9014,7 +9144,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "journey",
    "moral": "Returning is a journey of its own.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0132",
@@ -9083,7 +9214,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "stakeholders",
    "moral": "Every reader of a report wants a different line of it.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0133",
@@ -9271,7 +9403,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2027-04-04",
    "level": "capstone",
-   "serial": 133
+   "serial": 133,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0134",
@@ -9341,7 +9474,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "transitions",
    "moral": "Output made for programs should say everything, and need no explaining to them.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0135",
@@ -9392,7 +9526,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "community",
    "moral": "A known problem needs a known version.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0136",
@@ -9444,7 +9579,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "When things go wrong, offer one good way out.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0137",
@@ -9499,7 +9635,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "transitions",
    "moral": "An upgrade you can’t undo is one people will put off.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0138",
@@ -9571,7 +9708,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "tradeoffs",
    "moral": "An alert has to reach everyone it is for.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0139",
@@ -9640,7 +9778,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "agent-builders",
    "moral": "Agents build from what is written down; write it down.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0140",
@@ -9790,7 +9929,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2027-04-11",
    "level": "capstone",
-   "serial": 140
+   "serial": 140,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0141",
@@ -9860,7 +10000,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "One reader’s noise is another’s interface.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0142",
@@ -9916,7 +10057,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "transitions",
    "moral": "A deprecation needs a date and a destination.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0143",
@@ -9971,7 +10113,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "community",
    "moral": "Help that needs insider words only helps insiders.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0144",
@@ -10026,7 +10169,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "A chart without words is a chart for some.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0145",
@@ -10086,7 +10230,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "screens",
    "moral": "Say the result; then draw it.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0146",
@@ -10139,7 +10284,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "journey",
    "moral": "A question needs someone to ask.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0147",
@@ -10298,7 +10444,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2027-04-18",
    "level": "capstone",
-   "serial": 147
+   "serial": 147,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0148",
@@ -10368,7 +10515,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "community",
    "moral": "Plain steps welcome the people who need help most.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0149",
@@ -10419,7 +10567,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "Color can help; it can’t be the only one talking.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0150",
@@ -10474,7 +10623,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "transitions",
    "moral": "A compatibility check should end with something to do.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0151",
@@ -10529,7 +10679,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "community",
    "moral": "“Solved, thanks!” solves it for one person.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0152",
@@ -10584,7 +10735,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "stakeholders",
    "moral": "A roadmap without dates or doors is a wish list.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0153",
@@ -10652,7 +10804,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "tradeoffs",
    "moral": "An alert has to reach everyone it is for.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0154",
@@ -10805,7 +10958,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2027-04-25",
    "level": "capstone",
-   "serial": 154
+   "serial": 154,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0155",
@@ -10875,7 +11029,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "transitions",
    "moral": "A precise table is a gift to some readers and a wall to others.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0156",
@@ -10926,7 +11081,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "community",
    "moral": "Contributors build against an interface, not an attitude.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0157",
@@ -10978,7 +11134,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "transitions",
    "moral": "Retiring something is a promise to say what comes next.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0158",
@@ -11033,7 +11190,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "Not everyone holds a mouse.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0159",
@@ -11101,7 +11259,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "agent-builders",
    "moral": "Write it for people, and publish it for programs.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0160",
@@ -11152,7 +11311,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "screens",
    "moral": "An empty screen is a chance to say what comes first.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0161",
@@ -11296,7 +11456,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2027-05-02",
    "level": "capstone",
-   "serial": 161
+   "serial": 161,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0162",
@@ -11366,7 +11527,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "A dense reference is a good tool in the right hands.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0163",
@@ -11417,7 +11579,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "transitions",
    "moral": "Put what breaks before what shines.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0164",
@@ -11472,7 +11635,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "community",
    "moral": "An answer is written for the person who asked, and everyone after.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0165",
@@ -11527,7 +11691,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "Every field is a reason to stop.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0166",
@@ -11585,7 +11750,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "journey",
    "moral": "Contributors are grown from users.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0167",
@@ -11654,7 +11820,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "stakeholders",
    "moral": "Every reader of a report wants a different line of it.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0168",
@@ -11846,7 +12013,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2027-05-09",
    "level": "capstone",
-   "serial": 168
+   "serial": 168,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0169",
@@ -11916,7 +12084,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "Words in order serve anyone who listens.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0170",
@@ -11967,7 +12136,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "community",
    "moral": "Show it once, and nobody has to ask twice.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0171",
@@ -12022,7 +12192,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "transitions",
    "moral": "A compatibility check should end with something to do.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0172",
@@ -12077,7 +12248,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "community",
    "moral": "Ask for what you need in words the reporter knows.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0173",
@@ -12145,7 +12317,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "tradeoffs",
    "moral": "Show a little, and keep the rest one step away.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0174",
@@ -12200,7 +12373,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "agent-builders",
    "moral": "A tool that agents can’t find is a tool their users won’t use.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0175",
@@ -12350,7 +12524,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2027-05-16",
    "level": "capstone",
-   "serial": 175
+   "serial": 175,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0176",
@@ -12420,7 +12595,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "transitions",
    "moral": "Returning users need a bridge from what they remember.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0177",
@@ -12471,7 +12647,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "transitions",
    "moral": "Developers upgrade from a list, not a story.",
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0178",
@@ -12526,7 +12703,8 @@ window.UDXFABLES_BANK = {
    "review": false,
    "pool": "community",
    "moral": "Status should say what it means for the person waiting.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0179",
@@ -12581,7 +12759,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "accessibility",
    "moral": "Teach one thing, then the next.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0180",
@@ -12641,7 +12820,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "screens",
    "moral": "If the only way in is a drag, some people stay outside.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0181",
@@ -12694,7 +12874,8 @@ window.UDXFABLES_BANK = {
    "review": true,
    "pool": "journey",
    "moral": "Say it in words, and everyone can pass it on.",
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-d-0182",
@@ -12853,7 +13034,8 @@ window.UDXFABLES_BANK = {
    "capstone": true,
    "date": "2027-05-23",
    "level": "capstone",
-   "serial": 182
+   "serial": 182,
+   "puzzleVersion": 1
   }
  ],
  "unlimited": [
@@ -12915,7 +13097,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 1,
    "moral": "Good depends on who it is for.",
    "serial": 1,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0002",
@@ -12975,7 +13158,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 1,
    "moral": "Good depends on who it is for.",
    "serial": 2,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0003",
@@ -13035,7 +13219,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 1,
    "moral": "Good depends on who it is for.",
    "serial": 3,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0004",
@@ -13095,7 +13280,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 1,
    "moral": "Good depends on who it is for.",
    "serial": 4,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0005",
@@ -13136,7 +13322,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 1,
    "moral": "Good depends on who it is for.",
    "serial": 5,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0006",
@@ -13177,7 +13364,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 1,
    "moral": "Good depends on who it is for.",
    "serial": 6,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0007",
@@ -13218,7 +13406,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 1,
    "moral": "Good depends on who it is for.",
    "serial": 7,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0008",
@@ -13263,7 +13452,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 1,
    "moral": "One README, four readers: each trips on a different line.",
    "serial": 8,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0009",
@@ -13308,7 +13498,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 1,
    "moral": "One README, four readers: each trips on a different line.",
    "serial": 9,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0010",
@@ -13350,7 +13541,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 1,
    "moral": "Say what it does, then say what to do first.",
    "serial": 10,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0011",
@@ -13382,7 +13574,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 1,
    "moral": "Good depends on who it is for.",
    "serial": 11,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0012",
@@ -13414,7 +13607,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 1,
    "moral": "Good depends on who it is for.",
    "serial": 12,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0013",
@@ -13446,7 +13640,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 1,
    "moral": "Good depends on who it is for.",
    "serial": 13,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0014",
@@ -13478,7 +13673,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 1,
    "moral": "Good depends on who it is for.",
    "serial": 14,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0015",
@@ -13510,7 +13706,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 1,
    "moral": "Good depends on who it is for.",
    "serial": 15,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0016",
@@ -13551,7 +13748,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 2,
    "moral": "Put what they need first where they look first.",
    "serial": 16,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0017",
@@ -13592,7 +13790,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 2,
    "moral": "Put what they need first where they look first.",
    "serial": 17,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0018",
@@ -13633,7 +13832,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 2,
    "moral": "Put what they need first where they look first.",
    "serial": 18,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0019",
@@ -13674,7 +13874,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 2,
    "moral": "Put what they need first where they look first.",
    "serial": 19,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0020",
@@ -13715,7 +13916,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 2,
    "moral": "Put what they need first where they look first.",
    "serial": 20,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0021",
@@ -13756,7 +13958,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 2,
    "moral": "Put what they need first where they look first.",
    "serial": 21,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0022",
@@ -13802,7 +14005,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 3,
    "moral": "An error message is help at the moment it is needed most.",
    "serial": 22,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0023",
@@ -13848,7 +14052,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 3,
    "moral": "An error message is help at the moment it is needed most.",
    "serial": 23,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0024",
@@ -13890,7 +14095,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 3,
    "moral": "An error message is help at the moment it is needed most.",
    "serial": 24,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0025",
@@ -13932,7 +14138,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 3,
    "moral": "An error message is help at the moment it is needed most.",
    "serial": 25,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0026",
@@ -13974,7 +14181,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 3,
    "moral": "An error message is help at the moment it is needed most.",
    "serial": 26,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0027",
@@ -14016,7 +14224,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 3,
    "moral": "An error message is help at the moment it is needed most.",
    "serial": 27,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0028",
@@ -14058,7 +14267,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 3,
    "moral": "An error message is help at the moment it is needed most.",
    "serial": 28,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0029",
@@ -14097,7 +14307,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 3,
    "moral": "Report the problem in the user’s terms, not the code’s.",
    "serial": 29,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0030",
@@ -14136,7 +14347,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 3,
    "moral": "Report the problem in the user’s terms, not the code’s.",
    "serial": 30,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0031",
@@ -14178,7 +14390,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 3,
    "moral": "An error message is help at the moment it is needed most.",
    "serial": 31,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0032",
@@ -14220,7 +14433,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 3,
    "moral": "An error message is help at the moment it is needed most.",
    "serial": 32,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0033",
@@ -14262,7 +14476,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 3,
    "moral": "An error message is help at the moment it is needed most.",
    "serial": 33,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0034",
@@ -14322,7 +14537,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 4,
    "moral": "The first five minutes decide whether there is a sixth.",
    "serial": 34,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0035",
@@ -14382,7 +14598,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 4,
    "moral": "The first five minutes decide whether there is a sixth.",
    "serial": 35,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0036",
@@ -14424,7 +14641,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 4,
    "moral": "Every unstated prerequisite is a newcomer stuck on step two.",
    "serial": 36,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0037",
@@ -14469,7 +14687,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 4,
    "moral": "Tell newcomers exactly what to type, and tell agents in words when it worked.",
    "serial": 37,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0038",
@@ -14514,7 +14733,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 4,
    "moral": "The first five minutes decide whether there is a sixth.",
    "serial": 38,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0039",
@@ -14556,7 +14776,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 4,
    "moral": "The first five minutes decide whether there is a sixth.",
    "serial": 39,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0040",
@@ -14598,7 +14819,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 5,
    "moral": "Every surprise costs someone a guess.",
    "serial": 40,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0041",
@@ -14645,7 +14867,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 6,
    "moral": "An agent can only act on what is written down.",
    "serial": 41,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0042",
@@ -14705,7 +14928,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 6,
    "moral": "An agent can only act on what is written down.",
    "serial": 42,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0043",
@@ -14765,7 +14989,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 6,
    "moral": "An agent can only act on what is written down.",
    "serial": 43,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0044",
@@ -14812,7 +15037,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 6,
    "moral": "An agent can only act on what is written down.",
    "serial": 44,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0045",
@@ -14858,7 +15084,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 6,
    "moral": "An agent can only act on what is written down.",
    "serial": 45,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0046",
@@ -14899,7 +15126,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 6,
    "moral": "An agent can only act on what is written down.",
    "serial": 46,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0047",
@@ -14940,7 +15168,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 6,
    "moral": "An agent can only act on what is written down.",
    "serial": 47,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0048",
@@ -14985,7 +15214,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 6,
    "moral": "One README, four readers: each trips on a different line.",
    "serial": 48,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0049",
@@ -15027,7 +15257,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 6,
    "moral": "An agent can only act on what is written down.",
    "serial": 49,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0050",
@@ -15066,7 +15297,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 6,
    "moral": "Report the problem in the user’s terms, not the code’s.",
    "serial": 50,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0051",
@@ -15108,7 +15340,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 6,
    "moral": "An agent can only act on what is written down.",
    "serial": 51,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0052",
@@ -15150,7 +15383,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 6,
    "moral": "An agent can only act on what is written down.",
    "serial": 52,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0053",
@@ -15192,7 +15426,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 6,
    "moral": "Every unstated prerequisite is a newcomer stuck on step two.",
    "serial": 53,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0054",
@@ -15237,7 +15472,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 6,
    "moral": "Tell newcomers exactly what to type, and tell agents in words when it worked.",
    "serial": 54,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0055",
@@ -15279,7 +15515,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 6,
    "moral": "Say what it does, then say what to do first.",
    "serial": 55,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0056",
@@ -15311,7 +15548,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 6,
    "moral": "An agent can only act on what is written down.",
    "serial": 56,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0057",
@@ -15343,7 +15581,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 6,
    "moral": "An agent can only act on what is written down.",
    "serial": 57,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0058",
@@ -15375,7 +15614,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 6,
    "moral": "An agent can only act on what is written down.",
    "serial": 58,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0059",
@@ -15407,7 +15647,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 6,
    "moral": "An agent can only act on what is written down.",
    "serial": 59,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0060",
@@ -15439,7 +15680,8 @@ window.UDXFABLES_BANK = {
    "difficulty": 6,
    "moral": "An agent can only act on what is written down.",
    "serial": 60,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0061",
@@ -15481,7 +15723,8 @@ window.UDXFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "serial": 61,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0062",
@@ -15523,7 +15766,8 @@ window.UDXFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "serial": 62,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0063",
@@ -15565,7 +15809,8 @@ window.UDXFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "serial": 63,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0064",
@@ -15612,7 +15857,8 @@ window.UDXFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "serial": 64,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0065",
@@ -15651,7 +15897,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 65,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0066",
@@ -15690,7 +15937,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 66,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0067",
@@ -15729,7 +15977,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 67,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0068",
@@ -15768,7 +16017,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 68,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0069",
@@ -15807,7 +16057,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 69,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0070",
@@ -15846,7 +16097,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 70,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0071",
@@ -15892,7 +16144,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 71,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0072",
@@ -15938,7 +16191,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 72,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0073",
@@ -15984,7 +16238,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 73,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0074",
@@ -16030,7 +16285,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 74,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0075",
@@ -16076,7 +16332,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 75,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0076",
@@ -16119,7 +16376,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 76,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0077",
@@ -16165,7 +16423,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 77,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0078",
@@ -16211,7 +16470,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 78,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0079",
@@ -16258,7 +16518,8 @@ window.UDXFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "serial": 79,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0080",
@@ -16305,7 +16566,8 @@ window.UDXFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "serial": 80,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0081",
@@ -16347,7 +16609,8 @@ window.UDXFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "serial": 81,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0082",
@@ -16389,7 +16652,8 @@ window.UDXFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "serial": 82,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0083",
@@ -16431,7 +16695,8 @@ window.UDXFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "serial": 83,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0084",
@@ -16470,7 +16735,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 84,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0085",
@@ -16509,7 +16775,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 85,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0086",
@@ -16548,7 +16815,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 86,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0087",
@@ -16587,7 +16855,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 87,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0088",
@@ -16626,7 +16895,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 88,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0089",
@@ -16665,7 +16935,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 89,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0090",
@@ -16711,7 +16982,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 90,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0091",
@@ -16757,7 +17029,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 91,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0092",
@@ -16803,7 +17076,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 92,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0093",
@@ -16849,7 +17123,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 93,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0094",
@@ -16895,7 +17170,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 94,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0095",
@@ -16941,7 +17217,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 95,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0096",
@@ -16987,7 +17264,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 96,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0097",
@@ -17033,7 +17311,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 97,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0098",
@@ -17075,7 +17354,8 @@ window.UDXFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "serial": 98,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0099",
@@ -17117,7 +17397,8 @@ window.UDXFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "serial": 99,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0100",
@@ -17159,7 +17440,8 @@ window.UDXFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "serial": 100,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0101",
@@ -17201,7 +17483,8 @@ window.UDXFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "serial": 101,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0102",
@@ -17243,7 +17526,8 @@ window.UDXFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "serial": 102,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0103",
@@ -17285,7 +17569,8 @@ window.UDXFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "serial": 103,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0104",
@@ -17327,7 +17612,8 @@ window.UDXFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "serial": 104,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0105",
@@ -17367,7 +17653,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 105,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0106",
@@ -17407,7 +17694,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 106,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0107",
@@ -17447,7 +17735,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 107,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0108",
@@ -17487,7 +17776,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 108,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0109",
@@ -17527,7 +17817,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 109,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0110",
@@ -17567,7 +17858,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 110,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0111",
@@ -17613,7 +17905,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 111,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0112",
@@ -17659,7 +17952,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 112,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0113",
@@ -17705,7 +17999,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 113,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0114",
@@ -17748,7 +18043,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 114,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0115",
@@ -17794,7 +18090,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 115,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0116",
@@ -17836,7 +18133,8 @@ window.UDXFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "serial": 116,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0117",
@@ -17878,7 +18176,8 @@ window.UDXFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "serial": 117,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0118",
@@ -17920,7 +18219,8 @@ window.UDXFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "serial": 118,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0119",
@@ -17962,7 +18262,8 @@ window.UDXFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "serial": 119,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0120",
@@ -18004,7 +18305,8 @@ window.UDXFABLES_BANK = {
    "level": 2,
    "difficulty": 2,
    "serial": 120,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0121",
@@ -18044,7 +18346,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 121,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0122",
@@ -18084,7 +18387,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 122,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0123",
@@ -18124,7 +18428,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 123,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0124",
@@ -18164,7 +18469,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 124,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0125",
@@ -18215,7 +18521,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 125,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0126",
@@ -18266,7 +18573,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 126,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0127",
@@ -18317,7 +18625,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 127,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0128",
@@ -18368,7 +18677,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 128,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0129",
@@ -18419,7 +18729,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 129,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0130",
@@ -18470,7 +18781,8 @@ window.UDXFABLES_BANK = {
    "level": 4,
    "difficulty": 4,
    "serial": 130,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0131",
@@ -18512,7 +18824,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 131,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0132",
@@ -18558,7 +18871,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 132,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0133",
@@ -18604,7 +18918,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 133,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0134",
@@ -18650,7 +18965,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 134,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0135",
@@ -18696,7 +19012,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 135,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0136",
@@ -18742,7 +19059,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 136,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0137",
@@ -18788,7 +19106,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 137,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0138",
@@ -18848,7 +19167,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 138,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0139",
@@ -18908,7 +19228,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 139,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0140",
@@ -18968,7 +19289,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 140,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0141",
@@ -19031,7 +19353,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 141,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0142",
@@ -19094,7 +19417,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 142,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0143",
@@ -19157,7 +19481,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 143,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0144",
@@ -19216,7 +19541,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 144,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0145",
@@ -19275,7 +19601,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 145,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0146",
@@ -19318,7 +19645,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 146,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0147",
@@ -19361,7 +19689,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 147,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0148",
@@ -19407,7 +19736,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 148,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0149",
@@ -19450,7 +19780,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 149,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0150",
@@ -19493,7 +19824,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 150,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0151",
@@ -19539,7 +19871,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 151,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0152",
@@ -19582,7 +19915,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 152,
-   "maxAttempts": 2
+   "maxAttempts": 2,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0153",
@@ -19624,7 +19958,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 153,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0154",
@@ -19666,7 +20001,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 154,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0155",
@@ -19726,7 +20062,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 155,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0156",
@@ -19786,7 +20123,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 156,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0157",
@@ -19846,7 +20184,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 157,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   },
   {
    "id": "ux-u-0158",
@@ -19906,7 +20245,8 @@ window.UDXFABLES_BANK = {
    "level": 3,
    "difficulty": 3,
    "serial": 158,
-   "maxAttempts": 1
+   "maxAttempts": 1,
+   "puzzleVersion": 1
   }
  ]
 };
