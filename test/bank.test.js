@@ -14,6 +14,8 @@ const { POOLS } = require('../tools/pools/index.js');
 const { build } = require('../tools/build-bank.js');
 const { buildSite, loadBank } = require('../tools/build-site.js');
 
+// A version is metadata, not content: pins of published puzzles leave it out.
+const unversioned = (list) => list.map(({ puzzleVersion, ...p }) => p);
 const committed = loadBank();
 const questions = [...committed.daily.flatMap((d) => d.parts ?? [d]), ...committed.unlimited];
 const fails = (needs, persona) => needs.some((n) => PERSONAS[persona].needs.includes(n));
@@ -25,8 +27,8 @@ const castOf = (q) => POOLS.find((p) => p.key === q.pool)?.cast ?? FIRST_CAST;
 // Everything published in the first edition must stay exactly as it was, IDs and numbers included.
 test('adding pools never changes a puzzle that already exists', () => {
   const v1 = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'bank-v1.json'), 'utf8'));
-  assert.deepEqual(committed.daily.slice(0, v1.daily.length), v1.daily);
-  assert.deepEqual(committed.unlimited.slice(0, v1.unlimited.length), v1.unlimited);
+  assert.deepEqual(unversioned(committed.daily.slice(0, v1.daily.length)), v1.daily);
+  assert.deepEqual(unversioned(committed.unlimited.slice(0, v1.unlimited.length)), v1.unlimited);
 });
 
 test('every artifact has its own key', () => {
