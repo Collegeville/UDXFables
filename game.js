@@ -135,7 +135,6 @@
       maxAttempts: 2,
       url: 'https://collegeville.github.io/UDXFables/',
       version: window.UDXFABLES_BANK.version, // stamped by the publish; none when opened from disk
-      feedbackUrl: 'https://github.com/Collegeville/UDXFables/issues/new?title=Puzzle%20{id}%20({serial})',
       conceptLabels: {
         persona: 'Know your persona',
         clarity: 'Clarity and order',
