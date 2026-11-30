@@ -2,6 +2,8 @@
 
 Who is it for, and what do they need right now? A daily puzzle about user and developer experience (UDX). AI is not taking this work over. As AI automates more of the mechanics of building software, UDX becomes a larger part of what people do, working with AI: deciding who a product is for and what they need. Those builders and users now include AI agents as well as people. AI can produce a polished README, error message or API in seconds, but it does not know whether a particular person, or agent, can succeed with it. Part of the Fables family, built on [FablesCore](https://github.com/Collegeville/FablesCore).
 
+> **Spoiler warning:** this repo holds the answers to every puzzle, including ones that haven't been published yet. If you'd like to play fair, [play UDXFables](https://collegeville.github.io/UDXFables/) and leave the puzzle files alone until you've played.
+
 ## How it plays
 
 Each puzzle shows a small piece of a product's experience (README excerpts, install steps, error messages, command-line help and output, docstrings, release notes) and names who is using it.
