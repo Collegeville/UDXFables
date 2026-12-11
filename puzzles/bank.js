@@ -1234,7 +1234,7 @@ window.UDXFABLES_BANK = {
    "prompt": "Tap the part that lets Ana down.",
    "choices": [
     {
-     "label": "1. Get the code:\n    git clone https://example.org/tidyrun.git"
+     "label": "1. Install git if you don't have it, then get the code:\n    git clone https://example.org/tidyrun.git"
     },
     {
      "label": "2. Build it:\n    cd tidyrun && make"
@@ -1251,7 +1251,7 @@ window.UDXFABLES_BANK = {
    "review": false,
    "moral": "Every unstated prerequisite is a newcomer stuck on step two.",
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0019",
@@ -1831,7 +1831,7 @@ window.UDXFABLES_BANK = {
      "prompt": "Tap the part that lets Ana down.",
      "choices": [
       {
-       "label": "1. Get the code:\n    git clone https://example.org/logsift.git"
+       "label": "1. Install git if you don't have it, then get the code:\n    git clone https://example.org/logsift.git"
       },
       {
        "label": "2. Build it:\n    cd logsift && make"
@@ -1869,7 +1869,7 @@ window.UDXFABLES_BANK = {
      "prompt": "Tap the part that lets Relay down.",
      "choices": [
       {
-       "label": "1. Get the code:\n    git clone https://example.org/logsift.git"
+       "label": "1. Install git if you don't have it, then get the code:\n    git clone https://example.org/logsift.git"
       },
       {
        "label": "2. Build it:\n    cd logsift && make"
@@ -1930,7 +1930,7 @@ window.UDXFABLES_BANK = {
    "date": "2026-12-20",
    "level": "capstone",
    "serial": 28,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "ux-d-0029",
@@ -14610,7 +14610,7 @@ window.UDXFABLES_BANK = {
    "prompt": "Tap the part that lets Ana down.",
    "choices": [
     {
-     "label": "1. Get the code:\n    git clone https://example.org/gridmerge.git"
+     "label": "1. Install git if you don't have it, then get the code:\n    git clone https://example.org/gridmerge.git"
     },
     {
      "label": "2. Build it:\n    cd gridmerge && make"
@@ -14630,7 +14630,7 @@ window.UDXFABLES_BANK = {
    "moral": "Every unstated prerequisite is a newcomer stuck on step two.",
    "serial": 36,
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-u-0037",
@@ -15395,7 +15395,7 @@ window.UDXFABLES_BANK = {
    "prompt": "Tap the part that lets Relay down.",
    "choices": [
     {
-     "label": "1. Get the code:\n    git clone https://example.org/specfit.git"
+     "label": "1. Install git if you don't have it, then get the code:\n    git clone https://example.org/specfit.git"
     },
     {
      "label": "2. Build it:\n    cd specfit && make"
@@ -15415,7 +15415,7 @@ window.UDXFABLES_BANK = {
    "moral": "Every unstated prerequisite is a newcomer stuck on step two.",
    "serial": 53,
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-u-0054",
