@@ -100,7 +100,7 @@ const FAILURES = [
   {
     key: 'install-guide', kind: 'Install steps', stage: 'install', concept: 'first-contact',
     parts: [
-      part('1. Get the code:\n    git clone https://example.org/{tool}.git'),
+      part('1. Install git if you don\'t have it, then get the code:\n    git clone https://example.org/{tool}.git'), // states git, so the build step's unstated compiler and make is the one gap (issue #28)
       part('2. Build it:\n    cd {tool} && make', ['prereq'],
         'It assumes a C compiler and make are already installed, and never says so. A newcomer gets “command not found” here.',
         fix('List what to install first (a C compiler and make), with the command to check each.', ['prereq'])),
