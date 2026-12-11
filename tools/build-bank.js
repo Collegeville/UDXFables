@@ -258,26 +258,28 @@ const LEVELS = {
 };
 const LEVEL_SCORE = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 8 };
 
-function draw(level, label, seen, weekUsed, r) {
+function draw(level, label, seen, weekUsed, r, reject) {
   const pool = r.shuffle(LEVELS[level].pool()).filter((c) => !weekUsed.has(c.src.key));
   for (const c of pool) {
     for (const tool of r.shuffle(TOOLS)) {
       const fp = `${level}|${c.src.key}|${c.persona ?? ''}|${tool}`;
       const base = `${c.src.key}|${c.persona ?? ''}`;
       if (seen.has(fp) || seen.has(`base:${level}:${base}`)) continue;
+      const parts = LEVELS[level].make(c, tool, rng(`${SEED}:${label}:${tool}`));
+      if (reject?.(parts)) continue;
       seen.add(fp);
       seen.add(`base:${level}:${base}`);
-      return { c, tool, parts: LEVELS[level].make(c, tool, rng(`${SEED}:${label}:${tool}`)) };
+      return { c, tool, parts };
     }
   }
   return null;
 }
 
-function dayFor(level, w, seen, r, weekUsed) {
+function dayFor(level, w, seen, r, weekUsed, reject) {
   // Prefer an artifact not yet used in any week; fall back to reuse with another persona or tool.
-  const got = draw(level, `w${w}-L${level}`, seen, weekUsed, r) ?? (() => {
+  const got = draw(level, `w${w}-L${level}`, seen, weekUsed, r, reject) ?? (() => {
     for (const k of [...seen]) if (k.startsWith(`base:${level}:`)) seen.delete(k);
-    return draw(level, `w${w}-L${level}-again`, seen, weekUsed, r);
+    return draw(level, `w${w}-L${level}-again`, seen, weekUsed, r, reject);
   })();
   if (!got) throw new Error(`No puzzle for level ${level} in week ${w + 1}`);
   weekUsed.add(got.c.src.key);
@@ -532,16 +534,44 @@ const tidy = (q) => {
   return Object.fromEntries(Object.entries(rest).filter(([, v]) => v !== undefined));
 };
 
+// No daily question is asked twice. The first edition reused an artifact "with another tool" when
+// it ran short, and where the tool's name never appears the reuse was word for word the same: three
+// days repeated earlier questions. Days already played never change, so from NO_REPEATS_FROM on, a
+// day that repeats an earlier question is drawn again. The redraw uses a copy of the draw state, so
+// no other day (and no Unlimited puzzle) changes.
+const NO_REPEATS_FROM = '2026-12-11';
+const shownAs = (p) => JSON.stringify([p.kind, p.persona?.id ?? null, p.stage ?? null, p.artifactKind ?? null, p.text ?? null, p.prompt ?? null, p.choices ?? null]);
+function noRepeats(daily, seen, weeksUsed) {
+  const shown = new Set();
+  const state = new Set(seen);
+  daily.forEach((day, i) => {
+    const parts = () => daily[i].parts ?? [daily[i]];
+    const repeats = (list) => list.some((p) => shown.has(shownAs(p)));
+    if (day.date >= NO_REPEATS_FROM && repeats(parts())) {
+      const w = Math.floor(i / 7);
+      const level = day.level === 'capstone' ? 7 : day.level;
+      const redo = dayFor(level, w, state, rng(`${SEED}:w${w}:L${level}:no-repeat`), new Set(weeksUsed[w]), repeats);
+      const { parts: p, difficulty, difficultyInputs, concept } = redo;
+      const content = p.length > 1 ? { parts: p } : p[0];
+      daily[i] = { ...content, difficulty, difficultyInputs, concept, capstone: day.capstone, date: day.date, level: day.level };
+    }
+    for (const p of parts()) shown.add(shownAs(p));
+  });
+}
+
 function build() {
   const plan = rng(`${SEED}:plan`);
   const seen = new Set();
   const daily = [];
+  const weeksUsed = [];
   for (let w = 0; w < WEEKS; w++) {
     const weekUsed = new Set();
+    weeksUsed.push(weekUsed);
     const capstone = dayFor(7, w, seen, rng(`${SEED}:w${w}:L7:${plan.int(0, 1e9)}`), weekUsed);
     const days = [...[1, 2, 3, 4, 5, 6].map((level) => dayFor(level, w, seen, rng(`${SEED}:w${w}:L${level}:${plan.int(0, 1e9)}`), weekUsed)), capstone];
     for (const [i, day] of Fables.planWeek(days, Fables.addDays(FIRST_MONDAY, 7 * w)).entries()) daily.push({ ...day, level: i === 6 ? 'capstone' : i + 1 });
   }
+  noRepeats(daily, seen, weeksUsed);
   const poolUnlimiteds = [];
   const poolDays = [];
   let week = WEEKS;

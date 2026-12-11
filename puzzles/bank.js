@@ -1362,7 +1362,7 @@ window.UDXFABLES_BANK = {
     {
      "id": "ux-d-0021a",
      "kind": "failure",
-     "source": "readme-convert",
+     "source": "onboarding-email",
      "label": "Tap it",
      "concept": "persona",
      "persona": {
@@ -1376,34 +1376,31 @@ window.UDXFABLES_BANK = {
       "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
      },
      "stage": "discover",
-     "artifactKind": "README",
+     "artifactKind": "Welcome email",
      "prompt": "Tap the part that lets Ana down.",
      "choices": [
       {
-       "label": "# cellcount\ncellcount turns raw instrument files into tidy CSV tables."
+       "label": "Subject: Welcome to meshprep!"
       },
       {
-       "label": "## Install\nInstall it the usual way, then point it at your HDF5 stack."
+       "label": "Thanks for signing up. Leverage our synergistic pipeline ecosystem to accelerate insights."
       },
       {
-       "label": "## Example\n    cellcount convert run1.raw --out run1.csv\n    wrote 1204 rows to run1.csv"
+       "label": "Your access key is in the dashboard, under the gear icon at the top right."
       },
       {
-       "label": "## Options\nSee the source code."
-      },
-      {
-       "label": "Progress shows as a bar that turns red when a file is skipped."
+       "label": "Reply to this email if you get stuck."
       }
      ],
      "answer": 1,
-     "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. “The usual way” gives a newcomer no command to type, and “HDF5 stack” is never explained. The part “## Options …” doesn't trouble Ana, though it would let Sam down.",
+     "explanation": "Ana needs plain words, with any jargon explained. Buzzwords with no content: a newcomer still doesn't know what the tool does or what to do first. The part “Your access key is in the dashboard, under the gear icon at the top right.” doesn't trouble Ana, though it would let Relay down.",
      "review": false,
      "maxAttempts": 2
     },
     {
      "id": "ux-d-0021b",
      "kind": "failure",
-     "source": "readme-convert",
+     "source": "onboarding-email",
      "label": "Tap it",
      "concept": "agent",
      "persona": {
@@ -1417,38 +1414,35 @@ window.UDXFABLES_BANK = {
       "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
      },
      "stage": "discover",
-     "artifactKind": "README",
+     "artifactKind": "Welcome email",
      "prompt": "Tap the part that lets Relay down.",
      "choices": [
       {
-       "label": "# cellcount\ncellcount turns raw instrument files into tidy CSV tables."
+       "label": "Subject: Welcome to meshprep!"
       },
       {
-       "label": "## Install\nInstall it the usual way, then point it at your HDF5 stack."
+       "label": "Thanks for signing up. Leverage our synergistic pipeline ecosystem to accelerate insights."
       },
       {
-       "label": "## Example\n    cellcount convert run1.raw --out run1.csv\n    wrote 1204 rows to run1.csv"
+       "label": "Your access key is in the dashboard, under the gear icon at the top right."
       },
       {
-       "label": "## Options\nSee the source code."
-      },
-      {
-       "label": "Progress shows as a bar that turns red when a file is skipped."
+       "label": "Reply to this email if you get stuck."
       }
      ],
-     "answer": 4,
-     "explanation": "Relay needs meaning in words, not color, symbols or layout. An agent can't see red. A skipped file has to be reported in words or in the exit status. The part “## Install …” doesn't trouble Relay, though it would let Ana down.",
+     "answer": 2,
+     "explanation": "Relay needs meaning in words, not color, symbols or layout. Directions by icon and screen position mean nothing to an agent; it needs a command or an API call. The part “Thanks for signing up. Leverage our synergistic pipeline ecosystem to accelerate insights.” doesn't trouble Relay, though it would let Ana down.",
      "review": true,
      "maxAttempts": 2
     },
     {
      "id": "ux-d-0021c",
      "kind": "serves",
-     "source": "readme-convert#fix4",
+     "source": "onboarding-email#fix2",
      "label": "Who gains",
      "concept": "agent",
      "stage": "discover",
-     "change": "A fix for Relay's problem: Print a line for each skipped file and why, and exit with status 3 if any were skipped.",
+     "change": "A fix for Relay's problem: Add the command that prints the key: meshprep auth show-key.",
      "prompt": "Who in the cast does this change serve?",
      "choices": [
       {
@@ -1464,11 +1458,11 @@ window.UDXFABLES_BANK = {
        "label": "Neither"
       }
      ],
-     "answer": 1,
-     "explanation": "It gives meaning in words, not color, symbols or layout (needed by Relay), and output a program can read (needed by Relay).",
+     "answer": 2,
+     "explanation": "It gives meaning in words, not color, symbols or layout (needed by Relay), and an exact command to copy (needed by Ana).",
      "review": true,
-     "artifactKind": "README",
-     "moral": "One README, four readers: each trips on a different line.",
+     "artifactKind": "Welcome email",
+     "moral": "Say what it does, then say what to do first.",
      "maxAttempts": 2
     }
    ],
@@ -1485,7 +1479,7 @@ window.UDXFABLES_BANK = {
    "date": "2026-12-13",
    "level": "capstone",
    "serial": 21,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0022",
@@ -1819,7 +1813,7 @@ window.UDXFABLES_BANK = {
     {
      "id": "ux-d-0028a",
      "kind": "failure",
-     "source": "getting-started",
+     "source": "install-guide",
      "label": "Tap it",
      "concept": "first-contact",
      "persona": {
@@ -1832,35 +1826,32 @@ window.UDXFABLES_BANK = {
       "goal": "Get the tool running today for her advisor's project.",
       "constraints": "New to the command line. Copies commands exactly as written. Doesn't know the field's jargon yet."
      },
-     "stage": "first-run",
-     "artifactKind": "Getting started guide",
+     "stage": "install",
+     "artifactKind": "Install steps",
      "prompt": "Tap the part that lets Ana down.",
      "choices": [
       {
-       "label": "# Getting started with gridmerge"
+       "label": "1. Get the code:\n    git clone https://example.org/logsift.git"
       },
       {
-       "label": "First, set up a conda environment with the usual dependencies."
+       "label": "2. Build it:\n    cd logsift && make"
       },
       {
-       "label": "Then run:\n    gridmerge demo"
+       "label": "3. Run the tests:\n    make check"
       },
       {
-       "label": "If it works you'll see a green check ✔."
-      },
-      {
-       "label": "All options: gridmerge --help"
+       "label": "4. Answer the setup questions (y/n) to finish."
       }
      ],
      "answer": 1,
-     "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. “The usual dependencies” is not a list, and there's no exact command to run. The part “If it works you'll see a green check ✔.” doesn't trouble Ana, though it would let Relay down.",
+     "explanation": "Ana needs what to have before starting. It assumes a C compiler and make are already installed, and never says so. A newcomer gets “command not found” here. The part “4. Answer the setup questions (y/n) to finish.” doesn't trouble Ana, though it would let Relay down.",
      "review": false,
      "maxAttempts": 2
     },
     {
      "id": "ux-d-0028b",
      "kind": "failure",
-     "source": "getting-started",
+     "source": "install-guide",
      "label": "Tap it",
      "concept": "agent",
      "persona": {
@@ -1873,39 +1864,36 @@ window.UDXFABLES_BANK = {
       "goal": "Run the tool for its user and report what happened.",
       "constraints": "Reads text, not colors, symbols or screen layout. Can't answer questions mid-run. Acts only on what is written down."
      },
-     "stage": "first-run",
-     "artifactKind": "Getting started guide",
+     "stage": "install",
+     "artifactKind": "Install steps",
      "prompt": "Tap the part that lets Relay down.",
      "choices": [
       {
-       "label": "# Getting started with gridmerge"
+       "label": "1. Get the code:\n    git clone https://example.org/logsift.git"
       },
       {
-       "label": "First, set up a conda environment with the usual dependencies."
+       "label": "2. Build it:\n    cd logsift && make"
       },
       {
-       "label": "Then run:\n    gridmerge demo"
+       "label": "3. Run the tests:\n    make check"
       },
       {
-       "label": "If it works you'll see a green check ✔."
-      },
-      {
-       "label": "All options: gridmerge --help"
+       "label": "4. Answer the setup questions (y/n) to finish."
       }
      ],
      "answer": 3,
-     "explanation": "Relay needs meaning in words, not color, symbols or layout. Success shown only as a green mark: an agent reads text, and needs a message or an exit status. The part “First, set up a conda environment with the usual dependencies.” doesn't trouble Relay, though it would let Ana down.",
+     "explanation": "Relay needs a way to run without answering questions. An agent can't answer questions; it needs a flag such as --yes, or a settings file. The part “2. Build it: …” doesn't trouble Relay, though it would let Ana down.",
      "review": true,
      "maxAttempts": 2
     },
     {
      "id": "ux-d-0028c",
      "kind": "serves",
-     "source": "getting-started#fix3",
+     "source": "install-guide#fix3",
      "label": "Who gains",
      "concept": "agent",
-     "stage": "first-run",
-     "change": "A fix for Relay's problem: Print “Demo finished: 3 files converted” and exit with status 0.",
+     "stage": "install",
+     "change": "A fix for Relay's problem: Add a --yes flag that accepts the defaults without asking.",
      "prompt": "Who in the cast does this change serve?",
      "choices": [
       {
@@ -1922,10 +1910,10 @@ window.UDXFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "It gives meaning in words, not color, symbols or layout (needed by Relay), and output a program can read (needed by Relay).",
+     "explanation": "It gives a way to run without answering questions (needed by Relay).",
      "review": true,
-     "artifactKind": "Getting started guide",
-     "moral": "Tell newcomers exactly what to type, and tell agents in words when it worked.",
+     "artifactKind": "Install steps",
+     "moral": "Every unstated prerequisite is a newcomer stuck on step two.",
      "maxAttempts": 2
     }
    ],
@@ -1942,7 +1930,7 @@ window.UDXFABLES_BANK = {
    "date": "2026-12-20",
    "level": "capstone",
    "serial": 28,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0029",
