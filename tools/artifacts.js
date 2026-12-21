@@ -100,7 +100,7 @@ const FAILURES = [
   {
     key: 'install-guide', kind: 'Install steps', stage: 'install', concept: 'first-contact',
     parts: [
-      part('1. Install git if you don\'t have it, then get the code:\n    git clone https://example.org/{tool}.git'), // states git, so the build step's unstated compiler and make is the one gap (issue #28)
+      part('1. Download the code and unpack it:\n    https://example.org/{tool}.zip'), // needs no tool of its own, so the build step's unstated compiler and make is the one gap (issues #28, #35)
       part('2. Build it:\n    cd {tool} && make', ['prereq'],
         'It assumes a C compiler and make are already installed, and never says so. A newcomer gets “command not found” here.',
         fix('List what to install first (a C compiler and make), with the command to check each.', ['prereq'])),
@@ -139,7 +139,7 @@ const FAILURES = [
   {
     key: 'path-step', kind: 'Install steps', stage: 'install', concept: 'first-contact',
     parts: [
-      part('Install:\n    pip install {tool}'),
+      part('Install (needs Python 3.10 or later):\n    pip install {tool}'), // states Python, as install-prereq asks (issue #35)
       part('Then add the data folder to your path.', ['plain', 'copyable'],
         'Which folder, which “path”, and how? A newcomer has nothing concrete to do.',
         fix('Give the command and say what it does: export {TOOL}_DATA=~/{tool}-data (this tells {tool} where your files are).', ['plain', 'copyable'])),

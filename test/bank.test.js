@@ -69,6 +69,16 @@ test('every artifact uses only needs from the library', () => {
   for (const a of all('FAILURES', FAILURES)) for (const p of a.parts) assert.equal(!!p.note, p.fails.length > 0, `${a.key}: a failing part needs a note, and only a failing part`);
 });
 
+// If one step is marked down for a tool it never names, no other step may lean on an unnamed tool
+// without being marked too, or there are two fair answers (issues #28 and #35).
+test('an unstated prerequisite is the only one in its artifact', () => {
+  const leans = (text) => /git clone|conda |docker |npm |pip install (?!--upgrade)/.test(text) && !/needs|you need/i.test(text);
+  for (const a of all('FAILURES', FAILURES)) {
+    if (!a.parts.some((p) => p.fails.includes('prereq'))) continue;
+    for (const p of a.parts) assert.ok(p.fails.includes('prereq') || !leans(p.text), `${a.key}: ${p.text}`);
+  }
+});
+
 test('each answer is the only choice that fits, re-derived from the personas', () => {
   for (const q of questions) {
     if (q.kind === 'failure') {
