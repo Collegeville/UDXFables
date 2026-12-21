@@ -1234,7 +1234,7 @@ window.UDXFABLES_BANK = {
    "prompt": "Tap the part that lets Ana down.",
    "choices": [
     {
-     "label": "1. Install git if you don't have it, then get the code:\n    git clone https://example.org/tidyrun.git"
+     "label": "1. Download the code and unpack it:\n    https://example.org/tidyrun.zip"
     },
     {
      "label": "2. Build it:\n    cd tidyrun && make"
@@ -1251,7 +1251,7 @@ window.UDXFABLES_BANK = {
    "review": false,
    "moral": "Every unstated prerequisite is a newcomer stuck on step two.",
    "maxAttempts": 2,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "ux-d-0019",
@@ -1687,7 +1687,7 @@ window.UDXFABLES_BANK = {
    "prompt": "Tap the part that lets Ana down.",
    "choices": [
     {
-     "label": "Install:\n    pip install tracealign"
+     "label": "Install (needs Python 3.10 or later):\n    pip install tracealign"
     },
     {
      "label": "Then add the data folder to your path."
@@ -1704,7 +1704,7 @@ window.UDXFABLES_BANK = {
    "review": false,
    "moral": "The first five minutes decide whether there is a sixth.",
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0026",
@@ -1831,7 +1831,7 @@ window.UDXFABLES_BANK = {
      "prompt": "Tap the part that lets Ana down.",
      "choices": [
       {
-       "label": "1. Install git if you don't have it, then get the code:\n    git clone https://example.org/logsift.git"
+       "label": "1. Download the code and unpack it:\n    https://example.org/logsift.zip"
       },
       {
        "label": "2. Build it:\n    cd logsift && make"
@@ -1869,7 +1869,7 @@ window.UDXFABLES_BANK = {
      "prompt": "Tap the part that lets Relay down.",
      "choices": [
       {
-       "label": "1. Install git if you don't have it, then get the code:\n    git clone https://example.org/logsift.git"
+       "label": "1. Download the code and unpack it:\n    https://example.org/logsift.zip"
       },
       {
        "label": "2. Build it:\n    cd logsift && make"
@@ -1930,7 +1930,7 @@ window.UDXFABLES_BANK = {
    "date": "2026-12-20",
    "level": "capstone",
    "serial": 28,
-   "puzzleVersion": 3
+   "puzzleVersion": 4
   },
   {
    "id": "ux-d-0029",
@@ -7268,7 +7268,7 @@ window.UDXFABLES_BANK = {
      "prompt": "Tap the part that lets Sam down.",
      "choices": [
       {
-       "label": "1. Make your own copy of the repository."
+       "label": "1. On the project’s web page, fork the repository (this makes your own copy)."
       },
       {
        "label": "2. With the developer tools in place, run the tests."
@@ -7310,7 +7310,7 @@ window.UDXFABLES_BANK = {
      "prompt": "Tap the part that lets Relay down.",
      "choices": [
       {
-       "label": "1. Make your own copy of the repository."
+       "label": "1. On the project’s web page, fork the repository (this makes your own copy)."
       },
       {
        "label": "2. With the developer tools in place, run the tests."
@@ -7382,7 +7382,7 @@ window.UDXFABLES_BANK = {
    "date": "2027-03-07",
    "level": "capstone",
    "serial": 105,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0106",
@@ -14610,7 +14610,7 @@ window.UDXFABLES_BANK = {
    "prompt": "Tap the part that lets Ana down.",
    "choices": [
     {
-     "label": "1. Install git if you don't have it, then get the code:\n    git clone https://example.org/gridmerge.git"
+     "label": "1. Download the code and unpack it:\n    https://example.org/gridmerge.zip"
     },
     {
      "label": "2. Build it:\n    cd gridmerge && make"
@@ -14630,7 +14630,7 @@ window.UDXFABLES_BANK = {
    "moral": "Every unstated prerequisite is a newcomer stuck on step two.",
    "serial": 36,
    "maxAttempts": 2,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "ux-u-0037",
@@ -14745,7 +14745,7 @@ window.UDXFABLES_BANK = {
    "prompt": "Tap the part that lets Ana down.",
    "choices": [
     {
-     "label": "Install:\n    pip install logsift"
+     "label": "Install (needs Python 3.10 or later):\n    pip install logsift"
     },
     {
      "label": "Then add the data folder to your path."
@@ -14765,7 +14765,7 @@ window.UDXFABLES_BANK = {
    "moral": "The first five minutes decide whether there is a sixth.",
    "serial": 39,
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-u-0040",
@@ -15395,7 +15395,7 @@ window.UDXFABLES_BANK = {
    "prompt": "Tap the part that lets Relay down.",
    "choices": [
     {
-     "label": "1. Install git if you don't have it, then get the code:\n    git clone https://example.org/specfit.git"
+     "label": "1. Download the code and unpack it:\n    https://example.org/specfit.zip"
     },
     {
      "label": "2. Build it:\n    cd specfit && make"
@@ -15415,7 +15415,7 @@ window.UDXFABLES_BANK = {
    "moral": "Every unstated prerequisite is a newcomer stuck on step two.",
    "serial": 53,
    "maxAttempts": 2,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "ux-u-0054",
@@ -16994,7 +16994,7 @@ window.UDXFABLES_BANK = {
    "prompt": "Tap the part that lets Ana down.",
    "choices": [
     {
-     "label": "1. Make your own copy of the repository."
+     "label": "1. On the project’s web page, fork the repository (this makes your own copy)."
     },
     {
      "label": "2. With the developer tools in place, run the tests."
@@ -17018,7 +17018,7 @@ window.UDXFABLES_BANK = {
    "difficulty": 4,
    "serial": 91,
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-u-0092",

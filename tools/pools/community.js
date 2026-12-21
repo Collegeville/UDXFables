@@ -58,7 +58,7 @@ module.exports = {
     {
       key: 'contribute-setup', kind: 'Contributing guide', stage: 'contribute', moral: 'The first contribution is mostly setup; write for it.',
       parts: [
-        part('1. Make your own copy of the repository.'),
+        part('1. On the project’s web page, fork the repository (this makes your own copy).'), // needs no tool, so step 2's unnamed tools are the one gap (issue #35)
         part('2. With the developer tools in place, run the tests.', ['prereq', 'copyable'],
           'Which tools? A first contributor is stuck before writing a line.',
           fix('List them: Python 3.11, git and make; then run: make test.', ['prereq', 'copyable'])),
