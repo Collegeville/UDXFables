@@ -2826,20 +2826,20 @@ window.UDXFABLES_BANK = {
        "label": "1. Close any open projects."
       },
       {
-       "label": "2. Update the rest of your toolchain as needed."
+       "label": "2. Make sure your interpreter satisfies requires-python >=3.11."
       },
       {
        "label": "3. Upgrade:\n    pip install --upgrade tidyrun"
       },
       {
-       "label": "4. Redo last season’s analysis the new way."
+       "label": "4. To redo an old analysis, use tidyrun replay. Its options are listed in tidyrun replay --help."
       },
       {
        "label": "5. Press any key to finish."
       }
      ],
      "answer": 1,
-     "explanation": "Ana needs what to have before starting. It doesn't say what has to be updated, or to which version, before step 3 can work. The part “4. Redo last season’s analysis the new way.” doesn't trouble Ana, though it would let Leo down.",
+     "explanation": "Ana needs plain words, with any jargon explained. A newcomer doesn't know that this means having Python 3.11 or later, or how to check. The part “4. To redo an old analysis, use tidyrun replay. Its options are listed in tidyrun replay --help.” doesn't trouble Ana, though it would let Leo down.",
      "review": false,
      "pool": "transitions",
      "maxAttempts": 2
@@ -2868,20 +2868,20 @@ window.UDXFABLES_BANK = {
        "label": "1. Close any open projects."
       },
       {
-       "label": "2. Update the rest of your toolchain as needed."
+       "label": "2. Make sure your interpreter satisfies requires-python >=3.11."
       },
       {
        "label": "3. Upgrade:\n    pip install --upgrade tidyrun"
       },
       {
-       "label": "4. Redo last season’s analysis the new way."
+       "label": "4. To redo an old analysis, use tidyrun replay. Its options are listed in tidyrun replay --help."
       },
       {
        "label": "5. Press any key to finish."
       }
      ],
      "answer": 4,
-     "explanation": "Relay needs a way to run without answering questions. There is no one at the keyboard when an agent runs this. The part “2. Update the rest of your toolchain as needed.” doesn't trouble Relay, though it would let Ana down.",
+     "explanation": "Relay needs a way to run without answering questions. There is no one at the keyboard when an agent runs this. The part “2. Make sure your interpreter satisfies requires-python >=3.11.” doesn't trouble Relay, though it would let Ana down.",
      "review": true,
      "pool": "transitions",
      "maxAttempts": 2
@@ -2937,7 +2937,7 @@ window.UDXFABLES_BANK = {
    "date": "2027-01-03",
    "level": "capstone",
    "serial": 42,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0043",
@@ -3718,7 +3718,7 @@ window.UDXFABLES_BANK = {
      "label": "Answer: rebuild from HEAD with the trailing-delim patch."
     },
     {
-     "label": "Or use the option that changes how columns are read."
+     "label": "Or use the --columns option, which changes how columns are read."
     },
     {
      "label": "Then press OK in the window that asks if it is fixed."
@@ -3728,12 +3728,12 @@ window.UDXFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "Sam needs exact details: types, defaults, return values. Which option, with what values and default? A developer needs its exact form. The part “Answer: rebuild from HEAD with the trailing-delim patch.” doesn't trouble Sam, though it would let Ana down.",
+   "explanation": "Sam needs exact details: types, defaults, return values. With what values, and what default? A developer needs its exact form. The part “Answer: rebuild from HEAD with the trailing-delim patch.” doesn't trouble Sam, though it would let Ana down.",
    "review": false,
    "pool": "community",
    "moral": "An answer is written for the person who asked, and everyone after.",
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0055",
@@ -4741,7 +4741,7 @@ window.UDXFABLES_BANK = {
      "label": "Attach a minimal reproducer and a backtrace."
     },
     {
-     "label": "Set the severity on our usual scale."
+     "label": "Set the severity from 1 (worst) to 4 (least)."
     },
     {
      "label": "Drag a picture of your screen onto the dotted box."
@@ -4756,7 +4756,7 @@ window.UDXFABLES_BANK = {
    "pool": "community",
    "moral": "Ask for what you need in words the reporter knows.",
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0070",
@@ -5189,10 +5189,10 @@ window.UDXFABLES_BANK = {
      "label": "## Going back to 1.x"
     },
     {
-     "label": "Roll back the environment in the normal way."
+     "label": "Pin tracealign below 2 in your environment, then reinstall it."
     },
     {
-     "label": "Runs made with 2.x can be opened in 1.x with a little work."
+     "label": "To open a run made with 2.x in 1.x, first use tracealign export with the format option set to 1."
     },
     {
      "label": "When the light on the status page turns green, the rollback is complete."
@@ -5202,12 +5202,12 @@ window.UDXFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "Leo needs a worked example. What work? One example would spare a returning user an afternoon. The part “Roll back the environment in the normal way.” doesn't trouble Leo, though it would let Ana down.",
+   "explanation": "Leo needs a worked example. The option is described, but one example of the command would spare a returning user an afternoon. The part “Pin tracealign below 2 in your environment, then reinstall it.” doesn't trouble Leo, though it would let Ana down.",
    "review": false,
    "pool": "transitions",
    "moral": "An upgrade you can’t undo is one people will put off.",
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0076",
@@ -5294,7 +5294,7 @@ window.UDXFABLES_BANK = {
        "label": "Below it: 40 links of equal size, most of them to old reports."
       },
       {
-       "label": "To repeat the analysis, do as in the spring."
+       "label": "To repeat an analysis, use cellcount run with --from and the name of the earlier run."
       },
       {
        "label": "Sent every Friday at five."
@@ -5336,7 +5336,7 @@ window.UDXFABLES_BANK = {
        "label": "Below it: 40 links of equal size, most of them to old reports."
       },
       {
-       "label": "To repeat the analysis, do as in the spring."
+       "label": "To repeat an analysis, use cellcount run with --from and the name of the earlier run."
       },
       {
        "label": "Sent every Friday at five."
@@ -5400,7 +5400,7 @@ window.UDXFABLES_BANK = {
    "date": "2027-02-07",
    "level": "capstone",
    "serial": 77,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0078",
@@ -6183,7 +6183,7 @@ window.UDXFABLES_BANK = {
      "label": "Kindly furnish the stderr stream and the lockfile."
     },
     {
-     "label": "Meanwhile, rerun it with the settings we use here."
+     "label": "Meanwhile, rerun it with the threads option set to 1 and the seed option set to 7."
     },
     {
      "label": "To see the rest of this reply, first rate it from 1 to 5."
@@ -6193,12 +6193,12 @@ window.UDXFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "Ana needs plain words, with any jargon explained. A newcomer knows neither word, so the conversation stalls. The part “Meanwhile, rerun it with the settings we use here.” doesn't trouble Ana, though it would let Leo down.",
+   "explanation": "Ana needs plain words, with any jargon explained. A newcomer knows neither word, so the conversation stalls. The part “Meanwhile, rerun it with the threads option set to 1 and the seed option set to 7.” doesn't trouble Ana, though it would let Leo down.",
    "review": false,
    "pool": "community",
    "moral": "Every reply should leave the person able to take the next step.",
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0090",
@@ -6236,10 +6236,10 @@ window.UDXFABLES_BANK = {
      "label": "## Result files made before 2.0"
     },
     {
-     "label": "Re-encode old files before use."
+     "label": "Re-encode old files with the convert-old subcommand before use."
     },
     {
-     "label": "To compare an old run with a new one, adapt your usual steps."
+     "label": "To compare an old run with a new one, use gridmerge compare and the names of the two runs."
     },
     {
      "label": "A wizard then asks about each file in turn."
@@ -6249,12 +6249,12 @@ window.UDXFABLES_BANK = {
     }
    ],
    "answer": 3,
-   "explanation": "Relay needs a way to run without answering questions. Questions file by file stop an unattended run. The part “Re-encode old files before use.” doesn't trouble Relay, though it would let Ana down.",
+   "explanation": "Relay needs a way to run without answering questions. Questions file by file stop an unattended run. The part “Re-encode old files with the convert-old subcommand before use.” doesn't trouble Relay, though it would let Ana down.",
    "review": true,
    "pool": "transitions",
    "moral": "Old data is part of the product.",
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0091",
@@ -7271,7 +7271,7 @@ window.UDXFABLES_BANK = {
        "label": "1. On the project’s web page, fork the repository (this makes your own copy)."
       },
       {
-       "label": "2. With the developer tools in place, run the tests."
+       "label": "2. Bootstrap the dev environment from dev-requirements.txt, then run the make test target."
       },
       {
        "label": "3. New file formats must match the existing reader interface."
@@ -7284,7 +7284,7 @@ window.UDXFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "Sam needs exact details: types, defaults, return values. The interface is not given: no function names, types or return values to write against. The part “2. With the developer tools in place, run the tests.” doesn't trouble Sam, though it would let Ana down.",
+     "explanation": "Sam needs exact details: types, defaults, return values. The interface is not given: no function names, types or return values to write against. The part “2. Bootstrap the dev environment from dev-requirements.txt, then run the make test target.” doesn't trouble Sam, though it would let Ana down.",
      "review": false,
      "pool": "community",
      "maxAttempts": 2
@@ -7313,7 +7313,7 @@ window.UDXFABLES_BANK = {
        "label": "1. On the project’s web page, fork the repository (this makes your own copy)."
       },
       {
-       "label": "2. With the developer tools in place, run the tests."
+       "label": "2. Bootstrap the dev environment from dev-requirements.txt, then run the make test target."
       },
       {
        "label": "3. New file formats must match the existing reader interface."
@@ -7326,7 +7326,7 @@ window.UDXFABLES_BANK = {
       }
      ],
      "answer": 3,
-     "explanation": "Relay needs a way to run without answering questions. An agent preparing the change cannot pick from a question. The part “2. With the developer tools in place, run the tests.” doesn't trouble Relay, though it would let Ana down.",
+     "explanation": "Relay needs a way to run without answering questions. An agent preparing the change cannot pick from a question. The part “2. Bootstrap the dev environment from dev-requirements.txt, then run the make test target.” doesn't trouble Relay, though it would let Ana down.",
      "review": true,
      "pool": "community",
      "maxAttempts": 2
@@ -7382,7 +7382,7 @@ window.UDXFABLES_BANK = {
    "date": "2027-03-07",
    "level": "capstone",
    "serial": 105,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "ux-d-0106",
@@ -7546,7 +7546,7 @@ window.UDXFABLES_BANK = {
      "label": "Usually because the mask is all-true."
     },
     {
-     "label": "Compare your settings with those of a run that worked."
+     "label": "Compare your settings with those of a run that worked, using logsift diff and the two run names."
     },
     {
      "label": "Still stuck? The send-file tool asks six questions, then sends us your file."
@@ -7556,12 +7556,12 @@ window.UDXFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "Leo needs a worked example. A returning user would need one such comparison shown. The part “Usually because the mask is all-true.” doesn't trouble Leo, though it would let Ana down.",
+   "explanation": "Leo needs a worked example. The command is named, but a returning user needs one comparison shown. The part “Usually because the mask is all-true.” doesn't trouble Leo, though it would let Ana down.",
    "review": false,
    "pool": "community",
    "moral": "A good FAQ answers the question in the asker’s words.",
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0109",
@@ -7757,7 +7757,7 @@ window.UDXFABLES_BANK = {
        "label": "Kindly furnish the stderr stream and the lockfile."
       },
       {
-       "label": "Meanwhile, rerun it with the settings we use here."
+       "label": "Meanwhile, rerun it with the threads option set to 1 and the seed option set to 7."
       },
       {
        "label": "To see the rest of this reply, first rate it from 1 to 5."
@@ -7767,7 +7767,7 @@ window.UDXFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "Leo needs a worked example. The settings are not shown. One command would do for someone who is back after months. The part “Kindly furnish the stderr stream and the lockfile.” doesn't trouble Leo, though it would let Ana down.",
+     "explanation": "Leo needs a worked example. The settings are described, but not the command. One example would do for someone who is back after months. The part “Kindly furnish the stderr stream and the lockfile.” doesn't trouble Leo, though it would let Ana down.",
      "review": false,
      "pool": "community",
      "maxAttempts": 2
@@ -7799,7 +7799,7 @@ window.UDXFABLES_BANK = {
        "label": "Kindly furnish the stderr stream and the lockfile."
       },
       {
-       "label": "Meanwhile, rerun it with the settings we use here."
+       "label": "Meanwhile, rerun it with the threads option set to 1 and the seed option set to 7."
       },
       {
        "label": "To see the rest of this reply, first rate it from 1 to 5."
@@ -7865,7 +7865,7 @@ window.UDXFABLES_BANK = {
    "date": "2027-03-14",
    "level": "capstone",
    "serial": 112,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0113",
@@ -8031,7 +8031,7 @@ window.UDXFABLES_BANK = {
      "label": "First choose a helper from 58, by reading their profiles."
     },
     {
-     "label": "To ask about an earlier analysis, name it as you did then."
+     "label": "To ask about an earlier analysis, give its run name and what you want to do with it."
     },
     {
      "label": "Booking asks you to confirm twice."
@@ -8041,12 +8041,12 @@ window.UDXFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "Ana needs a few choices at a time. Fifty-eight profiles is a lot to read before asking for help. The part “To ask about an earlier analysis, name it as you did then.” doesn't trouble Ana, though it would let Leo down.",
+   "explanation": "Ana needs a few choices at a time. Fifty-eight profiles is a lot to read before asking for help. The part “To ask about an earlier analysis, give its run name and what you want to do with it.” doesn't trouble Ana, though it would let Leo down.",
    "review": true,
    "pool": "accessibility",
    "moral": "Make the simple request simple.",
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0116",
@@ -8242,7 +8242,7 @@ window.UDXFABLES_BANK = {
        "label": "Ping the on-call triager on the community bridge."
       },
       {
-       "label": "Questions about a past analysis: phrase them as others have."
+       "label": "Questions about a past analysis: give the run’s name, the version, and what you expected."
       },
       {
        "label": "For live help, click the blue bubble at the bottom right."
@@ -8252,7 +8252,7 @@ window.UDXFABLES_BANK = {
       }
      ],
      "answer": 2,
-     "explanation": "Leo needs a worked example. No sample question is shown, and an occasional visitor has not seen how others ask. The part “Ping the on-call triager on the community bridge.” doesn't trouble Leo, though it would let Ana down.",
+     "explanation": "Leo needs a worked example. The parts are listed, but no sample question shows an occasional visitor how they fit together. The part “Ping the on-call triager on the community bridge.” doesn't trouble Leo, though it would let Ana down.",
      "review": false,
      "pool": "community",
      "maxAttempts": 2
@@ -8284,7 +8284,7 @@ window.UDXFABLES_BANK = {
        "label": "Ping the on-call triager on the community bridge."
       },
       {
-       "label": "Questions about a past analysis: phrase them as others have."
+       "label": "Questions about a past analysis: give the run’s name, the version, and what you expected."
       },
       {
        "label": "For live help, click the blue bubble at the bottom right."
@@ -8350,7 +8350,7 @@ window.UDXFABLES_BANK = {
    "date": "2027-03-21",
    "level": "capstone",
    "serial": 119,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0120",
@@ -8567,25 +8567,25 @@ window.UDXFABLES_BANK = {
      "label": "1. Close any open projects."
     },
     {
-     "label": "2. Update the rest of your toolchain as needed."
+     "label": "2. Make sure your interpreter satisfies requires-python >=3.11."
     },
     {
      "label": "3. Upgrade:\n    pip install --upgrade specfit"
     },
     {
-     "label": "4. Redo last season’s analysis the new way."
+     "label": "4. To redo an old analysis, use specfit replay. Its options are listed in specfit replay --help."
     },
     {
      "label": "5. Press any key to finish."
     }
    ],
    "answer": 3,
-   "explanation": "Leo needs a worked example. The new way is not shown. A returning user needs one example of it. The part “2. Update the rest of your toolchain as needed.” doesn't trouble Leo, though it would let Ana down.",
+   "explanation": "Leo needs a worked example. The options are listed, but a returning user needs one example of the whole command. The part “2. Make sure your interpreter satisfies requires-python >=3.11.” doesn't trouble Leo, though it would let Ana down.",
    "review": false,
    "pool": "transitions",
    "moral": "The step that says “as needed” is the step nobody can follow.",
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0124",
@@ -8679,7 +8679,7 @@ window.UDXFABLES_BANK = {
      "label": "Usually because the mask is all-true."
     },
     {
-     "label": "Compare your settings with those of a run that worked."
+     "label": "Compare your settings with those of a run that worked, using gridmerge diff and the two run names."
     },
     {
      "label": "Still stuck? The send-file tool asks six questions, then sends us your file."
@@ -8694,7 +8694,7 @@ window.UDXFABLES_BANK = {
    "pool": "community",
    "moral": "A good FAQ answers the question in the asker’s words.",
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0126",
@@ -9606,10 +9606,10 @@ window.UDXFABLES_BANK = {
      "label": "## Going back to 1.x"
     },
     {
-     "label": "Roll back the environment in the normal way."
+     "label": "Pin specfit below 2 in your environment, then reinstall it."
     },
     {
-     "label": "Runs made with 2.x can be opened in 1.x with a little work."
+     "label": "To open a run made with 2.x in 1.x, first use specfit export with the format option set to 1."
     },
     {
      "label": "When the light on the status page turns green, the rollback is complete."
@@ -9619,12 +9619,12 @@ window.UDXFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. For someone who has never rolled anything back there is no normal way, and nothing to copy. The part “Runs made with 2.x can be opened in 1.x with a little work.” doesn't trouble Ana, though it would let Leo down.",
+   "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. “Pin” is never explained, and someone who has never rolled anything back has nothing to copy. The part “To open a run made with 2.x in 1.x, first use specfit export with the format option set to 1.” doesn't trouble Ana, though it would let Leo down.",
    "review": false,
    "pool": "transitions",
    "moral": "An upgrade you can’t undo is one people will put off.",
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0138",
@@ -9805,7 +9805,7 @@ window.UDXFABLES_BANK = {
        "look": "text"
       },
       {
-       "label": "Keep the ones I usually keep",
+       "label": "Keep the runs named in keep.txt",
        "look": "check"
       },
       {
@@ -9852,7 +9852,7 @@ window.UDXFABLES_BANK = {
        "look": "text"
       },
       {
-       "label": "Keep the ones I usually keep",
+       "label": "Keep the runs named in keep.txt",
        "look": "check"
       },
       {
@@ -9918,7 +9918,7 @@ window.UDXFABLES_BANK = {
    "date": "2027-04-11",
    "level": "capstone",
    "serial": 140,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0141",
@@ -10087,7 +10087,7 @@ window.UDXFABLES_BANK = {
      "label": "Ping the on-call triager on the community bridge."
     },
     {
-     "label": "Questions about a past analysis: phrase them as others have."
+     "label": "Questions about a past analysis: give the run’s name, the version, and what you expected."
     },
     {
      "label": "For live help, click the blue bubble at the bottom right."
@@ -10097,12 +10097,12 @@ window.UDXFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "Ana needs plain words, with any jargon explained. A newcomer knows neither who a “triager” is nor what a “bridge” is. The part “Questions about a past analysis: phrase them as others have.” doesn't trouble Ana, though it would let Leo down.",
+   "explanation": "Ana needs plain words, with any jargon explained. A newcomer knows neither who a “triager” is nor what a “bridge” is. The part “Questions about a past analysis: give the run’s name, the version, and what you expected.” doesn't trouble Ana, though it would let Leo down.",
    "review": false,
    "pool": "community",
    "moral": "Help that needs insider words only helps insiders.",
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0144",
@@ -10828,11 +10828,11 @@ window.UDXFABLES_BANK = {
        "label": "Checks: lint, typecheck, then the unit suite."
       },
       {
-       "label": "To check one part only, do as you did last time."
+       "label": "To check one part only, set ONLY to its name."
       }
      ],
      "answer": 3,
-     "explanation": "Leo needs a worked example. Someone back after months doesn’t remember last time. The part “✓ ✓ ✗ ✓ ✓  (red means failed)” doesn't trouble Leo, though it would let Forge and Relay down.",
+     "explanation": "Leo needs a worked example. Someone back after months needs to see the whole command once. The part “✓ ✓ ✗ ✓ ✓  (red means failed)” doesn't trouble Leo, though it would let Forge and Relay down.",
      "review": true,
      "pool": "agent-builders",
      "maxAttempts": 2
@@ -10867,7 +10867,7 @@ window.UDXFABLES_BANK = {
        "label": "Checks: lint, typecheck, then the unit suite."
       },
       {
-       "label": "To check one part only, do as you did last time."
+       "label": "To check one part only, set ONLY to its name."
       }
      ],
      "answer": 1,
@@ -10947,7 +10947,7 @@ window.UDXFABLES_BANK = {
    "date": "2027-04-25",
    "level": "capstone",
    "serial": 154,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0155",
@@ -11609,7 +11609,7 @@ window.UDXFABLES_BANK = {
      "label": "Answer: rebuild from HEAD with the trailing-delim patch."
     },
     {
-     "label": "Or use the option that changes how columns are read."
+     "label": "Or use the --columns option, which changes how columns are read."
     },
     {
      "label": "Then press OK in the window that asks if it is fixed."
@@ -11619,12 +11619,12 @@ window.UDXFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. The asker gets jargon and nothing to type. The part “Or use the option that changes how columns are read.” doesn't trouble Ana, though it would let Sam down.",
+   "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. The asker gets jargon and nothing to type. The part “Or use the --columns option, which changes how columns are read.” doesn't trouble Ana, though it would let Sam down.",
    "review": false,
    "pool": "community",
    "moral": "An answer is written for the person who asked, and everyone after.",
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0165",
@@ -12222,7 +12222,7 @@ window.UDXFABLES_BANK = {
      "label": "Attach a minimal reproducer and a backtrace."
     },
     {
-     "label": "Set the severity on our usual scale."
+     "label": "Set the severity from 1 (worst) to 4 (least)."
     },
     {
      "label": "Drag a picture of your screen onto the dotted box."
@@ -12232,12 +12232,12 @@ window.UDXFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "Sam needs exact details: types, defaults, return values. The scale is never given. A developer filing this needs its values and what each one means. The part “Attach a minimal reproducer and a backtrace.” doesn't trouble Sam, though it would let Ana down.",
+   "explanation": "Sam needs exact details: types, defaults, return values. The numbers are given, but not what each one means, or the default. A developer filing this needs both. The part “Attach a minimal reproducer and a backtrace.” doesn't trouble Sam, though it would let Ana down.",
    "review": false,
    "pool": "community",
    "moral": "Ask for what you need in words the reporter knows.",
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0173",
@@ -12396,7 +12396,7 @@ window.UDXFABLES_BANK = {
        "look": "text"
       },
       {
-       "label": "Start a job like last time",
+       "label": "Start a job with the settings of a saved run",
        "look": "link"
       },
       {
@@ -12409,7 +12409,7 @@ window.UDXFABLES_BANK = {
       }
      ],
      "answer": 1,
-     "explanation": "Ana needs a few choices at a time. Everything ever run, when the question is how today’s run went. The part “Start a job like last time” doesn't trouble Ana, though it would let Leo down.",
+     "explanation": "Ana needs a few choices at a time. Everything ever run, when the question is how today’s run went. The part “Start a job with the settings of a saved run” doesn't trouble Ana, though it would let Leo down.",
      "review": true,
      "pool": "screens",
      "maxAttempts": 2
@@ -12443,7 +12443,7 @@ window.UDXFABLES_BANK = {
        "look": "text"
       },
       {
-       "label": "Start a job like last time",
+       "label": "Start a job with the settings of a saved run",
        "look": "link"
       },
       {
@@ -12513,7 +12513,7 @@ window.UDXFABLES_BANK = {
    "date": "2027-05-16",
    "level": "capstone",
    "serial": 175,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0176",
@@ -16206,10 +16206,10 @@ window.UDXFABLES_BANK = {
      "label": "## Result files made before 2.0"
     },
     {
-     "label": "Re-encode old files before use."
+     "label": "Re-encode old files with the convert-old subcommand before use."
     },
     {
-     "label": "To compare an old run with a new one, adapt your usual steps."
+     "label": "To compare an old run with a new one, use meshprep compare and the names of the two runs."
     },
     {
      "label": "A wizard then asks about each file in turn."
@@ -16219,7 +16219,7 @@ window.UDXFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. “Re-encode” with what? There is no command to copy. The part “To compare an old run with a new one, adapt your usual steps.” doesn't trouble Ana, though it would let Leo down.",
+   "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. “Re-encode” and “subcommand” are never explained, and there is no command to copy. The part “To compare an old run with a new one, use meshprep compare and the names of the two runs.” doesn't trouble Ana, though it would let Leo down.",
    "review": false,
    "pool": "transitions",
    "moral": "Old data is part of the product.",
@@ -16227,7 +16227,7 @@ window.UDXFABLES_BANK = {
    "difficulty": 4,
    "serial": 73,
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-u-0074",
@@ -16253,10 +16253,10 @@ window.UDXFABLES_BANK = {
      "label": "## Result files made before 2.0"
     },
     {
-     "label": "Re-encode old files before use."
+     "label": "Re-encode old files with the convert-old subcommand before use."
     },
     {
-     "label": "To compare an old run with a new one, adapt your usual steps."
+     "label": "To compare an old run with a new one, use logsift compare and the names of the two runs."
     },
     {
      "label": "A wizard then asks about each file in turn."
@@ -16266,7 +16266,7 @@ window.UDXFABLES_BANK = {
     }
    ],
    "answer": 2,
-   "explanation": "Leo needs a worked example. Someone back after a year has no “usual steps” in mind. One worked comparison would do it. The part “Re-encode old files before use.” doesn't trouble Leo, though it would let Ana down.",
+   "explanation": "Leo needs a worked example. Someone back after a year has forgotten what a run name looks like. One worked comparison would do it. The part “Re-encode old files with the convert-old subcommand before use.” doesn't trouble Leo, though it would let Ana down.",
    "review": false,
    "pool": "transitions",
    "moral": "Old data is part of the product.",
@@ -16274,7 +16274,7 @@ window.UDXFABLES_BANK = {
    "difficulty": 4,
    "serial": 74,
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-u-0075",
@@ -16438,10 +16438,10 @@ window.UDXFABLES_BANK = {
      "label": "## Going back to 1.x"
     },
     {
-     "label": "Roll back the environment in the normal way."
+     "label": "Pin specfit below 2 in your environment, then reinstall it."
     },
     {
-     "label": "Runs made with 2.x can be opened in 1.x with a little work."
+     "label": "To open a run made with 2.x in 1.x, first use specfit export with the format option set to 1."
     },
     {
      "label": "When the light on the status page turns green, the rollback is complete."
@@ -16451,7 +16451,7 @@ window.UDXFABLES_BANK = {
     }
    ],
    "answer": 3,
-   "explanation": "Relay needs meaning in words, not color, symbols or layout. A green light on a page is not something an agent can read. The part “Roll back the environment in the normal way.” doesn't trouble Relay, though it would let Ana down.",
+   "explanation": "Relay needs meaning in words, not color, symbols or layout. A green light on a page is not something an agent can read. The part “Pin specfit below 2 in your environment, then reinstall it.” doesn't trouble Relay, though it would let Ana down.",
    "review": true,
    "pool": "transitions",
    "moral": "An upgrade you can’t undo is one people will put off.",
@@ -16459,7 +16459,7 @@ window.UDXFABLES_BANK = {
    "difficulty": 4,
    "serial": 78,
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-u-0079",
@@ -16953,7 +16953,7 @@ window.UDXFABLES_BANK = {
      "label": "Attach a minimal reproducer and a backtrace."
     },
     {
-     "label": "Set the severity on our usual scale."
+     "label": "Set the severity from 1 (worst) to 4 (least)."
     },
     {
      "label": "Drag a picture of your screen onto the dotted box."
@@ -16963,7 +16963,7 @@ window.UDXFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "Ana needs plain words, with any jargon explained. Two unexplained terms, so a newcomer with a real problem gives up here. The part “Set the severity on our usual scale.” doesn't trouble Ana, though it would let Sam down.",
+   "explanation": "Ana needs plain words, with any jargon explained. Two unexplained terms, so a newcomer with a real problem gives up here. The part “Set the severity from 1 (worst) to 4 (least).” doesn't trouble Ana, though it would let Sam down.",
    "review": false,
    "pool": "community",
    "moral": "Ask for what you need in words the reporter knows.",
@@ -16971,7 +16971,7 @@ window.UDXFABLES_BANK = {
    "difficulty": 4,
    "serial": 90,
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-u-0091",
@@ -16997,7 +16997,7 @@ window.UDXFABLES_BANK = {
      "label": "1. On the project’s web page, fork the repository (this makes your own copy)."
     },
     {
-     "label": "2. With the developer tools in place, run the tests."
+     "label": "2. Bootstrap the dev environment from dev-requirements.txt, then run the make test target."
     },
     {
      "label": "3. New file formats must match the existing reader interface."
@@ -17010,7 +17010,7 @@ window.UDXFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "Ana needs what to have before starting and an exact command to copy. Which tools? A first contributor is stuck before writing a line. The part “3. New file formats must match the existing reader interface.” doesn't trouble Ana, though it would let Sam down.",
+   "explanation": "Ana needs plain words, with any jargon explained and an exact command to copy. Unexplained terms, and no command to copy. A first contributor is stuck before writing a line. The part “3. New file formats must match the existing reader interface.” doesn't trouble Ana, though it would let Sam down.",
    "review": false,
    "pool": "community",
    "moral": "The first contribution is mostly setup; write for it.",
@@ -17018,7 +17018,7 @@ window.UDXFABLES_BANK = {
    "difficulty": 4,
    "serial": 91,
    "maxAttempts": 2,
-   "puzzleVersion": 2
+   "puzzleVersion": 3
   },
   {
    "id": "ux-u-0092",
@@ -17047,7 +17047,7 @@ window.UDXFABLES_BANK = {
      "label": "Usually because the mask is all-true."
     },
     {
-     "label": "Compare your settings with those of a run that worked."
+     "label": "Compare your settings with those of a run that worked, using logsift diff and the two run names."
     },
     {
      "label": "Still stuck? The send-file tool asks six questions, then sends us your file."
@@ -17057,7 +17057,7 @@ window.UDXFABLES_BANK = {
     }
    ],
    "answer": 1,
-   "explanation": "Ana needs plain words, with any jargon explained. “All-true mask” explains one puzzle with another. The part “Compare your settings with those of a run that worked.” doesn't trouble Ana, though it would let Leo down.",
+   "explanation": "Ana needs plain words, with any jargon explained. “All-true mask” explains one puzzle with another. The part “Compare your settings with those of a run that worked, using logsift diff and the two run names.” doesn't trouble Ana, though it would let Leo down.",
    "review": false,
    "pool": "community",
    "moral": "A good FAQ answers the question in the asker’s words.",
@@ -17065,7 +17065,7 @@ window.UDXFABLES_BANK = {
    "difficulty": 4,
    "serial": 92,
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-u-0093",
@@ -17141,7 +17141,7 @@ window.UDXFABLES_BANK = {
      "label": "Answer: rebuild from HEAD with the trailing-delim patch."
     },
     {
-     "label": "Or use the option that changes how columns are read."
+     "label": "Or use the --columns option, which changes how columns are read."
     },
     {
      "label": "Then press OK in the window that asks if it is fixed."
@@ -17159,7 +17159,7 @@ window.UDXFABLES_BANK = {
    "difficulty": 4,
    "serial": 94,
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-u-0095",
@@ -18061,7 +18061,7 @@ window.UDXFABLES_BANK = {
      "label": "First choose a helper from 58, by reading their profiles."
     },
     {
-     "label": "To ask about an earlier analysis, name it as you did then."
+     "label": "To ask about an earlier analysis, give its run name and what you want to do with it."
     },
     {
      "label": "Booking asks you to confirm twice."
@@ -18079,7 +18079,7 @@ window.UDXFABLES_BANK = {
    "difficulty": 4,
    "serial": 115,
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-u-0116",
@@ -18649,7 +18649,7 @@ window.UDXFABLES_BANK = {
      "look": "text"
     },
     {
-     "label": "Keep the ones I usually keep",
+     "label": "Keep the runs named in keep.txt",
      "look": "check"
     },
     {
@@ -18658,7 +18658,7 @@ window.UDXFABLES_BANK = {
     }
    ],
    "answer": 3,
-   "explanation": "Leo needs a worked example. Someone back after months does not remember which those are. The part “🗑 (a button with no name)” doesn't trouble Leo, though it would let Noor and Relay down.",
+   "explanation": "Leo needs a worked example. Someone back after months does not remember what is in that file, and no example shows it. The part “🗑 (a button with no name)” doesn't trouble Leo, though it would let Noor and Relay down.",
    "review": true,
    "pool": "screens",
    "moral": "A dangerous button should say what it does.",
@@ -18666,7 +18666,7 @@ window.UDXFABLES_BANK = {
    "difficulty": 4,
    "serial": 128,
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-u-0129",
@@ -19892,7 +19892,7 @@ window.UDXFABLES_BANK = {
      "label": "Checks: lint, typecheck, then the unit suite."
     },
     {
-     "label": "To check one part only, do as you did last time."
+     "label": "To check one part only, set ONLY to its name."
     }
    ],
    "answer": 2,
@@ -19904,7 +19904,7 @@ window.UDXFABLES_BANK = {
    "difficulty": 3,
    "serial": 152,
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-u-0153",
