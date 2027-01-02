@@ -79,6 +79,17 @@ test('an unstated prerequisite is the only one in its artifact', () => {
   }
 });
 
+// An agent acts only on what is written down, so a line that sends the reader to memory or custom
+// ("do as you did last time", "in the normal way") lets it down too. In a question about an agent,
+// such a line may only be the answer (issue #39). The first edition is pinned, so it is left out.
+test('no other choice asks an agent to follow steps that are not written down', () => {
+  const unwritten = /\b(as|like) (you did|last time|before|in the (spring|summer|autumn|fall|winter)|for that one|others have)\b|\b(your|the|our) (usual|normal) (way|steps|scale|settings)\b|\bI usually\b|\bas needed\b|\bthe new way\b|\bwe use here\b/i;
+  for (const line of ['do as you did last time', 'follow the same steps as for that one', 'Start a job like last time', 'in the normal way']) assert.match(line, unwritten);
+  for (const q of questions.filter((x) => x.pool && x.kind === 'failure' && x.persona.kind === 'agent')) {
+    q.choices.forEach((c, i) => assert.ok(i === q.answer || !unwritten.test(c.label), `${q.id}: ${c.label}`));
+  }
+});
+
 test('each answer is the only choice that fits, re-derived from the personas', () => {
   for (const q of questions) {
     if (q.kind === 'failure') {
