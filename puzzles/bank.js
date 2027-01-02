@@ -2779,25 +2779,25 @@ window.UDXFABLES_BANK = {
      "label": "Create your tracealign project"
     },
     {
-     "label": "Fill in all 31 labeled fields, required or not, before the first run."
+     "label": "Before the first run, look over all 31 settings. Each has a label and a default."
     },
     {
-     "label": "To copy an earlier project, follow the same steps as for that one."
+     "label": "To copy an earlier project, follow the written steps below. No example is shown."
     },
     {
-     "label": "A program that creates a project gets a styled web page as its answer."
+     "label": "Creating a project from a script? The reply is a web page, laid out for reading on a screen."
     },
     {
      "label": "You can rename the project at any time."
     }
    ],
    "answer": 3,
-   "explanation": "Relay needs output a program can read. A program needs the new project’s identifier as data, not decoration. The part “Fill in all 31 labeled fields, required or not, before the first run.” doesn't trouble Relay, though it would let Ana and Leo down.",
+   "explanation": "Relay needs output a program can read. An agent creates the project with a script, then needs its identifier to go on. In a page laid out for the eye, it has to guess which words are the identifier; JSON would name it. The part “Before the first run, look over all 31 settings. Each has a label and a default.” doesn't trouble Relay, though it would let Ana and Leo down.",
    "review": true,
    "pool": "accessibility",
-   "moral": "Every field is a reason to stop.",
+   "moral": "Ask for little, and answer in a form the reader can use.",
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0042",
@@ -11662,25 +11662,25 @@ window.UDXFABLES_BANK = {
      "label": "Create your logsift project"
     },
     {
-     "label": "Fill in all 31 labeled fields, required or not, before the first run."
+     "label": "Before the first run, look over all 31 settings. Each has a label and a default."
     },
     {
-     "label": "To copy an earlier project, follow the same steps as for that one."
+     "label": "To copy an earlier project, follow the written steps below. No example is shown."
     },
     {
-     "label": "A program that creates a project gets a styled web page as its answer."
+     "label": "Creating a project from a script? The reply is a web page, laid out for reading on a screen."
     },
     {
      "label": "You can rename the project at any time."
     }
    ],
    "answer": 1,
-   "explanation": "Ana needs a few choices at a time. Thirty-one questions at once, when two would be enough to start. The part “To copy an earlier project, follow the same steps as for that one.” doesn't trouble Ana, though it would let Leo down.",
+   "explanation": "Ana needs a few choices at a time. Thirty-one settings at once, when two would be enough to start. The part “To copy an earlier project, follow the written steps below. No example is shown.” doesn't trouble Ana, though it would let Leo down.",
    "review": true,
    "pool": "accessibility",
-   "moral": "Every field is a reason to stop.",
+   "moral": "Ask for little, and answer in a form the reader can use.",
    "maxAttempts": 2,
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "ux-d-0166",
